@@ -2970,15 +2970,17 @@ document.addEventListener('mousedown', e => {
 document.addEventListener('DOMContentLoaded', () => {
   const colPicker = document.getElementById('tf-col-custom');
   if (colPicker) colPicker.addEventListener('input', e => applyTxtBlockColor(e.target.value));
-
-  // Deep-link: read hash so e.g. moritzrehbein.de/#agb opens directly
-  const initHash = location.hash.slice(1);
-  if (initHash.startsWith('project/')) {
-    navigate('project', initHash.split('/')[1], true);
-  } else if (['info','impressum','datenschutz','agb'].includes(initHash)) {
-    navigate(initHash, null, true);
-  }
 });
+
+// Open whatever the URL points at, e.g. moritzrehbein.de/#project/p5 or /#agb.
+// Must run at the END of init(): init() resets every .page to show home, so
+// routing from here any earlier (it used to sit in its own DOMContentLoaded
+// listener) got silently undone and every shared link landed on the home page.
+function routeFromHash() {
+  const h = location.hash.slice(1);
+  if (h.startsWith('project/')) navigate('project', h.split('/')[1], true);
+  else if (['info','impressum','datenschutz','agb'].includes(h)) navigate(h, null, true);
+}
 
 // Browser back/forward: restore correct view without pushing a new history entry
 window.addEventListener('popstate', () => {
@@ -3631,6 +3633,7 @@ function init() {
   updateNameScroll();
   setTimeout(()=>{ document.getElementById('name-bar').classList.add('loaded'); }, 200);
   initPrivacyBanner();
+  routeFromHash();
 }
 
 if (document.readyState === 'loading') {
