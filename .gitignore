@@ -1,2 +1,9 @@
 .DS_Store
 editor.html
+
+# Licensed font files — must never reach the public repo.
+# Only the .woff/.woff2 the site actually serves are tracked.
+fonts/type/*.eot
+fonts/type/*.ttf
+fonts/type/*.pdf
+fonts/type/*usage example*

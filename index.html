@@ -18,7 +18,11 @@
 <meta name="twitter:image" content="https://moritzrehbein.de/bilder/hero/skulptur.jpg">
 <link rel="icon" type="image/svg+xml" href="fonts/favicon.svg">
 <link rel="preload" href="fonts/type/Druk Wide-Super-Web.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="bilder/hero/skulptur.jpg" as="image" fetchpriority="high">
+<!-- Hero preload (hrefs kept in sync with slide-0's data-bg at publish time).
+     One per viewport bucket so the variant matches what heroVariant() picks. -->
+<link rel="preload" href="bilder-800/hero/skulptur.jpg" as="image" fetchpriority="high" media="(max-width: 768px)">
+<link rel="preload" href="bilder-1400/hero/skulptur.jpg" as="image" fetchpriority="high" media="(min-width: 769px) and (max-width: 1600px)">
+<link rel="preload" href="bilder/hero/skulptur.jpg" as="image" fetchpriority="high" media="(min-width: 1601px)">
 <style>
 @font-face {
   font-family: 'DM Sans';
@@ -819,9 +823,19 @@ footer { padding:52px 48px; display:flex; justify-content:space-between; align-i
 
   <!-- HERO -->
   <section id="hero">
-    <div class="hero-slide active" id="slide-0" style="background-image: url(&quot;bilder/hero/skulptur.jpg&quot;);"></div>
+    <div class="hero-slide active" id="slide-0" data-bg="bilder/hero/skulptur.jpg"></div>
     <div class="hero-slide" id="slide-1" data-bg="bilder/hero/kupfersee.jpg"></div>
     <div class="hero-slide" id="slide-2" data-bg="bilder/hero/slide2.jpg"></div>
+    <script>
+    // Paint slide 0 as early as possible (the matching <link rel=preload> has
+    // already started the fetch). Variant buckets must match heroVariant().
+    (function(){
+      var s = document.getElementById('slide-0'), u = s && s.dataset.bg;
+      if (!u) return;
+      var w = window.innerWidth, p = w <= 768 ? 'bilder-800/' : w <= 1600 ? 'bilder-1400/' : '';
+      s.style.backgroundImage = 'url(' + (p ? p + u.replace(/^bilder\//, '') : u) + ')';
+    })();
+    </script>
     <div id="hero-name-wrap">
       <div id="hero-name-clone"></div>
     </div>
@@ -833,31 +847,7 @@ footer { padding:52px 48px; display:flex; justify-content:space-between; align-i
   </section>
 
   <section id="work">
-    <div id="projectsGrid"><div class="project-entry lg reveal in" style="transition-delay: 0s;"><div class="pm"><img src="bilder/projekte/gil-gelpi/gil-gelpi-moritz-rehbein-01.jpg" alt="GIL GELPI"></div><div class="ps"><img src="bilder/projekte/gil-gelpi/gil-gelpi-moritz-rehbein-02.jpg" alt=""></div><div class="pi">
-          <div class="p-series">ARTTYCO | STUDIO VISIT</div>
-          <a class="p-title" data-pid="p1">GIL GELPI</a>
-        </div></div><div class="project-entry lh reveal in" style="transition-delay: 0.06s;"><div class="pm"><img src="bilder/projekte/What-was-i-looking-for/What-was-i-looking-for-moritz-rehbein-01.jpg" alt="WHAT WAS I LOOKING FOR?"></div><div class="ps"><img src="bilder/projekte/What-was-i-looking-for/What-was-i-looking-for-moritz-rehbein-02.jpg" alt=""></div><div class="pi">
-          <div class="p-series">ONGOING | ZEITMAGAZIN</div>
-          <a class="p-title" data-pid="p2">WHAT WAS I LOOKING FOR?</a>
-        </div></div><div class="project-entry li reveal" style="transition-delay: 0.12s;"><div class="pm"><img src="bilder/projekte/felipe-hera/felipe-hera-moritz-rehbein-01.jpg" alt="FELIPE HERA"></div><div class="pi">
-          <div class="p-series">LAMP DESIGNER</div>
-          <a class="p-title" data-pid="p3">FELIPE HERA</a>
-        </div></div><div class="project-entry lg reveal" style="transition-delay: 0.18s;"><div class="pm"><img src="bilder/projekte/jordi-diez-fernandez/jordi-diez-fernandez-moritz-rehbein-03.jpg" alt="JORDI DIEZ FERNANDEZ"></div><div class="ps"><img src="bilder/projekte/jordi-diez-fernandez/jordi-diez-fernandez-moritz-rehbein-02.jpg" alt=""></div><div class="pi">
-          <div class="p-series">STUDIO VISIT</div>
-          <a class="p-title" data-pid="p4">JORDI DIEZ FERNANDEZ</a>
-        </div></div><div class="project-entry lk reveal" style="transition-delay: 0.24s;"><div class="pm"><img src="bilder/projekte/i-dont-care/i-dont-care_03.jpg" alt="I DON'T CARE"></div><div class="ps"><img src="bilder/projekte/i-dont-care/i-dont-care_02.jpg" alt=""></div><div class="pt"><img src="bilder/projekte/i-dont-care/i-dont-care_01.jpg" alt=""></div><div class="pi">
-          <div class="p-series">ONGOING | PERSONAL PROJECT</div>
-          <a class="p-title" data-pid="p5">I DON'T CARE</a>
-        </div></div><div class="project-entry lh reveal" style="transition-delay: 0.3s;"><div class="pm"><img src="bilder/projekte/ismet-dogan/ismet-dogan_02.jpg" alt="ISMET DOGAN"></div><div class="ps"><img src="bilder/projekte/ismet-dogan/ismet-dogan_03.jpg" alt=""></div><div class="pi">
-          <div class="p-series">STUDIO VISIT</div>
-          <a class="p-title" data-pid="p6">ISMET DOGAN</a>
-        </div></div><div class="project-entry lg reveal" style="transition-delay: 0.36s;"><div class="pm"><img src="bilder/projekte/samuel-salcedo/samuel-salcedo-moritz-rehbein-03.jpg" alt="SAMUEL SALCEDO"></div><div class="ps"><img src="bilder/projekte/samuel-salcedo/samuel-salcedo-moritz-rehbein-01.jpg" alt=""></div><div class="pi">
-          <div class="p-series">STUDIO VISIT</div>
-          <a class="p-title" data-pid="p7">SAMUEL SALCEDO</a>
-        </div></div><div class="project-entry lg reveal" style="transition-delay: 0.42s;"><div class="pm"><img src="bilder/projekte/walden7/walden7_01.jpg" alt="WALDEN7"></div><div class="ps"><img src="bilder/projekte/walden7/walden7_02.jpg" alt=""></div><div class="pi">
-          <div class="p-series">RICARDO BOFILL</div>
-          <a class="p-title" data-pid="p8">WALDEN7</a>
-        </div></div></div>
+    <div id="projectsGrid"></div>
   </section>
 
   <footer>
@@ -1441,6 +1431,58 @@ window.scrollTo(0, 0);
 // DATA
 // ══════════════════════════════════════════════════════════════
 const STORAGE_KEY = 'mr_v5';
+
+// ── RESPONSIVE IMAGES ─────────────────────────────────────────
+// Pixel dimensions of every original in bilder/. Drives srcset (which
+// variants exist in bilder-800/ and bilder-1400/) plus width/height so
+// slots reserve their space before the image lands (no layout shift).
+// Regenerate with scripts/gen_variants.py after adding images.
+const IMG_VARIANTS = [800, 1400];
+const IMG_META = {"bilder/hero/blitz.jpg":[2000,1333],"bilder/hero/kupfersee.jpg":[1920,1440],"bilder/hero/skulptur.jpg":[1920,1080],"bilder/hero/slide2.jpg":[1620,1080],"bilder/projekte/What-was-i-looking-for/What-was-i-looking-for-moritz-rehbein-01.jpg":[1500,1125],"bilder/projekte/What-was-i-looking-for/What-was-i-looking-for-moritz-rehbein-02.jpg":[1125,1500],"bilder/projekte/What-was-i-looking-for/What-was-i-looking-for-moritz-rehbein-03.jpg":[1125,1500],"bilder/projekte/What-was-i-looking-for/What-was-i-looking-for-moritz-rehbein-04.jpg":[1124,1500],"bilder/projekte/What-was-i-looking-for/What-was-i-looking-for-moritz-rehbein-05.jpg":[1439,1920],"bilder/projekte/What-was-i-looking-for/What-was-i-looking-for-moritz-rehbein-06.jpg":[1439,1920],"bilder/projekte/What-was-i-looking-for/What-was-i-looking-for-moritz-rehbein-07.jpg":[1439,1920],"bilder/projekte/What-was-i-looking-for/What-was-i-looking-for-moritz-rehbein-08.jpg":[1439,1920],"bilder/projekte/What-was-i-looking-for/What-was-i-looking-for-moritz-rehbein-09.jpg":[1124,1500],"bilder/projekte/What-was-i-looking-for/What-was-i-looking-for-moritz-rehbein-10.jpg":[1439,1920],"bilder/projekte/What-was-i-looking-for/What-was-i-looking-for-moritz-rehbein-11.jpg":[1439,1920],"bilder/projekte/What-was-i-looking-for/What-was-i-looking-for-moritz-rehbein-12.jpg":[1439,1920],"bilder/projekte/What-was-i-looking-for/What-was-i-looking-for-moritz-rehbein-13.jpg":[1125,1500],"bilder/projekte/What-was-i-looking-for/What-was-i-looking-for-moritz-rehbein-14.jpg":[1439,1920],"bilder/projekte/What-was-i-looking-for/What-was-i-looking-for-moritz-rehbein-15.jpg":[1500,1125],"bilder/projekte/What-was-i-looking-for/What-was-i-looking-for-moritz-rehbein-16.jpg":[1439,1920],"bilder/projekte/What-was-i-looking-for/What-was-i-looking-for-moritz-rehbein-17.jpg":[1439,1920],"bilder/projekte/felipe-hera/felipe-hera-moritz-rehbein-01.jpg":[1500,2000],"bilder/projekte/felipe-hera/felipe-hera-moritz-rehbein-02.jpg":[1500,1001],"bilder/projekte/felipe-hera/felipe-hera-moritz-rehbein-03.jpg":[1500,2000],"bilder/projekte/felipe-hera/felipe-hera-moritz-rehbein-04.jpg":[1440,1920],"bilder/projekte/felipe-hera/felipe-hera-moritz-rehbein-05.jpg":[1440,1920],"bilder/projekte/felipe-hera/felipe-hera-moritz-rehbein-06.jpg":[1500,1001],"bilder/projekte/felipe-hera/felipe-hera-moritz-rehbein-07.jpg":[1440,1920],"bilder/projekte/felipe-hera/felipe-hera-moritz-rehbein-08.jpg":[1440,1920],"bilder/projekte/felipe-hera/felipe-hera-moritz-rehbein-09.jpg":[1440,1920],"bilder/projekte/felipe-hera/felipe-hera-moritz-rehbein-10.jpg":[1440,1920],"bilder/projekte/felipe-hera/felipe-hera-moritz-rehbein-11.jpg":[1440,1920],"bilder/projekte/felipe-hera/felipe-hera-moritz-rehbein-12.jpg":[1440,1920],"bilder/projekte/felipe-hera/felipe-hera-moritz-rehbein-13.jpg":[1440,1920],"bilder/projekte/felipe-hera/felipe-hera-moritz-rehbein-14.jpg":[1440,1920],"bilder/projekte/gil-gelpi/gil-gelpi-moritz-rehbein-01.jpg":[1440,1920],"bilder/projekte/gil-gelpi/gil-gelpi-moritz-rehbein-02.jpg":[1500,2000],"bilder/projekte/gil-gelpi/gil-gelpi-moritz-rehbein-03.jpg":[1125,1500],"bilder/projekte/gil-gelpi/gil-gelpi-moritz-rehbein-04.jpg":[1536,1920],"bilder/projekte/gil-gelpi/gil-gelpi-moritz-rehbein-05.jpg":[1440,1920],"bilder/projekte/gil-gelpi/gil-gelpi-moritz-rehbein-06.jpg":[1920,1440],"bilder/projekte/gil-gelpi/gil-gelpi-moritz-rehbein-07.jpg":[1920,1440],"bilder/projekte/gil-gelpi/gil-gelpi-moritz-rehbein-08.jpg":[1440,1920],"bilder/projekte/gil-gelpi/gil-gelpi-moritz-rehbein-09.jpg":[1440,1920],"bilder/projekte/gil-gelpi/gil-gelpi-moritz-rehbein-10.jpg":[1536,1920],"bilder/projekte/gil-gelpi/gil-gelpi-moritz-rehbein-11.jpg":[1920,1440],"bilder/projekte/gil-gelpi/gil-gelpi-moritz-rehbein-12.jpg":[1371,1920],"bilder/projekte/gil-gelpi/gil-gelpi-moritz-rehbein-13.jpg":[1536,1920],"bilder/projekte/gil-gelpi/gil-gelpi-moritz-rehbein-14.jpg":[1920,1440],"bilder/projekte/gil-gelpi/gil-gelpi-moritz-rehbein-15.jpg":[1536,1920],"bilder/projekte/gil-gelpi/gil-gelpi-moritz-rehbein-16.jpg":[1536,1920],"bilder/projekte/gil-gelpi/gil-gelpi-moritz-rehbein-17.jpg":[1536,1920],"bilder/projekte/gil-gelpi/gil-gelpi-moritz-rehbein-18.jpg":[1920,1440],"bilder/projekte/gil-gelpi/gil-gelpi-moritz-rehbein-19.jpg":[1920,1440],"bilder/projekte/gil-gelpi/gil-gelpi-moritz-rehbein-20.jpg":[1920,1280],"bilder/projekte/gil-gelpi/gil-gelpi-moritz-rehbein-21.jpg":[1536,1920],"bilder/projekte/gil-gelpi/gil-gelpi-moritz-rehbein-22.jpg":[1920,1440],"bilder/projekte/gil-gelpi/gil-gelpi-moritz-rehbein-23.jpg":[1536,1920],"bilder/projekte/gil-gelpi/gil-gelpi-moritz-rehbein-24.jpg":[1536,1920],"bilder/projekte/gil-gelpi/gil-gelpi-moritz-rehbein-25.jpg":[1536,1920],"bilder/projekte/gil-gelpi/sec_00_00.jpg":[1920,1440],"bilder/projekte/gil-gelpi/sec_01_00.jpg":[1371,1920],"bilder/projekte/gil-gelpi/sec_01_01.jpg":[1440,1920],"bilder/projekte/gil-gelpi/sec_02_00.jpg":[1125,1500],"bilder/projekte/gil-gelpi/sec_02_01.jpg":[1440,1920],"bilder/projekte/gil-gelpi/sec_02_02.jpg":[1500,2000],"bilder/projekte/gil-gelpi/sec_03_00.jpg":[1536,1920],"bilder/projekte/gil-gelpi/sec_03_01.jpg":[1536,1920],"bilder/projekte/gil-gelpi/sec_04_00.jpg":[1536,1920],"bilder/projekte/gil-gelpi/sec_04_01.jpg":[1536,1920],"bilder/projekte/gil-gelpi/sec_04_02.jpg":[1536,1920],"bilder/projekte/gil-gelpi/sec_05_00.jpg":[1920,1440],"bilder/projekte/gil-gelpi/sec_05_01.jpg":[1536,1920],"bilder/projekte/i-dont-care/i-dont-care-moritz-rehbein-04.jpg":[2400,1600],"bilder/projekte/i-dont-care/i-dont-care-moritz-rehbein-05.jpg":[1920,2400],"bilder/projekte/i-dont-care/i-dont-care-moritz-rehbein-06.jpg":[1800,2400],"bilder/projekte/i-dont-care/i-dont-care-moritz-rehbein-07.jpg":[1800,2400],"bilder/projekte/i-dont-care/i-dont-care-moritz-rehbein-08.jpg":[2400,1714],"bilder/projekte/i-dont-care/i-dont-care-moritz-rehbein-09.jpg":[1800,2400],"bilder/projekte/i-dont-care/i-dont-care-moritz-rehbein-10.jpg":[728,2400],"bilder/projekte/i-dont-care/i-dont-care-moritz-rehbein-11.jpg":[2400,1600],"bilder/projekte/i-dont-care/i-dont-care-moritz-rehbein-12.jpg":[1200,1600],"bilder/projekte/i-dont-care/i-dont-care-moritz-rehbein-13.jpg":[2400,1600],"bilder/projekte/i-dont-care/i-dont-care-moritz-rehbein-14.jpg":[2400,1800],"bilder/projekte/i-dont-care/i-dont-care-moritz-rehbein-15.jpg":[2400,1419],"bilder/projekte/i-dont-care/i-dont-care-moritz-rehbein-16.jpg":[2400,1800],"bilder/projekte/i-dont-care/i-dont-care-moritz-rehbein-17.jpg":[2400,1600],"bilder/projekte/i-dont-care/i-dont-care-moritz-rehbein-18.jpg":[2400,1419],"bilder/projekte/i-dont-care/i-dont-care-moritz-rehbein-19.jpg":[1600,1067],"bilder/projekte/i-dont-care/i-dont-care-moritz-rehbein-20.jpg":[1800,2400],"bilder/projekte/i-dont-care/i-dont-care-moritz-rehbein-21.jpg":[2400,1600],"bilder/projekte/i-dont-care/i-dont-care-moritz-rehbein-22.jpg":[1600,1200],"bilder/projekte/i-dont-care/i-dont-care-moritz-rehbein-23.jpg":[2400,1600],"bilder/projekte/i-dont-care/i-dont-care-moritz-rehbein-24.jpg":[1799,2400],"bilder/projekte/i-dont-care/i-dont-care-moritz-rehbein-25.jpg":[1800,2400],"bilder/projekte/i-dont-care/i-dont-care-moritz-rehbein-26.jpg":[1799,2400],"bilder/projekte/i-dont-care/i-dont-care-moritz-rehbein-27.jpg":[2400,1600],"bilder/projekte/i-dont-care/i-dont-care-moritz-rehbein-28.jpg":[1714,2400],"bilder/projekte/i-dont-care/i-dont-care-moritz-rehbein-29.jpg":[2400,1600],"bilder/projekte/i-dont-care/i-dont-care-moritz-rehbein-30.jpg":[2400,1600],"bilder/projekte/i-dont-care/i-dont-care-moritz-rehbein-31.jpg":[2400,1800],"bilder/projekte/i-dont-care/i-dont-care-moritz-rehbein-32.jpg":[2400,1714],"bilder/projekte/i-dont-care/i-dont-care-moritz-rehbein-33.jpg":[2400,1714],"bilder/projekte/i-dont-care/i-dont-care-moritz-rehbein-34.jpg":[2400,1920],"bilder/projekte/i-dont-care/i-dont-care_01.jpg":[1125,1500],"bilder/projekte/i-dont-care/i-dont-care_02.jpg":[1125,1500],"bilder/projekte/i-dont-care/i-dont-care_03.jpg":[1500,1000],"bilder/projekte/ismet-dogan/ismet-dogan-moritz-rehbein-01.jpg":[1440,1920],"bilder/projekte/ismet-dogan/ismet-dogan-moritz-rehbein-02.jpg":[1440,1920],"bilder/projekte/ismet-dogan/ismet-dogan-moritz-rehbein-03.jpg":[1440,1920],"bilder/projekte/ismet-dogan/ismet-dogan-moritz-rehbein-04.jpg":[1440,1920],"bilder/projekte/ismet-dogan/ismet-dogan-moritz-rehbein-05.jpg":[1440,1920],"bilder/projekte/ismet-dogan/ismet-dogan-moritz-rehbein-06.jpg":[1440,1920],"bilder/projekte/ismet-dogan/ismet-dogan-moritz-rehbein-07.jpg":[1440,1920],"bilder/projekte/ismet-dogan/ismet-dogan-moritz-rehbein-08.jpg":[1920,1281],"bilder/projekte/ismet-dogan/ismet-dogan-moritz-rehbein-09.jpg":[1440,1920],"bilder/projekte/ismet-dogan/ismet-dogan-moritz-rehbein-10.jpg":[1920,1440],"bilder/projekte/ismet-dogan/ismet-dogan-moritz-rehbein-11.jpg":[1440,1920],"bilder/projekte/ismet-dogan/ismet-dogan-moritz-rehbein-12.jpg":[1440,1920],"bilder/projekte/ismet-dogan/ismet-dogan-moritz-rehbein-13.jpg":[1440,1920],"bilder/projekte/ismet-dogan/ismet-dogan-moritz-rehbein-14.jpg":[1920,1281],"bilder/projekte/ismet-dogan/ismet-dogan-moritz-rehbein-15.jpg":[1536,1920],"bilder/projekte/ismet-dogan/ismet-dogan-moritz-rehbein-16.jpg":[1440,1920],"bilder/projekte/ismet-dogan/ismet-dogan-moritz-rehbein-17.jpg":[1440,1920],"bilder/projekte/ismet-dogan/ismet-dogan-moritz-rehbein-18.jpg":[1371,1920],"bilder/projekte/ismet-dogan/ismet-dogan-moritz-rehbein-19.jpg":[1440,1920],"bilder/projekte/ismet-dogan/ismet-dogan-moritz-rehbein-20.jpg":[1920,1440],"bilder/projekte/ismet-dogan/ismet-dogan-moritz-rehbein-21.jpg":[1440,1920],"bilder/projekte/ismet-dogan/ismet-dogan_01.jpg":[1125,1500],"bilder/projekte/ismet-dogan/ismet-dogan_02.jpg":[1500,1001],"bilder/projekte/ismet-dogan/ismet-dogan_03.jpg":[1125,1500],"bilder/projekte/jordi-diez-fernandez/jordi-diez-fernandez-moritz-rehbein-01.jpg":[1500,844],"bilder/projekte/jordi-diez-fernandez/jordi-diez-fernandez-moritz-rehbein-02.jpg":[1125,1500],"bilder/projekte/jordi-diez-fernandez/jordi-diez-fernandez-moritz-rehbein-03.jpg":[1500,844],"bilder/projekte/jordi-diez-fernandez/jordi-diez-fernandez-moritz-rehbein-04.jpg":[1920,1440],"bilder/projekte/jordi-diez-fernandez/jordi-diez-fernandez-moritz-rehbein-05.jpg":[1440,1920],"bilder/projekte/jordi-diez-fernandez/jordi-diez-fernandez-moritz-rehbein-06.jpg":[1440,1920],"bilder/projekte/jordi-diez-fernandez/jordi-diez-fernandez-moritz-rehbein-07.jpg":[1440,1920],"bilder/projekte/jordi-diez-fernandez/jordi-diez-fernandez-moritz-rehbein-08.jpg":[1125,1500],"bilder/projekte/jordi-diez-fernandez/jordi-diez-fernandez-moritz-rehbein-09.jpg":[1440,1920],"bilder/projekte/jordi-diez-fernandez/jordi-diez-fernandez-moritz-rehbein-10.jpg":[1440,1920],"bilder/projekte/jordi-diez-fernandez/jordi-diez-fernandez-moritz-rehbein-11.jpg":[1440,1920],"bilder/projekte/jordi-diez-fernandez/jordi-diez-fernandez-moritz-rehbein-12.jpg":[1920,1080],"bilder/projekte/jordi-diez-fernandez/jordi-diez-fernandez-moritz-rehbein-13.jpg":[1920,1281],"bilder/projekte/jordi-diez-fernandez/jordi-diez-fernandez-moritz-rehbein-14.jpg":[1440,1920],"bilder/projekte/jordi-diez-fernandez/jordi-diez-fernandez-moritz-rehbein-15.jpg":[1440,1920],"bilder/projekte/jordi-diez-fernandez/jordi-diez-fernandez-moritz-rehbein-16.jpg":[1440,1920],"bilder/projekte/jordi-diez-fernandez/jordi-diez-fernandez-moritz-rehbein-17.jpg":[1440,1920],"bilder/projekte/samuel-salcedo/samuel-salcedo-moritz-rehbein-01.jpg":[1125,1500],"bilder/projekte/samuel-salcedo/samuel-salcedo-moritz-rehbein-02.jpg":[1125,1500],"bilder/projekte/samuel-salcedo/samuel-salcedo-moritz-rehbein-03.jpg":[1125,1500],"bilder/projekte/samuel-salcedo/samuel-salcedo-moritz-rehbein-04.jpg":[1440,1920],"bilder/projekte/samuel-salcedo/samuel-salcedo-moritz-rehbein-05.jpg":[1920,1281],"bilder/projekte/samuel-salcedo/samuel-salcedo-moritz-rehbein-06.jpg":[1920,1440],"bilder/projekte/samuel-salcedo/samuel-salcedo-moritz-rehbein-07.jpg":[1440,1920],"bilder/projekte/samuel-salcedo/samuel-salcedo-moritz-rehbein-08.jpg":[1440,1920],"bilder/projekte/samuel-salcedo/samuel-salcedo-moritz-rehbein-09.jpg":[1920,1920],"bilder/projekte/samuel-salcedo/samuel-salcedo-moritz-rehbein-10.jpg":[1440,1920],"bilder/projekte/samuel-salcedo/samuel-salcedo-moritz-rehbein-11.jpg":[1920,1440],"bilder/projekte/samuel-salcedo/samuel-salcedo-moritz-rehbein-12.jpg":[1440,1920],"bilder/projekte/samuel-salcedo/samuel-salcedo-moritz-rehbein-13.jpg":[1440,1920],"bilder/projekte/walden7/walden7_01.jpg":[1125,1500],"bilder/projekte/walden7/walden7_02.jpg":[1125,1500]};
+
+function imgRel(url) { return url.replace(/^bilder\//, ''); }
+
+// srcset listing each variant narrower than the original, then the original
+function imgSrcset(url) {
+  const m = IMG_META[url];
+  if (!m) return '';
+  const parts = IMG_VARIANTS.filter(v => v < m[0])
+    .map(v => `bilder-${v}/${imgRel(url)} ${v}w`);
+  parts.push(`${url} ${m[0]}w`);
+  return parts.length > 1 ? parts.join(', ') : '';
+}
+
+// Apply srcset/sizes/width/height to an <img> that already has its src
+function applyImgMeta(img, url, sizes) {
+  const m = IMG_META[url];
+  if (!m) return img;
+  const ss = imgSrcset(url);
+  if (ss) { img.srcset = ss; if (sizes) img.sizes = sizes; }
+  img.width = m[0]; img.height = m[1];
+  return img;
+}
+
+// Same, as attribute string for innerHTML-built markup
+function imgMetaAttrs(url, sizes) {
+  const m = IMG_META[url];
+  if (!m) return '';
+  const ss = imgSrcset(url);
+  const parts = [];
+  if (ss) { parts.push(`srcset="${ss}"`); if (sizes) parts.push(`sizes="${sizes}"`); }
+  parts.push(`width="${m[0]}"`, `height="${m[1]}"`);
+  return ' ' + parts.join(' ');
+}
+
+// Hero slides are CSS backgrounds, so pick a variant by CSS width only —
+// deliberately ignoring devicePixelRatio so this matches the media queries
+// on the <link rel=preload> tags and never causes a second fetch.
+function heroVariant(url) {
+  const m = IMG_META[url];
+  if (!m) return url;
+  const w = window.innerWidth;
+  const pick = w <= 768 ? 800 : w <= 1600 ? 1400 : null;
+  return (pick && pick < m[0]) ? `bilder-${pick}/${imgRel(url)}` : url;
+}
 
 let state = {
   "site": {
@@ -2316,6 +2358,10 @@ function navigate(target, projectId, _noHistory) {
 // HOME — RENDER PROJECTS
 // ══════════════════════════════════════════════════════════════
 const SHADES = ['#141414','#111','#161616','#131313','#0f0f0f'];
+// Measured widest rendered width of the grid slots: covers reach ~65vw on
+// desktop, the side thumbs only ~22vw; mobile stacks both to full width.
+const GRID_SIZES_COVER = '(max-width: 768px) 94vw, 66vw';
+const GRID_SIZES_SIDE  = '(max-width: 768px) 94vw, 25vw';
 
 function renderProjects() {
   const grid = document.getElementById('projectsGrid');
@@ -2329,9 +2375,9 @@ function renderProjects() {
     // fetchpriority=low: the whole grid sits below the 100vh hero, so it must
     // not outrank the hero image in the request queue (no lazy loading though —
     // that made images arrive out of order)
-    const coverEl = p.cover ? `<img src="${p.cover}" alt="${p.title}" fetchpriority="low" decoding="async">` : `<div class="img-ph" style="background:${c};min-height:${mh}"></div>`;
-    const secEl   = p.secondary ? `<img src="${p.secondary}" alt="" fetchpriority="low" decoding="async">` : `<div class="img-ph" style="background:${c==='#141414'?'#111':'#141414'};min-height:280px"></div>`;
-    const tertEl  = p.tertiary ? `<img src="${p.tertiary}" alt="" fetchpriority="low" decoding="async">` : `<div class="img-ph" style="background:#111;min-height:280px"></div>`;
+    const coverEl = p.cover ? `<img src="${p.cover}" alt="${p.title}" fetchpriority="low" decoding="async"${imgMetaAttrs(p.cover, GRID_SIZES_COVER)}>` : `<div class="img-ph" style="background:${c};min-height:${mh}"></div>`;
+    const secEl   = p.secondary ? `<img src="${p.secondary}" alt="" fetchpriority="low" decoding="async"${imgMetaAttrs(p.secondary, GRID_SIZES_SIDE)}>` : `<div class="img-ph" style="background:${c==='#141414'?'#111':'#141414'};min-height:280px"></div>`;
+    const tertEl  = p.tertiary ? `<img src="${p.tertiary}" alt="" fetchpriority="low" decoding="async"${imgMetaAttrs(p.tertiary, GRID_SIZES_SIDE)}>` : `<div class="img-ph" style="background:#111;min-height:280px"></div>`;
     const metaLabel = p.year === 'ongoing' ? `ONGOING | ${p.series}` : p.series;
     const piHTML = `<div class="pi">
           <div class="p-series">${metaLabel}</div>
@@ -2670,6 +2716,19 @@ function buildSectionEl(s, idx) {
   return wrap;
 }
 
+// Widest slot per section layout as a share of the viewport (derived from the
+// grid/max-width rules in the .sec-* CSS). Feeds `sizes` so the browser can
+// pick the smallest variant that still covers the slot. Mobile stacks almost
+// everything to full width.
+const SEC_SLOT_VW = {
+  s1:46, s2:95, sv:95, s3:95,
+  d1:55, d2:49, d3:43, d4:60, d5:28, d6:59,
+  t1:52, t2:30, t3:29, t4:43, t5:53, t6:43, t7:42
+};
+function secSizes(type) {
+  return `(max-width: 768px) 94vw, ${SEC_SLOT_VW[type] || 60}vw`;
+}
+
 function buildSlot(s, idx, slotIdx) {
   const slot = document.createElement('div');
   slot.className = 'sec-slot';
@@ -2688,7 +2747,11 @@ function buildSlot(s, idx, slotIdx) {
     slot.appendChild(card);
     slot.style.cursor = editMode ? 'text' : 'default';
   } else if (url) {
-    const img = document.createElement('img'); img.src = url; img.alt = '';
+    // srcset/sizes before src — assigning src first kicks off a fetch of the
+    // full-size original before the candidate list is known
+    const img = document.createElement('img'); img.alt = '';
+    applyImgMeta(img, url, secSizes(s.type));
+    img.src = url;
     slot.appendChild(img);
   } else {
     const ph = document.createElement('div'); ph.className = 'sec-empty'; slot.appendChild(ph);
@@ -3465,31 +3528,38 @@ document.querySelectorAll('.fyear').forEach(el=>el.textContent=new Date().getFul
 document.getElementById('edit-toggle').style.display='none';
 
 function applyHeroImages() {
-  state.site.heroImages.forEach((url, idx) => {
+  document.querySelectorAll('.hero-slide').forEach((slide, idx) => {
+    // The CMS writes to state; data-bg is the baked fallback for a fresh visitor
+    const url = (state.site.heroImages && state.site.heroImages[idx]) || slide.dataset.bg || '';
     if (!url) return;
-    const slide = document.getElementById('slide-'+idx);
-    if (!slide || slide.style.backgroundImage) return;
-    // Slide 0 is the first impression — load it now. The others aren't visible
-    // for 6s+, so park their URL and fetch them once slide 0 is in (otherwise
-    // they compete with it for bandwidth and the hero shows up seconds late).
-    if (idx === 0) slide.style.backgroundImage = `url(${url})`;
-    else slide.dataset.bg = url;
+    // Slide 0 is the first impression — it's already painted by the inline
+    // bootstrap above. The others aren't visible for 6s+, so park their URL and
+    // fetch them only once slide 0 is in; loading them up front stole its
+    // bandwidth and pushed the hero back by seconds.
+    // data-bg is never removed — it's the source of truth that survives a
+    // publish, and the inline background-image is stripped on save so the
+    // deferral resets cleanly on the next load.
+    slide.dataset.bg = url;
+    if (idx === 0 && !slide.style.backgroundImage) {
+      slide.style.backgroundImage = `url(${heroVariant(url)})`;
+    }
   });
 }
 
 function loadDeferredHeroSlides() {
-  const pending = [...document.querySelectorAll('.hero-slide[data-bg]')];
+  // Everything past slide 0 that hasn't been given its background yet
+  const pending = [...document.querySelectorAll('.hero-slide[data-bg]')]
+    .filter(s => s.id !== 'slide-0' && !s.style.backgroundImage);
   if (!pending.length) return;
   let left = pending.length;
   pending.forEach(s => {
-    const url = s.dataset.bg;
-    delete s.dataset.bg;
-    s.style.backgroundImage = `url(${url})`;
+    const variant = heroVariant(s.dataset.bg);
+    s.style.backgroundImage = `url(${variant})`;
     // Restart the slideshow clock once these are actually decoded, so the first
     // transition never fades to a slide whose image hasn't arrived yet
     const probe = new Image();
     probe.onload = probe.onerror = () => { if (--left === 0) startSlideshow(); };
-    probe.src = url;
+    probe.src = variant;
   });
 }
 
@@ -3499,11 +3569,14 @@ function loadDeferredHeroSlides() {
 function scheduleDeferredHeroSlides() {
   let done = false;
   const run = () => { if (!done) { done = true; loadDeferredHeroSlides(); } };
-  const first = state.site.heroImages && state.site.heroImages[0];
+  // Probe whatever slide 0 actually resolved to (same URL, so this is a cache
+  // hit rather than a second request)
+  const bg = (document.getElementById('slide-0') || {}).style;
+  const first = bg && (bg.backgroundImage || '').match(/url\(["']?([^"')]+)/);
   if (first) {
     const probe = new Image();
     probe.onload = probe.onerror = run;
-    probe.src = first;
+    probe.src = first[1];
     if (probe.complete) run();
   }
   setTimeout(run, 4000);
@@ -3617,10 +3690,10 @@ function stripTransientClasses(html) {
   html = html.replace(/(<a[^>]*\bhome-nav\b[^>]*style="[^"]*?)display:\s*none;?\s*/g, '$1');
   // Strip runtime font-measurement spans baked by fitName
   html = html.replace(/<span style="position: absolute; top: -9999px[^>]+>[^<]*<\/span>/g, '');
-  // Strip the inline background-image from hero slides after the first (the CMS
-  // sets it for live preview) so they stay deferred on next load — data-bg,
-  // which carries the URL for loadDeferredHeroSlides(), is kept.
-  html = html.replace(/(<div class="hero-slide(?: active)?" id="slide-[1-9]\d*"[^>]*?)\s*style="[^"]*"/g, '$1');
+  // Strip the inline background-image from every hero slide (set at runtime by
+  // the bootstrap script / CMS preview) so the deferral resets on the next
+  // load. data-bg, which carries the URL, is deliberately kept.
+  html = html.replace(/(<div class="hero-slide(?: active)?" id="slide-\d+"[^>]*?)\s*style="[^"]*"/g, '$1');
   // Reset hero slideshow to slide 0: remove active from all slides/dots, then add to index 0
   html = html.replace(/(<div class="hero-slide)(?: active)?(" id="slide-)/g, '$1$2');
   html = html.replace(/(<div class="hero-slide)(" id="slide-0")/, '$1 active$2');
@@ -3649,6 +3722,12 @@ function getPublishedHTML(html) {
   // Empty the project canvas — otherwise whichever project was last open in
   // the editor gets baked into the home page and its images preload on every visit
   html = html.replace(/<div id="proj-canvas">[\s\S]*<\/div><\/div>\n\n  <!-- Canvas edit toolbar -->/, '<div id="proj-canvas"></div>\n\n  <!-- Canvas edit toolbar -->');
+  // Empty the home grid too. renderProjects() rebuilds it on every load with
+  // srcset; leaving the baked copy in means the preload scanner fetches every
+  // full-size original before the JS swaps in the right variant (double load).
+  // Matches the markup occurrence, not this pattern further down the script,
+  // because replace() without /g only touches the first hit.
+  html = html.replace(/<div id="projectsGrid">[\s\S]*?<\/div>\s*<\/section>/, '<div id="projectsGrid"></div>\n  </section>');
   return html;
 }
 
