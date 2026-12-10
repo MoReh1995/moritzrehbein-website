@@ -18,6 +18,7 @@
 <meta name="twitter:image" content="https://moritzrehbein.de/bilder/hero/skulptur.jpg">
 <link rel="icon" type="image/svg+xml" href="fonts/favicon.svg">
 <link rel="preload" href="fonts/type/Druk Wide-Super-Web.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="bilder/hero/skulptur.jpg" as="image" fetchpriority="high">
 <style>
 @font-face {
   font-family: 'DM Sans';
@@ -819,8 +820,8 @@ footer { padding:52px 48px; display:flex; justify-content:space-between; align-i
   <!-- HERO -->
   <section id="hero">
     <div class="hero-slide active" id="slide-0" style="background-image: url(&quot;bilder/hero/skulptur.jpg&quot;);"></div>
-    <div class="hero-slide" id="slide-1" style="background-image: url(&quot;bilder/hero/kupfersee.jpg&quot;);"></div>
-    <div class="hero-slide" id="slide-2" style="background-image: url(&quot;bilder/hero/slide2.jpg&quot;);"></div>
+    <div class="hero-slide" id="slide-1" data-bg="bilder/hero/kupfersee.jpg"></div>
+    <div class="hero-slide" id="slide-2" data-bg="bilder/hero/slide2.jpg"></div>
     <div id="hero-name-wrap">
       <div id="hero-name-clone"></div>
     </div>
@@ -2325,9 +2326,12 @@ function renderProjects() {
     div.style.transitionDelay = `${i * 0.06}s`;
     const c = SHADES[i % SHADES.length];
     const mh = p.layout==='lc' ? '72vh' : p.layout==='la' ? '520px' : p.layout==='ld' ? '600px' : p.layout==='lf' ? '65vh' : '420px';
-    const coverEl = p.cover ? `<img src="${p.cover}" alt="${p.title}">` : `<div class="img-ph" style="background:${c};min-height:${mh}"></div>`;
-    const secEl   = p.secondary ? `<img src="${p.secondary}" alt="">` : `<div class="img-ph" style="background:${c==='#141414'?'#111':'#141414'};min-height:280px"></div>`;
-    const tertEl  = p.tertiary ? `<img src="${p.tertiary}" alt="">` : `<div class="img-ph" style="background:#111;min-height:280px"></div>`;
+    // fetchpriority=low: the whole grid sits below the 100vh hero, so it must
+    // not outrank the hero image in the request queue (no lazy loading though —
+    // that made images arrive out of order)
+    const coverEl = p.cover ? `<img src="${p.cover}" alt="${p.title}" fetchpriority="low" decoding="async">` : `<div class="img-ph" style="background:${c};min-height:${mh}"></div>`;
+    const secEl   = p.secondary ? `<img src="${p.secondary}" alt="" fetchpriority="low" decoding="async">` : `<div class="img-ph" style="background:${c==='#141414'?'#111':'#141414'};min-height:280px"></div>`;
+    const tertEl  = p.tertiary ? `<img src="${p.tertiary}" alt="" fetchpriority="low" decoding="async">` : `<div class="img-ph" style="background:#111;min-height:280px"></div>`;
     const metaLabel = p.year === 'ongoing' ? `ONGOING | ${p.series}` : p.series;
     const piHTML = `<div class="pi">
           <div class="p-series">${metaLabel}</div>
@@ -3462,13 +3466,47 @@ document.getElementById('edit-toggle').style.display='none';
 
 function applyHeroImages() {
   state.site.heroImages.forEach((url, idx) => {
-    if (url) {
-      const slide = document.getElementById('slide-'+idx);
-      if (slide && !slide.style.backgroundImage) {
-        slide.style.backgroundImage = `url(${url})`;
-      }
-    }
+    if (!url) return;
+    const slide = document.getElementById('slide-'+idx);
+    if (!slide || slide.style.backgroundImage) return;
+    // Slide 0 is the first impression — load it now. The others aren't visible
+    // for 6s+, so park their URL and fetch them once slide 0 is in (otherwise
+    // they compete with it for bandwidth and the hero shows up seconds late).
+    if (idx === 0) slide.style.backgroundImage = `url(${url})`;
+    else slide.dataset.bg = url;
   });
+}
+
+function loadDeferredHeroSlides() {
+  const pending = [...document.querySelectorAll('.hero-slide[data-bg]')];
+  if (!pending.length) return;
+  let left = pending.length;
+  pending.forEach(s => {
+    const url = s.dataset.bg;
+    delete s.dataset.bg;
+    s.style.backgroundImage = `url(${url})`;
+    // Restart the slideshow clock once these are actually decoded, so the first
+    // transition never fades to a slide whose image hasn't arrived yet
+    const probe = new Image();
+    probe.onload = probe.onerror = () => { if (--left === 0) startSlideshow(); };
+    probe.src = url;
+  });
+}
+
+// Trigger the deferred slides as soon as slide 0 has arrived (same cache entry,
+// so this fires without a second request), with a timeout as a safety net so
+// they're always in place before the slideshow advances at 6s.
+function scheduleDeferredHeroSlides() {
+  let done = false;
+  const run = () => { if (!done) { done = true; loadDeferredHeroSlides(); } };
+  const first = state.site.heroImages && state.site.heroImages[0];
+  if (first) {
+    const probe = new Image();
+    probe.onload = probe.onerror = run;
+    probe.src = first;
+    if (probe.complete) run();
+  }
+  setTimeout(run, 4000);
 }
 
 function init() {
@@ -3502,6 +3540,7 @@ function init() {
   if (_bakedBlend) { currentBlend = _bakedBlend; state.site.blend = _bakedBlend; }
   if (_bakedBlendOp != null) { currentBlendOpacity = _bakedBlendOp; state.site.blendOpacity = _bakedBlendOp; }
   applyHeroImages();
+  scheduleDeferredHeroSlides();
   // Reset to slide 0 without transition (avoids flash if baked state has wrong active slide)
   document.querySelectorAll('.hero-slide').forEach(s => s.style.transition = 'none');
   document.querySelectorAll('.hero-slide').forEach((s,i) => s.classList.toggle('active', i===0));
@@ -3578,6 +3617,10 @@ function stripTransientClasses(html) {
   html = html.replace(/(<a[^>]*\bhome-nav\b[^>]*style="[^"]*?)display:\s*none;?\s*/g, '$1');
   // Strip runtime font-measurement spans baked by fitName
   html = html.replace(/<span style="position: absolute; top: -9999px[^>]+>[^<]*<\/span>/g, '');
+  // Strip the inline background-image from hero slides after the first (the CMS
+  // sets it for live preview) so they stay deferred on next load — data-bg,
+  // which carries the URL for loadDeferredHeroSlides(), is kept.
+  html = html.replace(/(<div class="hero-slide(?: active)?" id="slide-[1-9]\d*"[^>]*?)\s*style="[^"]*"/g, '$1');
   // Reset hero slideshow to slide 0: remove active from all slides/dots, then add to index 0
   html = html.replace(/(<div class="hero-slide)(?: active)?(" id="slide-)/g, '$1$2');
   html = html.replace(/(<div class="hero-slide)(" id="slide-0")/, '$1 active$2');
