@@ -23,7 +23,7 @@ if not m:
 hero = m.group(1)
 html, n = re.subn(
     r'(<link rel="preload" href=")[^"]*(" as="image" fetchpriority="high">)',
-    lambda mm: mm.group(1) + hero + mm.group(2), html, count=1)
+    lambda mm: mm.group(1) + '/' + hero + mm.group(2), html, count=1)
 if n != 1:
     sys.exit('! Hero-Preload-Tag nicht gefunden')
 
@@ -122,23 +122,43 @@ def entry_page(route_js, title, description, url, image):
     return page
 
 
+# Projects sit directly at /<slug>/ to keep shared links short, so a slug must
+# never shadow something else at the repo root.
+RESERVED = {'bilder', 'bilder-800', 'bilder-1400', 'fonts', 'scripts', 'projekte',
+            'assets', 'static', '.git', '.github'} | set(OVERLAY_PAGES)
+
+# Only directories listed here are ever deleted, so pruning can never wander
+# into bilder/ or fonts/.
+LEDGER = '.generated-pages.json'
+try:
+    with open(LEDGER) as f:
+        previous = set(json.load(f))
+except (OSError, ValueError):
+    previous = set()
+
 written, urls = [], [f'{SITE}/']
 
 for p in state.get('projects', []):
     if p.get('hidden'):
         continue
     slug = p.get('slug') or slugify(p.get('title')) or p['id']
+    if slug in RESERVED:
+        # keep the longer form rather than clobbering a real directory
+        print(f'  ! "{slug}" ist ein reservierter Name -> bleibt unter /projekte/{slug}/')
+        folder = f'projekte/{slug}'
+    else:
+        folder = slug
     title = f"{p.get('title', '').strip()} — {BRAND}"
     desc = strip_tags(p.get('desc')) or f"{strip_tags(p.get('series'))} — {BRAND}. {TAGLINE}"
     if len(desc) > 300:
         desc = desc[:297].rsplit(' ', 1)[0] + '…'
-    url = f'{SITE}/projekte/{slug}/'
-    cover = p.get('cover') or 'bilder/hero/skulptur.jpg'
+    url = f'{SITE}/{folder}/'
+    cover = p.get('cover') or hero
     route = '{page:"project",id:%s}' % json.dumps(p['id'])
-    os.makedirs(f'projekte/{slug}', exist_ok=True)
-    with open(f'projekte/{slug}/index.html', 'w', encoding='utf-8') as f:
+    os.makedirs(folder, exist_ok=True)
+    with open(f'{folder}/index.html', 'w', encoding='utf-8') as f:
         f.write(entry_page(route, title, desc, url, f'{SITE}/{cover}'))
-    written.append(f'projekte/{slug}/')
+    written.append(folder)
     urls.append(url)
 
 for name, (label, desc) in OVERLAY_PAGES.items():
@@ -147,13 +167,20 @@ for name, (label, desc) in OVERLAY_PAGES.items():
     with open(f'{name}/index.html', 'w', encoding='utf-8') as f:
         f.write(entry_page('{page:%s}' % json.dumps(name),
                            f'{label} — {BRAND}', desc, url, f'{SITE}/{hero}'))
-    written.append(f'{name}/')
+    written.append(name)
     urls.append(url)
 
-# drop folders of projects that were renamed, hidden or deleted
-for stale in sorted(set(glob.glob('projekte/*/')) - {w for w in written}):
-    shutil.rmtree(stale)
-    print(f'  entfernt (verwaist): {stale}')
+# drop pages we generated earlier that are no longer wanted (renamed, hidden,
+# deleted, or moved to a shorter path)
+for stale in sorted(previous - set(written)):
+    if os.path.isdir(stale):
+        shutil.rmtree(stale)
+        print(f'  entfernt (verwaist): {stale}/')
+if os.path.isdir('projekte') and not os.listdir('projekte'):
+    os.rmdir('projekte')
+
+with open(LEDGER, 'w') as f:
+    json.dump(sorted(written), f, indent=0)
 
 today = datetime.date.today().isoformat()
 with open('sitemap.xml', 'w', encoding='utf-8') as f:

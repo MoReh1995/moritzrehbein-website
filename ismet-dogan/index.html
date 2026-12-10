@@ -1,19 +1,19 @@
 <!DOCTYPE html>
 <html lang="de" style="--footer-color: #888;"><head>
 <base href="/">
-<title>GIL GELPI — Moritz Rehbein</title>
-<meta name="description" content="ARTTYCO | STUDIO VISIT — Moritz Rehbein. Dokumentarischer und künstlerischer Fotograf aus Hamburg.">
-<link rel="canonical" href="https://moritzrehbein.de/projekte/gil-gelpi/">
+<title>ISMET DOGAN — Moritz Rehbein</title>
+<meta name="description" content="STUDIO VISIT — Moritz Rehbein. Dokumentarischer und künstlerischer Fotograf aus Hamburg.">
+<link rel="canonical" href="https://moritzrehbein.de/ismet-dogan/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="GIL GELPI — Moritz Rehbein">
-<meta property="og:description" content="ARTTYCO | STUDIO VISIT — Moritz Rehbein. Dokumentarischer und künstlerischer Fotograf aus Hamburg.">
-<meta property="og:url" content="https://moritzrehbein.de/projekte/gil-gelpi/">
-<meta property="og:image" content="https://moritzrehbein.de/bilder/projekte/gil-gelpi/gil-gelpi-moritz-rehbein-01.jpg">
+<meta property="og:title" content="ISMET DOGAN — Moritz Rehbein">
+<meta property="og:description" content="STUDIO VISIT — Moritz Rehbein. Dokumentarischer und künstlerischer Fotograf aus Hamburg.">
+<meta property="og:url" content="https://moritzrehbein.de/ismet-dogan/">
+<meta property="og:image" content="https://moritzrehbein.de/bilder/projekte/ismet-dogan/ismet-dogan_02.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="GIL GELPI — Moritz Rehbein">
-<meta name="twitter:description" content="ARTTYCO | STUDIO VISIT — Moritz Rehbein. Dokumentarischer und künstlerischer Fotograf aus Hamburg.">
-<meta name="twitter:image" content="https://moritzrehbein.de/bilder/projekte/gil-gelpi/gil-gelpi-moritz-rehbein-01.jpg">
-<script>window.__route={page:"project",id:"p1"};</script>
+<meta name="twitter:title" content="ISMET DOGAN — Moritz Rehbein">
+<meta name="twitter:description" content="STUDIO VISIT — Moritz Rehbein. Dokumentarischer und künstlerischer Fotograf aus Hamburg.">
+<meta name="twitter:image" content="https://moritzrehbein.de/bilder/projekte/ismet-dogan/ismet-dogan_02.jpg">
+<script>window.__route={page:"project",id:"p6"};</script>
 
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -850,7 +850,8 @@ footer { padding:52px 48px; display:flex; justify-content:space-between; align-i
     (function(){
       if (window.__route && window.__route.page) return;
       var s = document.getElementById('slide-0'), u = s && s.dataset.bg;
-      if (u) s.style.backgroundImage = 'url(' + u + ')';
+      var abs = (location.protocol === 'http:' || location.protocol === 'https:') ? '/' + u : u;
+      s.style.backgroundImage = 'url(' + abs + ')';
     })();
     </script>
     <div id="hero-name-wrap">
@@ -1459,13 +1460,24 @@ const IMG_META = {"bilder/hero/blitz.jpg":[2000,1333],"bilder/hero/kupfersee.jpg
 
 function imgRel(url) { return url.replace(/^bilder\//, ''); }
 
+// Image URLs go out root-relative when served over http(s). Relying on
+// <base href="/"> is not safe: WebKit has shipped versions that resolve srcset
+// candidates against the document URL instead, which turns every image on a
+// nested entry page like /projekte/gil-gelpi/ into a 404 (Safari then draws its
+// broken-image question mark). Left relative on file://, where there is no
+// meaningful root — that's how editor.html is opened.
+function assetUrl(p) {
+  if (!p || /^(?:[a-z]+:|\/)/i.test(p)) return p;
+  return (location.protocol === 'http:' || location.protocol === 'https:') ? '/' + p : p;
+}
+
 // srcset listing each variant narrower than the original, then the original
 function imgSrcset(url) {
   const m = IMG_META[url];
   if (!m) return '';
   const parts = IMG_VARIANTS.filter(v => v < m[0])
-    .map(v => `bilder-${v}/${imgRel(url)} ${v}w`);
-  parts.push(`${url} ${m[0]}w`);
+    .map(v => `${assetUrl(`bilder-${v}/${imgRel(url)}`)} ${v}w`);
+  parts.push(`${assetUrl(url)} ${m[0]}w`);
   return parts.length > 1 ? parts.join(', ') : '';
 }
 
@@ -1488,7 +1500,7 @@ function imgMetaAttrs(url, sizes, deferred) {
   const parts = [];
   const ss = m ? imgSrcset(url) : '';
   if (ss) { parts.push(`${p}srcset="${ss}"`); if (sizes) parts.push(`sizes="${sizes}"`); }
-  parts.push(`${p}src="${url}"`);
+  parts.push(`${p}src="${assetUrl(url)}"`);
   if (m) parts.push(`width="${m[0]}"`, `height="${m[1]}"`);
   return ' ' + parts.join(' ');
 }
@@ -2305,7 +2317,7 @@ function routeUrl(target, projectId) {
     if (target === 'home') return '/';
     if (target !== 'project') return `/${target}/`;
     const p = state.projects.find(x => x.id === projectId);
-    return p ? `/projekte/${projectSlug(p)}/` : '/';
+    return p ? `/${projectSlug(p)}/` : '/';
   }
   // file:// fallback — keep the current file, vary only the hash
   const h = target === 'home' ? '' : target === 'project' ? 'project/' + (projectId||'') : target;
@@ -2324,11 +2336,13 @@ function routeFromUrl() {
 
   if (USE_PATHS) {
     const seg = location.pathname.replace(/^\/+|\/+$/g, '').split('/');
-    if (seg[0] === 'projekte' && seg[1]) {
-      const p = state.projects.find(x => projectSlug(x) === seg[1]);
+    if (OVERLAY_PAGES.includes(seg[0])) return go(seg[0]);
+    // projects live at /<slug>/; /projekte/<slug>/ was the first scheme and
+    // still resolves, in case anything out there points at it
+    const slug = (seg[0] === 'projekte' && seg[1]) ? seg[1] : seg[0];
+    if (slug) {
+      const p = state.projects.find(x => projectSlug(x) === slug);
       if (p) return go('project', p.id);
-    } else if (OVERLAY_PAGES.includes(seg[0])) {
-      return go(seg[0]);
     }
   }
   // #hash routes: the file:// path, and anything still linking the old scheme
@@ -2839,7 +2853,7 @@ function buildSlot(s, idx, slotIdx) {
     // full-size original before the candidate list is known
     const img = document.createElement('img'); img.alt = '';
     applyImgMeta(img, url, secSizes(s.type));
-    img.src = url;
+    img.src = assetUrl(url);
     slot.appendChild(img);
   } else {
     const ph = document.createElement('div'); ph.className = 'sec-empty'; slot.appendChild(ph);
@@ -3627,7 +3641,7 @@ function applyHeroImages() {
     // is hidden behind the overlay, so releaseHomeMedia() paints it later
     const entryIsOverlay = window.__route && window.__route.page;
     if (idx === 0 && !slide.style.backgroundImage && !entryIsOverlay) {
-      slide.style.backgroundImage = `url(${url})`;
+      slide.style.backgroundImage = `url(${assetUrl(url)})`;
     }
   });
 }
@@ -3640,12 +3654,12 @@ function loadDeferredHeroSlides() {
   let left = pending.length;
   pending.forEach(s => {
     const url = s.dataset.bg;
-    s.style.backgroundImage = `url(${url})`;
+    s.style.backgroundImage = `url(${assetUrl(url)})`;
     // Restart the slideshow clock once these are actually decoded, so the first
     // transition never fades to a slide whose image hasn't arrived yet
     const probe = new Image();
     probe.onload = probe.onerror = () => { if (--left === 0) startSlideshow(); };
-    probe.src = url;
+    probe.src = assetUrl(url);
   });
 }
 
@@ -3662,7 +3676,7 @@ function releaseHomeMedia() {
   _homeMediaReleased = true;
   const s0 = document.getElementById('slide-0');
   if (s0 && !s0.style.backgroundImage && s0.dataset.bg) {
-    s0.style.backgroundImage = `url(${s0.dataset.bg})`;
+    s0.style.backgroundImage = `url(${assetUrl(s0.dataset.bg)})`;
   }
   loadDeferredHeroSlides();
   promoteGridImages();
