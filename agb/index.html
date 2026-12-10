@@ -1,0 +1,3899 @@
+<!DOCTYPE html>
+<html lang="de" style="--footer-color: #888;"><head>
+<base href="/">
+<title>AGB — Moritz Rehbein</title>
+<meta name="description" content="Allgemeine Geschäftsbedingungen von Moritz Rehbein.">
+<link rel="canonical" href="https://moritzrehbein.de/agb/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AGB — Moritz Rehbein">
+<meta property="og:description" content="Allgemeine Geschäftsbedingungen von Moritz Rehbein.">
+<meta property="og:url" content="https://moritzrehbein.de/agb/">
+<meta property="og:image" content="https://moritzrehbein.de/bilder/hero/skulptur.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AGB — Moritz Rehbein">
+<meta name="twitter:description" content="Allgemeine Geschäftsbedingungen von Moritz Rehbein.">
+<meta name="twitter:image" content="https://moritzrehbein.de/bilder/hero/skulptur.jpg">
+<script>window.__route={page:"agb"};</script>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+
+
+
+
+
+
+
+
+
+
+
+<link rel="icon" type="image/svg+xml" href="fonts/favicon.svg">
+<link rel="preload" href="fonts/type/Druk Wide-Super-Web.woff2" as="font" type="font/woff2" crossorigin>
+<!-- Hero preload (href kept in sync with slide-0's data-bg at publish time).
+     Always the full-size original: the hero is background-size:cover across the
+     whole viewport, so on a tall phone it has to cover the screen *height* —
+     a 16:9 source would need >4000px of width for that. Downscaled variants
+     were visibly soft there, so the hero is the one place we don't shrink. -->
+<style>
+@font-face {
+  font-family: 'DM Sans';
+  src: url('fonts/dmsans-300.woff2') format('woff2');
+  font-weight: 300 400; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: 'DM Sans';
+  src: url('fonts/dmsans-300i.woff2') format('woff2');
+  font-weight: 300 400; font-style: italic; font-display: swap;
+}
+@font-face {
+  font-family: 'Druk Wide Super';
+  src: url('fonts/type/Druk Wide-Super-Web.woff2') format('woff2'),
+       url('fonts/type/Druk Wide-Super-Web.woff') format('woff');
+  font-weight: 900; font-style: normal; font-display: swap;
+}
+
+:root {
+  /* ── FARBEN ── hier kannst du alle Farben anpassen */
+  --bg:     #0a0a0a;   /* Seitenhintergrund */
+  --fg:     #f0ede8;   /* Hauptschriftfarbe */
+  --grey:   #666;      /* dezente Texte (Jahr, Labels) */
+  --mid:    #999;      /* mittlere Texte (Serie, Nav) */
+  --accent: #c8b89a;   /* Akzentfarbe */
+
+  /* ── SCHRIFTGRÖSSEN ── */
+  --fs-label: 11px;    /* kleine Labels (Serie, Jahr) */
+  --fs-nav:   11px;    /* Navigation */
+  --fs-meta:  11px;    /* Metadaten unter Projekten */
+}
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body {
+  background:var(--bg); color:var(--fg);
+  font-family:'DM Sans',sans-serif;
+  overflow-x:hidden; cursor:default;
+}
+
+/* CURSOR */
+
+/* ── PAGES ── home always in flow; others as fixed overlay */
+#page-home { display:block; }
+#page-info, #page-impressum, #page-datenschutz, #page-agb, #page-project { display:none; }
+#page-info.active, #page-impressum.active, #page-datenschutz.active, #page-agb.active, #page-project.active {
+  display:block; position:fixed; inset:0; overflow-y:auto; z-index:200;
+  background:var(--bg); -webkit-overflow-scrolling:touch;
+}
+
+/* ── HEADER BAR ── */
+#name-bar {
+  position:fixed; top:0; left:0; right:0; z-index:500;
+  pointer-events:none;
+}
+#name-bar:not(.js-ready) { opacity:0; }
+#bar-bg { display:none; }
+/* Hintergrund bleibt transparent – mix-blend-mode Effekt */
+#bar-name {
+  display:block; width:100%;
+  font-family:'Druk Wide Super','Impact','Arial Black',sans-serif;
+  font-weight:900; font-size:10vw;
+  letter-spacing:0.18em; text-transform:uppercase;
+  text-align:center; color:var(--fg);
+  line-height:0.9; padding:0 0 4px;
+  white-space:nowrap; overflow:visible;
+  user-select:none;
+}
+#bar-nav {
+  display:flex; justify-content:center; gap:40px;
+  padding:10px 0 12px;
+  opacity:0; transform:translateY(-6px);
+  transition:opacity .45s,transform .45s;
+  pointer-events:none;
+}
+#bar-nav.visible { opacity:1; transform:translateY(0); pointer-events:all; }
+.nav-link {
+  font-family:'DM Sans',sans-serif;
+  font-size:var(--fs-nav); letter-spacing:.26em; text-transform:uppercase;
+  color:var(--mid); text-decoration:none; cursor:pointer; transition:color .3s;
+  background:none; border:none; padding:0;
+}
+.nav-link:hover { color:var(--fg); }
+
+/* ── HERO ── */
+#hero {
+  position:relative; width:100vw; height:100vh; overflow:hidden;
+}
+.hero-slide {
+  position:absolute; inset:0;
+  background-size:cover; background-position:center;
+  opacity:0; transition:opacity 1.6s ease;
+}
+.hero-slide.active { opacity:1; }
+.hero-slide:nth-child(1) { background-color:#181512; }
+.hero-slide:nth-child(2) { background-color:#101418; }
+.hero-slide:nth-child(3) { background-color:#141210; }
+#hero::after {
+  content:''; position:absolute; inset:0;
+  background:linear-gradient(to bottom,rgba(10,10,10,0) 0%,rgba(10,10,10,0) 50%,rgba(10,10,10,.45) 100%);
+  pointer-events:none; z-index:2;
+}
+.slide-dots {
+  position:absolute; bottom:30px; right:48px;
+  display:flex; gap:7px; z-index:10;
+}
+.slide-dot {
+  width:4px; height:4px; border-radius:50%;
+  background:rgba(240,237,232,.22);
+  transition:background .4s,transform .4s;
+}
+.slide-dot.active { background:var(--fg); transform:scale(1.5); }
+#hero-name-wrap {
+  position:absolute; bottom:12vh; left:0; right:0;
+  z-index:20; text-align:center; will-change:transform;
+}
+
+/* ── WORK SECTION ── */
+#work { padding:180px 48px 160px; }
+.section-label {
+  font-family:'DM Sans',sans-serif;
+  font-size:9px; letter-spacing:.36em; text-transform:uppercase;
+  color:var(--grey); margin-bottom:80px;
+}
+
+/* ── PROJECT ENTRIES ── */
+.project-entry { display:grid; margin-bottom:178px; cursor:default; gap:0; row-gap:8px; }
+.project-entry .pm, .project-entry .ps, .project-entry .pt, .project-entry .p-title { cursor:pointer; }
+
+/* Layout A: großes Bild links (62%), Info + kleines Bild rechts */
+.project-entry.la { grid-template-columns:62% 1fr; grid-template-rows:1fr auto; min-height:65vh; }
+.project-entry.la .pm { grid-column:1; grid-row:1/3; }
+.project-entry.la .ps { grid-column:2; grid-row:1; margin-top:8%; margin-left:5%; }
+.project-entry.la .pi { grid-column:2; grid-row:2; padding:16px 0 0 5%; align-self:end; }
+
+/* Layout B: Info links, großes Bild rechts (60%) */
+.project-entry.lb { grid-template-columns:1fr 60%; align-items:start; min-height:60vh; gap:5%; }
+.project-entry.lb .pm { grid-column:2; grid-row:1; }
+.project-entry.lb .ps { display:none; }
+.project-entry.lb .pi { grid-column:1; grid-row:1; padding-top:8%; }
+
+/* Layout C: Vollbild mit Text-Overlay unten */
+.project-entry.lc { grid-template-columns:1fr; min-height:78vh; position:relative; }
+.project-entry.lc .pm { grid-column:1; grid-row:1; }
+.project-entry.lc .pi {
+  grid-column:1; grid-row:1; position:absolute; bottom:0; left:0; right:0;
+  padding:56px 48px; background:linear-gradient(transparent,rgba(10,10,10,.85)); z-index:2;
+}
+.pm,.ps,.pt { overflow:hidden; }
+.pm img,.ps img,.pt img {
+  width:100%; height:auto; display:block;
+  transition:transform 1.1s cubic-bezier(.25,.46,.45,.94);
+}
+.project-entry:hover .pm img,.project-entry:hover .ps img,.project-entry:hover .pt img { transform:scale(1.04); }
+.img-ph { width:100%; display:block; min-height:420px; }
+.project-entry.la .pm .img-ph { min-height:520px; }
+.project-entry.lc .pm .img-ph { min-height:72vh; }
+
+/* Layout D: Portrait-dominant – schmales Bild links, Info rechts */
+.project-entry.ld { grid-template-columns:38% 1fr; min-height:85vh; }
+.project-entry.ld .pm { grid-column:1; grid-row:1; }
+.project-entry.ld .ps { display:none; }
+.project-entry.ld .pi { grid-column:2; grid-row:1; padding:10% 5% 8% 8%; justify-content:center; }
+.project-entry.ld .pm .img-ph { min-height:600px; }
+
+/* Layout E: 3 Bilder nebeneinander, Info darunter */
+.project-entry.le { grid-template-columns:1fr 1fr 1fr; gap:7px; }
+.project-entry.le .pm { grid-column:1; grid-row:1; }
+.project-entry.le .ps { grid-column:2; grid-row:1; display:block; }
+.project-entry.le .pt { grid-column:3; grid-row:1; overflow:hidden; }
+.project-entry.le .pt img { width:100%; height:auto; display:block; transition:transform 1.1s cubic-bezier(.25,.46,.45,.94); }
+.project-entry.le:hover .pt img { transform:scale(1.04); }
+.project-entry.le .pi { grid-column:1/4; grid-row:2; padding:10px 0 0; }
+.project-entry.le .pm .img-ph,
+.project-entry.le .ps .img-ph { min-height:50vh; }
+
+/* Layout F: 2 gleich große Bilder nebeneinander, Info darunter */
+.project-entry.lf { grid-template-columns:1fr 1fr; gap:7px; }
+.project-entry.lf .pm { grid-column:1; grid-row:1; }
+.project-entry.lf .ps { grid-column:2; grid-row:1; display:block; }
+.project-entry.lf .pt { display:none; }
+.project-entry.lf .pi { grid-column:1/3; grid-row:2; padding:10px 0 0; }
+.project-entry.lf .pm .img-ph,
+.project-entry.lf .ps .img-ph { min-height:65vh; }
+
+/* Layout G: Editorial Spread — Hauptbild links (mit Rand), kleineres Bild rechts versetzt */
+.project-entry.lg {
+  grid-template-columns: 8% 50% 5% 24% 1fr;
+  align-items: start;
+}
+.project-entry.lg .pm { grid-column:2; grid-row:1; }
+.project-entry.lg .ps { grid-column:4; grid-row:1; display:block; padding-top:18%; }
+.project-entry.lg .pt { display:none; }
+.project-entry.lg .pi { grid-column:2; grid-row:2; padding-top:8px; }
+
+/* Layout H: Editorial Spread — kleines Bild links versetzt, Hauptbild rechts (mit Rand) */
+.project-entry.lh {
+  grid-template-columns: 1fr 24% 5% 50% 8%;
+  align-items: start;
+}
+.project-entry.lh .pm { grid-column:4; grid-row:1; }
+.project-entry.lh .ps { grid-column:2; grid-row:1; display:block; padding-top:22%; }
+.project-entry.lh .pt { display:none; }
+.project-entry.lh .pi { grid-column:4; grid-row:2; padding-top:8px; }
+
+/* Layout I: Editorial Solo — ein Bild zentriert, nicht fullbleed, mit viel Luft */
+.project-entry.li {
+  grid-template-columns: 15% 70% 15%;
+  align-items: start;
+}
+.project-entry.li .pm { grid-column:2; grid-row:1; }
+.project-entry.li .ps { display:none; }
+.project-entry.li .pt { display:none; }
+.project-entry.li .pi { grid-column:2; grid-row:2; padding-top:8px; }
+
+/* Layout J: Trio symmetrisch — zwei gleich groß außen, kleines Bild mittig zentriert */
+.project-entry.lj {
+  grid-template-columns: 8% 27% 5% 20% 5% 27% 8%;
+  align-items: center;
+}
+.project-entry.lj .pm { grid-column:2; grid-row:1; }
+.project-entry.lj .ps { grid-column:4; grid-row:1; display:block; }
+.project-entry.lj .pt { grid-column:6; grid-row:1; display:block; }
+.project-entry.lj .pi { grid-column:2/7; grid-row:2; padding-top:10px; }
+
+/* Layout K: Trio asymmetrisch — großes Bild links, kleines mittig-unten, großes rechts */
+.project-entry.lk {
+  grid-template-columns: 5% 30% 4% 22% 4% 30% 5%;
+  align-items: end;
+}
+.project-entry.lk .pm { grid-column:2; grid-row:1; }
+.project-entry.lk .ps { grid-column:4; grid-row:1; display:block; margin-bottom:8%; }
+.project-entry.lk .pt { grid-column:6; grid-row:1; display:block; }
+.project-entry.lk .pi { grid-column:2/7; grid-row:2; padding-top:10px; }
+.pi { display:flex; flex-direction:column; justify-content:flex-end; }
+.p-series {
+  font-family:'DM Sans',sans-serif;
+  font-size:var(--fs-label); letter-spacing:.22em; text-transform:uppercase;
+  color:var(--mid); margin-bottom:10px;
+}
+.p-title {
+  font-family:'Druk Wide Super','Impact','Arial Black',sans-serif;
+  font-weight:900; font-size:clamp(22px,2.8vw,46px);
+  color:var(--fg); text-decoration:none; display:block;
+  cursor:pointer; line-height:1; letter-spacing:.06em; transition:opacity .4s;
+}
+.p-title:hover { opacity:.45; }
+.p-year {
+  font-family:'DM Sans',sans-serif;
+  font-size:var(--fs-meta); letter-spacing:.18em; color:var(--grey); margin-top:14px;
+}
+.reveal { opacity:0; transform:translateY(30px); transition:opacity .9s,transform .9s; }
+.reveal.in { opacity:1; transform:translateY(0); }
+
+/* ── NAME: startet unten im Hero, scrollt nach oben ── */
+#bar-name {
+  opacity: 0;
+  will-change: transform;
+  text-shadow: 0 0 120px rgba(240,237,232,0.28), 0 0 40px rgba(240,237,232,0.12);
+  transition: opacity 2.0s ease, text-shadow 1.4s ease;
+}
+#name-bar.loaded #bar-name { opacity:1; }
+#name-bar.sticky #bar-name { text-shadow: none; }
+
+/* ── INFO PAGE ── */
+#page-info { padding:140px 48px 120px; }
+.info-name {
+  font-family:'Druk Wide Super','Impact','Arial Black',sans-serif;
+  font-weight:900; font-size:clamp(36px,4.5vw,68px);
+  color:var(--fg); letter-spacing:.06em; margin-bottom:24px; line-height:1;
+  text-transform:uppercase;
+}
+.info-bio {
+  font-family:'DM Sans',sans-serif; font-size:17px; font-weight:300; font-style:italic;
+  color:#999; line-height:1.9; margin-bottom:40px; max-width:540px;
+}
+.info-bio p { margin:0 0 22px; }
+.info-bio p:last-child { margin-bottom:0; }
+.info-grid { display:grid; grid-template-columns:1fr; max-width:560px; }
+.info-img-ph { min-height:560px; max-width:420px; }
+#info-portrait { display:none; }
+.info-contact { display:flex; flex-direction:column; gap:14px; margin-bottom:40px; }
+.info-contact a,.info-contact span {
+  font-family:'DM Sans',sans-serif; font-size:10px; letter-spacing:.2em; text-transform:uppercase;
+  color:var(--grey); text-decoration:none; cursor:pointer; transition:color .2s;
+}
+.info-contact a:hover { color:var(--fg); }
+
+/* ── INFO PAGE: CV ── */
+.cv-section { max-width:760px; padding:0 48px 64px; }
+.cv-title {
+  font-family:'DM Sans',sans-serif; font-size:9px; letter-spacing:.36em;
+  text-transform:uppercase; color:var(--grey); margin-bottom:48px;
+}
+.cv-header {
+  font-family:'DM Sans',sans-serif; font-size:13px; line-height:2;
+  color:var(--mid); margin-bottom:56px;
+}
+.cv-header strong {
+  display:block; font-family:'Druk Wide Super','Impact','Arial Black',sans-serif;
+  font-weight:900; font-size:clamp(20px,2.4vw,28px); letter-spacing:.06em;
+  color:var(--fg); text-transform:uppercase; margin-bottom:10px;
+}
+.cv-header a { color:var(--mid); text-decoration:none; transition:color .2s; }
+.cv-header a:hover { color:var(--fg); }
+.cv-group { margin-bottom:44px; }
+.cv-group:last-child { margin-bottom:0; }
+.cv-group-title {
+  font-family:'DM Sans',sans-serif; font-size:9px; letter-spacing:.32em;
+  text-transform:uppercase; color:var(--mid); margin-bottom:20px;
+}
+.cv-entry {
+  display:grid; grid-template-columns:84px 1fr; gap:24px;
+  font-family:'DM Sans',sans-serif; font-size:13px; line-height:1.7;
+  color:var(--fg); margin-bottom:16px;
+}
+.cv-entry:last-child { margin-bottom:0; }
+.cv-year { color:var(--grey); font-size:12px; letter-spacing:.04em; }
+.cv-detail {
+  display:block; color:var(--grey); font-size:11.5px; line-height:1.6; margin-top:4px;
+}
+
+/* ── PROJECT PAGE ── */
+#page-project { min-height:100vh; }
+.proj-nav { display:none; }
+.proj-back {
+  font-family:'DM Sans',sans-serif; font-size:10px; letter-spacing:.22em;
+  text-transform:uppercase; color:var(--mid); cursor:pointer;
+  display:flex; align-items:center; gap:10px; transition:color .3s;
+  background:none; border:none;
+}
+.proj-back:hover { color:var(--fg); }
+.proj-header { padding:16px 48px 60px; }
+.proj-series-label {
+  font-family:'DM Sans',sans-serif;
+  font-size:9px; letter-spacing:.32em; text-transform:uppercase;
+  color:var(--mid); margin-bottom:16px;
+}
+.proj-title-large {
+  font-family:'Druk Wide Super','Impact','Arial Black',sans-serif;
+  font-weight:900; font-size:clamp(24px,3vw,38px);
+  line-height:.92; letter-spacing:.03em; color:var(--fg); margin-bottom:36px;
+  text-transform:uppercase;
+}
+.proj-desc-text {
+  font-family:'DM Sans',sans-serif; font-size:17px; font-style:italic; font-weight:300;
+  color:#999; line-height:1.9; max-width:560px; margin-bottom:16px;
+}
+.proj-meta-text {
+  font-family:'DM Sans',sans-serif; font-size:9px; letter-spacing:.18em;
+  text-transform:uppercase; color:var(--grey);
+}
+
+/* ── FREE CANVAS (legacy) ── */
+#proj-canvas {
+  position:relative; width:100%; padding:20px 0 160px;
+}
+.media-item { position:absolute; user-select:none; }
+.media-item img,.media-item video { display:block; width:100%; height:100%; object-fit:cover; }
+
+/* ── PROJECT SECTIONS ── */
+.proj-section { padding:0 48px 0; position:relative; }
+.proj-section:first-child { padding-top:190px; }
+.sec-inner { width:100%; }
+.sec-slot { overflow:hidden; position:relative; }
+.sec-slot img { width:100%; height:auto; display:block; }
+.sec-slot video { width:100%; height:auto; display:block; }
+.sec-slot iframe { width:100%; aspect-ratio:16/9; display:block; border:none; }
+.sec-empty { background:#161616; aspect-ratio:4/5; width:100%; }
+body:not(.editing) .sec-empty { display:none; }
+.sec-caption {
+  font-family:'DM Sans',sans-serif; font-size:11px;
+  letter-spacing:.08em; color:var(--mid); margin-top:12px;
+  outline:none;
+}
+.sec-text {
+  font-family:'DM Sans',sans-serif; font-size:14px;
+  line-height:1.9; color:var(--mid); max-width:52%; outline:none;
+}
+
+/* S1 – single centered */
+.sec-s1 .sec-inner { display:flex; justify-content:center; }
+.sec-s1 .sec-slot { width:46%; }
+/* S2 – full width */
+.sec-s2 .sec-slot { width:100%; }
+/* D1 – small left + large right */
+.sec-d1 .sec-inner { display:grid; grid-template-columns:28fr 52fr; gap:3%; max-width:88%; margin:0 auto; align-items:start; }
+.sec-d1 .sec-slot:first-child { margin-top:15%; }
+/* D2 – large left + small right */
+.sec-d2 .sec-inner { display:grid; grid-template-columns:44fr 32fr; gap:4%; align-items:end; max-width:84%; margin:0 auto; }
+.sec-d2 .sec-slot:last-child { margin-bottom:15%; }
+/* D3 – two equal */
+.sec-d3 .sec-inner { display:grid; grid-template-columns:1fr 1fr; gap:3%; max-width:88%; margin:0 auto; }
+/* T1 – large left + two stacked right */
+.sec-t1 .sec-inner { display:grid; grid-template-columns:44fr 26fr; gap:3%; max-width:82%; margin:0 auto; }
+.sec-stack { display:flex; flex-direction:column; gap:3%; }
+/* T2 – three equal */
+.sec-t2 .sec-inner { display:grid; grid-template-columns:1fr 1fr 1fr; gap:2%; max-width:92%; margin:0 auto; }
+/* T3 – tall + small center (off-center) + tall — 4-col grid for asymmetric gap */
+.sec-t3 .sec-inner { display:grid; grid-template-columns:28fr 14fr 10fr 28fr; gap:3%; align-items:start; max-width:84%; margin:0 auto; }
+.sec-t3 .sec-slot:nth-child(2) { margin-top:46%; }
+.sec-t3 .sec-slot:nth-child(3) { grid-column:4; margin-top:8%; }
+/* D4 – sehr unterschiedliche Größen, kleines Bild freischwebend mittig */
+.sec-d4 .sec-inner { display:grid; grid-template-columns:60fr 22fr; gap:5%; align-items:start; max-width:82%; margin:0 auto; }
+.sec-d4 .sec-slot:last-child { margin-top:36%; }
+/* T4 – zwei kleine nebeneinander links + großes rechts versetzt */
+.sec-t4 .sec-inner { display:grid; grid-template-columns:20fr 20fr 6fr 42fr; gap:3%; align-items:start; max-width:90%; margin:0 auto; }
+.sec-t4 .sec-slot:nth-child(3) { grid-column:4; margin-top:22%; }
+/* T5 – asymmetrische Reihe oben + ein Bild unten freischwebend */
+.sec-t5 .sec-inner { display:grid; grid-template-columns:54fr 34fr; column-gap:4%; row-gap:6%; align-items:start; max-width:86%; margin:0 auto; }
+.sec-t5 .sec-slot:nth-child(2) { margin-top:12%; }
+.sec-t5 .sec-slot:nth-child(3) { width:58%; margin-left:24%; }
+/* D5 – Portrait-Diptychon */
+.sec-d5 .sec-inner { display:grid; grid-template-columns:1fr 1fr; gap:3px; max-width:56%; margin:0 auto; }
+/* D6 – Schweres Offset */
+.sec-d6 .sec-inner { display:grid; grid-template-columns:22fr 5fr 54fr; align-items:start; max-width:88%; margin:0 auto; }
+.sec-d6 .sec-slot:first-child { margin-bottom:18%; }
+.sec-d6 .sec-slot:last-child { grid-column:3; }
+/* T6 – Duo oben + Solo unten */
+.sec-t6 .sec-inner { display:grid; grid-template-columns:1fr 1fr; gap:3%; row-gap:4%; max-width:88%; margin:0 auto; }
+.sec-t6 .sec-slot:nth-child(3) { grid-column:1/3; max-width:55%; margin:0 auto; }
+/* T7 – Vertikale Spalte */
+.sec-t7 .sec-inner { display:flex; flex-direction:column; gap:3%; max-width:42%; margin:0 auto; }
+/* S3 – Kinematisch (3:1 ratio) */
+.sec-s3 .sec-slot { width:100%; overflow:hidden; }
+.sec-s3 .sec-slot img { width:100%; height:34vw; object-fit:cover; display:block; }
+/* SV – video */
+.sec-sv .sec-slot { width:100%; }
+/* TX – text block */
+.sec-tx .sec-inner { max-width:52%; margin:0 auto; }
+
+/* Section edit controls */
+.sec-ctrl { display:none; position:absolute; top:10px; right:56px; gap:4px; z-index:20; }
+.proj-section:first-child .sec-ctrl { top:200px; }
+body.editing .sec-ctrl { display:flex; }
+.sec-ctrl-btn {
+  background:rgba(10,10,10,.94); border:1px solid #333; color:var(--mid);
+  font-size:11px; padding:4px 9px; cursor:pointer;
+  font-family:'DM Sans',sans-serif; letter-spacing:.04em; transition:color .2s,border-color .2s;
+}
+.sec-ctrl-btn:hover { color:var(--fg); border-color:#555; }
+.sec-ctrl-btn.del { color:#844; }
+.sec-ctrl-btn.del:hover { color:#e66; }
+/* Upload overlay */
+body.editing .sec-slot { cursor:pointer; }
+body.editing .sec-slot::after {
+  content:'+ Bild wählen'; position:absolute; inset:0;
+  background:rgba(0,0,0,.44); display:flex; align-items:center; justify-content:center;
+  font-family:'DM Sans',sans-serif; font-size:10px; letter-spacing:.1em;
+  color:var(--accent); opacity:0; transition:opacity .2s; pointer-events:none; z-index:5;
+}
+body.editing .sec-slot:hover::after { opacity:1; }
+
+/* Section picker panel */
+#section-picker {
+  position:fixed; bottom:0; left:0; right:0;
+  background:#0f0f0f; border-top:2px solid rgba(240,237,232,.12);
+  z-index:4500; padding:24px 48px 36px;
+  transform:translateY(100%); transition:transform .4s cubic-bezier(.77,0,.175,1);
+}
+#section-picker.open { transform:translateY(0); }
+.sp-head { display:flex; justify-content:space-between; align-items:center; margin-bottom:18px; }
+.sp-title { font-family:'DM Sans',sans-serif; font-size:9px; letter-spacing:.18em; text-transform:uppercase; color:var(--grey); }
+.sp-close { background:none; border:none; color:var(--grey); font-size:20px; cursor:pointer; line-height:1; transition:color .2s; }
+.sp-close:hover { color:var(--fg); }
+.sp-grid { display:flex; flex-wrap:wrap; gap:10px; }
+.sp-item { cursor:pointer; border:1px solid #222; padding:10px 10px 8px; transition:border-color .2s; width:90px; }
+.sp-item:hover { border-color:var(--accent); }
+.sp-thumb { height:50px; display:flex; align-items:flex-end; gap:3px; margin-bottom:7px; }
+.sp-label { font-family:'DM Sans',sans-serif; font-size:8px; letter-spacing:.05em; color:var(--grey); text-align:center; line-height:1.4; }
+.media-item.selected { outline:2px solid var(--accent); outline-offset:2px; z-index:50!important; }
+body.editing .media-item { cursor:move; }
+.resize-handle {
+  position:absolute; bottom:-6px; right:-6px;
+  width:14px; height:14px; background:var(--accent);
+  border:2px solid var(--bg); cursor:se-resize; display:none; z-index:10;
+}
+.media-item.selected .resize-handle { display:block; }
+
+[contenteditable] { outline:none; }
+body.editing [contenteditable] { border-bottom:1px dashed rgba(200,184,154,.3); cursor:text!important; }
+body.editing [contenteditable]:focus { border-bottom-color:var(--accent); }
+body.editing [contenteditable]:empty::before { content:attr(data-placeholder); color:var(--grey); font-style:italic; }
+
+/* ── EDIT TOOLBAR ── */
+#edit-toggle {
+  position:fixed; bottom:28px; right:28px;
+  background:rgba(16,16,16,.97); border:1px solid #2a2a2a; color:var(--accent);
+  font-family:'DM Sans',sans-serif; font-size:10px; letter-spacing:.14em; text-transform:uppercase;
+  padding:10px 18px; cursor:pointer; z-index:3001; transition:background .2s,color .2s;
+}
+#edit-toggle:hover { background:#1e1e1e; }
+#edit-toggle.on { color:var(--bg); background:var(--accent); }
+#edit-toolbar {
+  position:fixed; bottom:28px; left:50%; transform:translateX(-50%);
+  background:rgba(14,14,14,.97); border:1px solid #2a2a2a;
+  display:none; align-items:center; z-index:3000;
+}
+.tb-btn {
+  padding:10px 16px; background:none; border:none; border-right:1px solid #2a2a2a;
+  color:var(--mid); font-family:'DM Sans',sans-serif;
+  font-size:10px; letter-spacing:.12em; text-transform:uppercase;
+  cursor:pointer; transition:color .2s,background .2s; white-space:nowrap;
+}
+.tb-btn:last-child { border-right:none; }
+.tb-btn:hover { color:var(--fg); background:rgba(255,255,255,.04); }
+.tb-btn.ac { color:var(--accent); }
+.tb-btn.ac:hover { color:var(--fg); }
+
+
+/* ── SECTION SPACING SLIDER ── */
+.sec-spacing-slider { cursor:ew-resize; }
+.sec-spacing-band {
+  position:absolute; bottom:0; left:48px; right:48px;
+  display:flex; align-items:center; justify-content:center;
+  border-top:1px dashed rgba(200,180,140,.25); pointer-events:none;
+  font-family:'DM Sans',sans-serif; font-size:9px; color:rgba(200,180,140,.5);
+  letter-spacing:.08em;
+}
+body:not(.editing) .sec-spacing-band { display:none; }
+
+/* ── SLOT TOGGLE BUTTON ── */
+.slot-toggle {
+  display:none; position:absolute; top:8px; left:8px; z-index:10;
+  background:rgba(10,10,10,.92); border:1px solid #444; color:var(--accent);
+  font-family:'DM Sans',sans-serif; font-size:10px; letter-spacing:.08em;
+  padding:5px 10px; cursor:pointer; line-height:1; transition:border-color .2s, background .2s;
+}
+.slot-toggle:hover { border-color:var(--accent); color:var(--fg); }
+body.editing .slot-toggle { display:block; }
+
+/* ── TEXT CARD ── */
+.sec-txtcard {
+  font-family:'DM Sans',sans-serif; display:flex; flex-direction:column;
+  justify-content:center; width:100%; min-height:200px; box-sizing:border-box;
+  padding:8%; outline:none; color:var(--fg); font-size:15px; line-height:1.5;
+}
+.sec-txtcard p { margin:0 0 .8em; }
+.sec-txtcard:focus-within { outline:1px dashed rgba(200,184,154,.35); }
+
+/* ── TEXT FORMAT TOOLBAR ── */
+#txt-fmt {
+  position:fixed; bottom:80px; left:50%; transform:translateX(-50%);
+  background:rgba(14,14,14,.97); border:1px solid #2a2a2a;
+  display:none; align-items:center; z-index:3001; gap:0; white-space:nowrap;
+}
+.tf-fw {
+  padding:8px 11px; background:none; border:none; border-right:1px solid #2a2a2a;
+  color:var(--mid); font-family:'DM Sans',sans-serif;
+  font-size:10px; letter-spacing:.06em; cursor:pointer;
+  transition:color .2s, background .2s; white-space:nowrap;
+}
+.tf-fw:hover { color:var(--fg); background:rgba(255,255,255,.04); }
+.tf-fw.active { color:var(--accent); background:rgba(200,184,154,.06); }
+.tf-sep { width:1px; background:#2a2a2a; align-self:stretch; flex-shrink:0; }
+.tf-label { font-family:'DM Sans',sans-serif; font-size:9px; letter-spacing:.12em; color:var(--grey); padding:0 5px 0 9px; user-select:none; }
+.tf-range { width:65px; accent-color:var(--accent); cursor:pointer; margin:0 3px; flex-shrink:0; }
+.tf-val { font-family:'DM Sans',sans-serif; font-size:9px; color:var(--grey); min-width:28px; padding-right:6px; user-select:none; }
+.tf-clr { width:14px; height:14px; border-radius:50%; border:1px solid #444; cursor:pointer; margin:0 4px; flex-shrink:0; }
+.tf-clr:hover { transform:scale(1.2); }
+
+/* ── ITEM CONTROLS PANEL ── */
+#item-ctrl {
+  position:fixed; top:80px; right:28px;
+  background:rgba(14,14,14,.97); border:1px solid #2a2a2a;
+  padding:20px; z-index:3000; width:210px; display:none;
+}
+#item-ctrl.vis { display:block; }
+.ic-title {
+  font-family:'DM Sans',sans-serif; font-size:9px; letter-spacing:.22em; text-transform:uppercase;
+  color:var(--accent); margin-bottom:14px; padding-bottom:8px; border-bottom:1px solid #222;
+}
+.ic-group { margin-bottom:12px; }
+.ic-label { font-family:'DM Sans',sans-serif; font-size:9px; letter-spacing:.12em; text-transform:uppercase; color:var(--grey); display:block; margin-bottom:4px; }
+.ic-row { display:flex; align-items:center; gap:8px; }
+.ic-row input[type=range] { flex:1; }
+.ic-val { font-family:'DM Sans',sans-serif; font-size:10px; color:var(--grey); min-width:36px; }
+.ic-sel {
+  width:100%; background:rgba(255,255,255,.04); border:1px solid #222;
+  color:var(--fg); font-family:'DM Sans',sans-serif; font-size:12px; padding:6px 8px; outline:none;
+}
+.ic-btn {
+  width:100%; padding:7px; background:none; border:1px solid #2a2a2a; color:var(--mid);
+  font-family:'DM Sans',sans-serif; font-size:9px; letter-spacing:.12em; text-transform:uppercase;
+  cursor:pointer; transition:border-color .2s,color .2s; margin-top:5px;
+}
+.ic-btn:hover { border-color:var(--accent); color:var(--fg); }
+.ic-btn.del:hover { border-color:#e05; color:#e05; }
+
+/* ── EDITOR SETTINGS PANEL ── */
+#editor-panel {
+  position:fixed; bottom:0; left:0; right:0;
+  background:#0f0f0f; border-top:2px solid rgba(240,237,232,0.7); z-index:2500;
+  box-shadow:0 -4px 40px rgba(0,0,0,.6);
+  transform:translateY(100%); transition:transform .5s cubic-bezier(.77,0,.175,1);
+  max-height:56vh; overflow-y:auto; padding:36px 48px 44px;
+}
+#editor-panel.open { transform:translateY(0); }
+.ep-tabs {
+  display:flex; border-bottom:1px solid #222; margin-bottom:28px;
+  position:sticky; top:0; background:#0f0f0f; z-index:10; padding-top:4px;
+}
+.ep-tab {
+  padding:10px 18px; font-family:'DM Sans',sans-serif;
+  font-size:9px; letter-spacing:.2em; text-transform:uppercase;
+  color:var(--grey); cursor:pointer; border-bottom:2px solid transparent; transition:color .2s,border-color .2s; white-space:nowrap;
+}
+.ep-tab:hover { color:var(--fg); }
+.ep-tab.active { color:var(--fg); border-bottom-color:var(--accent); }
+.ep-pane { display:none; grid-template-columns:repeat(3,1fr); gap:40px; }
+.ep-pane.active { display:grid; }
+.ep-close { position:absolute; top:20px; right:36px; background:none; border:none; color:var(--grey); font-size:20px; cursor:pointer; transition:color .2s; }
+.ep-close:hover { color:var(--fg); }
+.ep-col-title { font-family:'DM Sans',sans-serif; font-size:9px; letter-spacing:.28em; text-transform:uppercase; color:var(--accent); margin-bottom:20px; padding-bottom:8px; border-bottom:1px solid #202020; }
+.ep-group { margin-bottom:16px; }
+.ep-label { font-family:'DM Sans',sans-serif; font-size:9px; letter-spacing:.14em; text-transform:uppercase; color:var(--grey); display:block; margin-bottom:5px; }
+.ep-input { width:100%; background:rgba(255,255,255,.04); border:1px solid #222; color:var(--fg); font-family:'DM Sans',sans-serif; font-size:13px; padding:8px 10px; outline:none; transition:border-color .2s; }
+.ep-input:focus { border-color:var(--accent); }
+.ls-row { display:flex; align-items:center; gap:10px; margin-top:6px; }
+.ls-row input[type=range] { flex:1; }
+.ls-val { font-family:'DM Sans',sans-serif; font-size:10px; color:var(--grey); min-width:38px; }
+.hero-slots { display:grid; grid-template-columns:repeat(3,1fr); gap:6px; margin-top:8px; }
+.hero-slot { aspect-ratio:16/9; background:#181818; border:1px dashed #2a2a2a; display:flex; align-items:center; justify-content:center; font-size:20px; color:#333; cursor:pointer; overflow:hidden; position:relative; transition:border-color .2s; }
+.hero-slot:hover { border-color:var(--accent); }
+.hero-slot img { width:100%; height:100%; object-fit:cover; position:absolute; inset:0; }
+.blend-opts { display:flex; gap:6px; flex-wrap:wrap; margin-top:6px; }
+.blend-opt { padding:5px 10px; border:1px solid #2a2a2a; font-family:'DM Sans',sans-serif; font-size:10px; letter-spacing:.08em; color:var(--mid); cursor:pointer; transition:border-color .2s,color .2s; }
+.blend-opt:hover,.blend-opt.active { border-color:var(--accent); color:var(--fg); }
+.ep-btn { background:var(--accent); color:#0a0a0a; font-family:'DM Sans',sans-serif; font-size:10px; letter-spacing:.14em; text-transform:uppercase; border:none; padding:10px 20px; cursor:pointer; transition:opacity .2s; margin-top:8px; display:inline-block; }
+.ep-btn:hover { opacity:.85; }
+
+/* ── FOOTER ── */
+footer { padding:52px 48px; display:flex; justify-content:space-between; align-items:center; border-top:1px solid #181818; }
+.footer-copy { font-family:'DM Sans',sans-serif; font-size:9px; letter-spacing:.14em; text-transform:uppercase; color:var(--footer-color, var(--mid)); }
+.footer-links { display:flex; gap:28px; }
+.footer-links a { font-family:'DM Sans',sans-serif; font-size:9px; letter-spacing:.14em; text-transform:uppercase; color:var(--footer-color, var(--mid)); text-decoration:none; cursor:pointer; transition:color .2s; }
+.footer-links a:hover { color:var(--fg); }
+
+/* ── AUTO-SAVE TOAST ── */
+#save-toast {
+  position:fixed; bottom:80px; right:28px; z-index:4000;
+  background:#1a1a1a; border:1px solid #2a2a2a;
+  color:var(--mid); font-family:'DM Sans',sans-serif;
+  font-size:10px; letter-spacing:.1em; text-transform:uppercase;
+  padding:8px 16px; opacity:0; pointer-events:none;
+  transition:opacity .4s ease;
+}
+#save-toast.visible { opacity:1; }
+
+/* ── DATENSCHUTZ-BANNER ── */
+#privacy-banner {
+  position:fixed; bottom:0; left:0; right:0; z-index:3000;
+  background:rgba(10,10,10,.97); border-top:1px solid #222;
+  padding:14px 32px; display:flex; align-items:center; justify-content:space-between; gap:24px;
+  font-family:'DM Sans',sans-serif; font-size:12px; letter-spacing:.04em; color:var(--mid);
+  transform:translateY(0); transition:transform .4s ease;
+}
+#privacy-banner.hidden { transform:translateY(100%); }
+#privacy-banner a { color:var(--mid); text-decoration:underline; }
+#privacy-banner button {
+  background:none; border:1px solid #333; color:var(--fg);
+  font-family:'DM Sans',sans-serif; font-size:11px; letter-spacing:.08em;
+  padding:8px 18px; cursor:pointer; white-space:nowrap; flex-shrink:0;
+  transition:border-color .2s;
+}
+#privacy-banner button:hover { border-color:var(--accent); }
+
+/* ── SETTINGS BUTTON ── */
+#settings-toggle {
+  position:fixed; bottom:28px; right:28px;
+  background:rgba(16,16,16,.97); border:1px solid #2a2a2a; color:var(--accent);
+  font-family:'DM Sans',sans-serif; font-size:10px; letter-spacing:.14em; text-transform:uppercase;
+  padding:10px 18px; cursor:pointer; z-index:3001;
+  opacity:0; pointer-events:none; transition:background .2s, opacity .3s;
+}
+#settings-toggle:hover { background:#1e1e1e; }
+#settings-toggle.visible { opacity:1; pointer-events:all; }
+
+/* Edit-Toggle auf Projektseite ebenfalls versteckt */
+#edit-toggle { opacity:0; pointer-events:none; transition:background .2s, color .2s, opacity .3s; }
+#edit-toggle:hover, #edit-toggle.visible { opacity:1; pointer-events:all; }
+
+@media(max-width:768px) {
+
+  footer { padding:36px 24px; flex-direction:column; align-items:center; gap:16px; text-align:center; }
+  .footer-links { gap:20px; }
+
+  #bar-name { letter-spacing:.06em; padding-left:.06em; }
+  #work { padding:80px 20px 80px; }
+  .section-label { margin-bottom:48px; }
+
+  /* Alle Projektlayouts auf Mobile einspaltrig */
+  .project-entry.la,
+  .project-entry.lb { grid-template-columns:1fr; gap:16px; min-height:auto; }
+  .project-entry.la .pm,
+  .project-entry.lb .pm { grid-column:1; grid-row:1; }
+  .project-entry.la .ps,
+  .project-entry.lb .ps { display:none; }
+  .project-entry.la .pi,
+  .project-entry.lb .pi { grid-column:1; grid-row:2; padding:8px 0 0; }
+  .project-entry.lc { min-height:55vw; }
+  .project-entry.lg,
+  .project-entry.lh { grid-template-columns:1fr; }
+  .project-entry.lg .pm,
+  .project-entry.lh .pm { grid-column:1; grid-row:1; }
+  .project-entry.lg .ps,
+  .project-entry.lh .ps { grid-column:1; grid-row:2; display:block; padding-top:0; margin-top:4px; }
+  .project-entry.lg .pi,
+  .project-entry.lh .pi { grid-column:1; grid-row:3; padding-top:6px; }
+  .project-entry.lj,
+  .project-entry.lk { grid-template-columns:1fr 1fr; gap:4px; align-items:start; }
+  .project-entry.lj .pm { grid-column:1; grid-row:1; }
+  .project-entry.lj .ps { grid-column:2; grid-row:1; display:block; margin-bottom:0; }
+  .project-entry.lj .pt { grid-column:1/3; grid-row:2; display:block; margin-bottom:0; }
+  .project-entry.lj .pi { grid-column:1/3; grid-row:3; padding-top:6px; }
+  .project-entry.lk .pm { grid-column:2; grid-row:1; }
+  .project-entry.lk .ps { grid-column:1; grid-row:1; display:block; margin-bottom:0; }
+  .project-entry.lk .pt { grid-column:1/3; grid-row:2; display:block; margin-bottom:0; }
+  .project-entry.lk .pi { grid-column:1/3; grid-row:3; padding-top:6px; }
+  .project-entry.li { grid-template-columns:5% 1fr 5%; }
+
+  .project-entry { margin-bottom:80px; }
+  .p-title { font-size:clamp(20px,5vw,36px); }
+
+  .info-grid { grid-template-columns:1fr; gap:0; max-width:100%; }
+  #page-info { padding:80px 20px 80px; }
+  .cv-section { padding:0 20px 48px; }
+  .cv-entry { grid-template-columns:60px 1fr; gap:14px; }
+  .ep-pane { grid-template-columns:1fr; }
+  #editor-panel { width:100vw; left:0; right:0; }
+  .media-item { position:relative!important; left:0!important; top:0!important; width:100%!important; height:auto!important; margin-bottom:4px; }
+  #edit-toolbar { flex-wrap:wrap; }
+  #settings-toggle, #edit-toggle { bottom:16px; right:16px; }
+  /* Sections mobile */
+  .proj-header { padding:40px 20px 18px; }
+  #proj-canvas { padding:0 0 60px; }
+  .proj-section { padding:0 20px 24px !important; }
+  .proj-section:first-child { padding-top:calc(var(--name-bar-h, 63px) + 24px) !important; }
+  body:not(.editing) .sec-caption:empty { display:none; }
+  .sec-s1 .sec-inner { justify-content:flex-start; }
+  .sec-s1 .sec-slot { width:100%; }
+  .sec-d1 .sec-inner,.sec-d2 .sec-inner,.sec-d3 .sec-inner,.sec-d4 .sec-inner,
+  .sec-t1 .sec-inner,.sec-t2 .sec-inner,.sec-t3 .sec-inner,.sec-t4 .sec-inner,.sec-t5 .sec-inner {
+    display:flex; flex-direction:column; gap:20px; max-width:100%;
+  }
+  .sec-stack { gap:20px; }
+  .sec-d1 .sec-slot:first-child { margin-top:0; }
+  .sec-d2 .sec-slot:last-child { margin-bottom:0; }
+  .sec-d4 .sec-slot:last-child { margin-top:0; }
+  .sec-t3 .sec-slot:nth-child(2),.sec-t3 .sec-slot:nth-child(3) { margin-top:0; grid-column:auto; }
+  .sec-t4 .sec-slot:nth-child(3) { grid-column:auto; margin-top:0; }
+  .sec-t5 .sec-slot:nth-child(2) { margin-top:0; }
+  .sec-t5 .sec-slot:nth-child(3) { width:100%; margin-left:0; }
+  .sec-d5 .sec-inner { max-width:88%; }
+  .sec-d6 .sec-inner { display:flex; flex-direction:column; gap:20px; max-width:100%; }
+  .sec-d6 .sec-slot:first-child { margin-bottom:0; }
+  .sec-d6 .sec-slot:last-child { grid-column:auto; }
+  .sec-t6 .sec-inner { display:flex; flex-direction:column; gap:16px; max-width:100%; }
+  .sec-t6 .sec-slot:nth-child(3) { max-width:100%; }
+  .sec-t7 .sec-inner { max-width:85%; }
+  .sec-s3 .sec-slot img { height:56vw; }
+  .sec-stack { display:contents; }
+  .sec-text { max-width:100%; }
+  #section-picker { padding:20px 20px 28px; }
+  .sp-grid { gap:8px; }
+  .sp-item { width:80px; }
+}
+</style>
+</head>
+<body style="" class="">
+
+
+<!-- ── STICKY NAME BAR (always present) ── -->
+<div id="name-bar" class="" style="mix-blend-mode: screen; pointer-events: all; opacity: 1;">
+  <div id="bar-bg" class="visible"></div>
+  <div id="bar-name" style="transform: translateY(0px); letter-spacing: 0.03em; ">MORITZ REHBEIN</div>
+  <nav id="bar-nav" class="">
+    <button id="bar-back" class="nav-link" onclick="navigate('home')" style="display:none;">← Alle Projekte</button>
+    <a class="nav-link home-nav" onclick="navigate('home')" href="javascript:void(0)" style="font-size: 14px; letter-spacing: 0.26em; ">Work</a>
+    <a id="bar-nav-info" class="nav-link home-nav" onclick="navigate('info')" href="javascript:void(0)" style="font-size: 14px; letter-spacing: 0.26em;">Info</a>
+  </nav>
+</div>
+<script>
+(function(){
+  var nb = document.getElementById('name-bar');
+  var bn = document.getElementById('bar-name');
+  var nav = document.getElementById('bar-nav');
+  var h = window.innerHeight;
+  if (bn) { bn.style.transform = 'translateY(' + (h * (window.innerWidth < 768 ? 0.60 : 0.70)) + 'px)'; bn.style.visibility = 'hidden'; bn.style.fontSize = '0px'; }
+  if (nav) nav.classList.remove('visible');
+  if (nb) nb.classList.add('js-ready');
+})();
+</script>
+
+<!-- ══════════════════════════════════════
+     PAGE: HOME
+══════════════════════════════════════ -->
+<div class="page active" id="page-home">
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-slide active" id="slide-0" data-bg="bilder/hero/skulptur.jpg"></div>
+    <div class="hero-slide" id="slide-1" data-bg="bilder/hero/kupfersee.jpg"></div>
+    <div class="hero-slide" id="slide-2" data-bg="bilder/hero/slide2.jpg"></div>
+    <script>
+    // Paint slide 0 as early as possible — the <link rel=preload> above has
+    // already started this exact fetch, so this is a cache hit. Skipped on the
+    // generated project/info entry pages: there the hero sits unseen behind an
+    // overlay, so it waits until the visitor actually opens the home view.
+    (function(){
+      if (window.__route && window.__route.page) return;
+      var s = document.getElementById('slide-0'), u = s && s.dataset.bg;
+      if (u) s.style.backgroundImage = 'url(' + u + ')';
+    })();
+    </script>
+    <div id="hero-name-wrap">
+      <div id="hero-name-clone"></div>
+    </div>
+    <div class="slide-dots">
+      <div class="slide-dot active" id="dot-0"></div>
+      <div class="slide-dot" id="dot-1"></div>
+      <div class="slide-dot" id="dot-2"></div>
+    </div>
+  </section>
+
+  <section id="work">
+    <div id="projectsGrid"></div>
+  </section>
+
+  <footer>
+    <div class="footer-copy">© <span class="fyear">2026</span> Moritz Rehbein</div>
+    <div class="footer-links">
+      <a href="https://instagram.com/moritzrehbein" target="_blank">Instagram</a>
+      <a onclick="navigate('impressum')" href="javascript:void(0)">Impressum</a>
+      <a onclick="navigate('datenschutz')" href="javascript:void(0)">Datenschutz</a>
+    </div>
+  </footer>
+</div>
+
+<!-- ══════════════════════════════════════
+     PAGE: INFO
+══════════════════════════════════════ -->
+<div class="page" id="page-info">
+  <div style="padding-top:48px">
+    <div class="info-grid" style="padding:100px 48px 120px">
+      <div>
+        <div class="info-img-ph" id="info-portrait"></div>
+      </div>
+      <div>
+        <div class="info-name">Moritz Rehbein</div>
+        <div class="info-contact">
+          <a id="infoEmail" href="mailto:info@moritzrehbein.de">info@moritzrehbein.de</a>
+          <a href="tel:+491771421897">+49 177 1421897</a>
+          <a id="infoInsta" href="https://instagram.com/moritzrehbein">@moritzrehbein</a>
+        </div>
+        <div class="info-bio" id="infoBio">
+          <p>Moritz Rehbein (*1995, Kiel) lebt und arbeitet als Fotograf in Hamburg. Seine künstlerische Arbeit bewegt sich zwischen Dokumentation und Abstraktion. Aus der Vogelperspektive untersucht er die Spuren menschlicher Eingriffe in Landschaften. Orte, an denen Rohstoffe gewonnen, verarbeitet oder gelagert werden. Was zunächst wie abstrakte Malerei wirkt, sind reale Hinterlassenschaften industrieller Prozesse.</p>
+          <p>In persönlicheren Arbeiten wendet er sich Themen zu, die ihm nahestehen. Familie, psychische Gesundheit, Verbindungen. Die Bilder entstehen über Jahre und tragen eine zweite Stimme: die der porträtierten Menschen selbst.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="cv-section">
+      <div class="cv-title">Lebenslauf / CV</div>
+      <div class="cv-header">
+        <strong>Moritz Rehbein</strong>
+        *1995 in Kiel<br>
+        lebt und arbeitet in Hamburg<br>
+        <a href="mailto:info@moritzrehbein.de">info@moritzrehbein.de</a> · <a href="https://moritzrehbein.de" target="_blank">moritzrehbein.de</a>
+      </div>
+
+      <div class="cv-group">
+        <div class="cv-group-title">Auszeichnungen</div>
+        <div class="cv-entry">
+          <div class="cv-year">2025</div>
+          <div>Felix Schoeller Photo Award — Shortlist Nachhaltigkeit
+            <span class="cv-detail">(69/627; Jury: Simone Klein, Catherine Hug/Kunsthaus Zürich, Hannah Schuh/ART, Nils-Arne Kässens)</span>
+          </div>
+        </div>
+        <div class="cv-entry">
+          <div class="cv-year">2025</div>
+          <div>Millerntor Galerie Hamburg — Versteigerung</div>
+        </div>
+      </div>
+
+      <div class="cv-group">
+        <div class="cv-group-title">Editorial</div>
+        <div class="cv-entry">
+          <div class="cv-year">2025</div>
+          <div>ZEITmagazin, „Trügerisch schön" — Bildstrecke aus „What Was I Looking For?"</div>
+        </div>
+        <div class="cv-entry">
+          <div class="cv-year">2025</div>
+          <div>Einreichung zum Stern-Preis Fotoreportage durch ZEITmagazin</div>
+        </div>
+      </div>
+
+      <div class="cv-group">
+        <div class="cv-group-title">Ausstellungen</div>
+        <div class="cv-entry"><div class="cv-year">2025</div><div>This Is Not a Story</div></div>
+        <div class="cv-entry"><div class="cv-year">2024</div><div>Studio Glimpse</div></div>
+        <div class="cv-entry"><div class="cv-year">2022</div><div>Phototriennale Hamburg</div></div>
+        <div class="cv-entry"><div class="cv-year">2021</div><div>BLANK</div></div>
+      </div>
+
+      <div class="cv-group">
+        <div class="cv-group-title">Ausbildung</div>
+        <div class="cv-entry">
+          <div class="cv-year">2016–2019</div>
+          <div>EVA Privatschule, Hamburg — Fotografie</div>
+        </div>
+      </div>
+
+      <div class="cv-group">
+        <div class="cv-group-title">Weiterbildung</div>
+        <div class="cv-entry">
+          <div class="cv-year">2025</div>
+          <div>Masterclass, Akademie für Fotografie</div>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      <div class="footer-copy">© <span class="fyear">2026</span> Moritz Rehbein</div>
+      <div class="footer-links">
+        <a href="https://instagram.com/moritzrehbein" target="_blank">Instagram</a>
+        <a onclick="navigate('impressum')" href="javascript:void(0)">Impressum</a>
+        <a onclick="navigate('datenschutz')" href="javascript:void(0)">Datenschutz</a>
+        <a onclick="navigate('agb')" href="javascript:void(0)">AGB</a>
+      </div>
+    </footer>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     PAGE: IMPRESSUM
+══════════════════════════════════════ -->
+<div class="page" id="page-impressum">
+  <div style="max-width:680px;margin:0 auto;padding:140px 48px 120px">
+    <h1 style="font-family:'Druk Wide Super','Impact','Arial Black',sans-serif;font-weight:900;font-size:clamp(28px,4vw,52px);letter-spacing:-.01em;color:var(--fg);margin:0 0 56px;text-transform:uppercase">Impressum</h1>
+
+    <div style="font-family:'DM Sans',sans-serif;font-size:14px;line-height:1.8;color:var(--mid);display:flex;flex-direction:column;gap:36px">
+
+      <div>
+        <div style="font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--grey);margin-bottom:10px">Angaben gemäß § 5 TMG</div>
+        <p style="margin:0">Moritz Rehbein<br>
+        Professor-Brix-Weg 17<br>
+        22767 Hamburg<br>
+        Deutschland</p>
+      </div>
+
+      <div>
+        <div style="font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--grey);margin-bottom:10px">Kontakt</div>
+        <p style="margin:0">E-Mail: <a href="mailto:info@moritzrehbein.de" style="color:var(--mid)">info@moritzrehbein.de</a></p>
+      </div>
+
+      <div>
+        <div style="font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--grey);margin-bottom:10px">Steuer­angaben</div>
+        <p style="margin:0">Steuernummer: 41/194/01734<br>
+        Finanzamt Hamburg-Altona<br>
+        Umsatzsteuer-Identifikationsnummer: DE327947937</p>
+      </div>
+
+      <div>
+        <div style="font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--grey);margin-bottom:10px">Verantwortlich für den Inhalt nach § 55 Abs. 2 MStV</div>
+        <p style="margin:0">Moritz Rehbein<br>
+        Professor-Brix-Weg 17<br>
+        22767 Hamburg</p>
+      </div>
+
+      <div>
+        <div style="font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--grey);margin-bottom:10px">Urheberrecht</div>
+        <p style="margin:0">Die durch den Seitenbetreiber erstellten Inhalte und Werke auf diesen Seiten unterliegen dem deutschen Urheberrecht. Die Vervielfältigung, Bearbeitung, Verbreitung und jede Art der Verwertung außerhalb der Grenzen des Urheberrechts bedürfen der schriftlichen Zustimmung des jeweiligen Autors bzw. Erstellers.</p>
+      </div>
+
+    </div>
+  </div>
+  <footer>
+    <div class="footer-copy">© <span class="fyear">2026</span> Moritz Rehbein</div>
+    <div class="footer-links">
+      <a href="https://instagram.com/moritzrehbein" target="_blank">Instagram</a>
+      <a onclick="navigate('datenschutz')" href="javascript:void(0)">Datenschutz</a>
+      <a onclick="navigate('home')" href="javascript:void(0)">← Zurück</a>
+    </div>
+  </footer>
+</div>
+
+<!-- ══════════════════════════════════════
+     PAGE: DATENSCHUTZ
+══════════════════════════════════════ -->
+<div class="page" id="page-datenschutz">
+  <div style="max-width:680px;margin:0 auto;padding:140px 48px 120px">
+    <h1 style="font-family:'Druk Wide Super','Impact','Arial Black',sans-serif;font-weight:900;font-size:clamp(28px,4vw,52px);letter-spacing:-.01em;color:var(--fg);margin:0 0 56px;text-transform:uppercase">Datenschutz</h1>
+
+    <div style="font-family:'DM Sans',sans-serif;font-size:14px;line-height:1.8;color:var(--mid);display:flex;flex-direction:column;gap:36px">
+
+      <div>
+        <div style="font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--grey);margin-bottom:10px">Verantwortlicher</div>
+        <p style="margin:0">Moritz Rehbein<br>
+        Professor-Brix-Weg 17<br>
+        22767 Hamburg<br>
+        E-Mail: <a href="mailto:info@moritzrehbein.de" style="color:var(--mid)">info@moritzrehbein.de</a></p>
+      </div>
+
+      <div>
+        <div style="font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--grey);margin-bottom:10px">Server-Logfiles</div>
+        <p style="margin:0">Diese Website wird über GitHub Pages (GitHub Inc., 88 Colin P. Kelly Jr. St., San Francisco, CA 94107, USA) gehostet. Beim Abrufen der Seite speichert GitHub automatisch Informationen in sogenannten Server-Logfiles, darunter die IP-Adresse des anfragenden Geräts, Datum und Uhrzeit des Zugriffs sowie die aufgerufene URL. Diese Daten werden von GitHub verarbeitet und sind nicht direkt durch uns einsehbar. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse am stabilen Betrieb der Website).<br><br>
+        Informationen zum Datenschutz bei GitHub: <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" style="color:var(--mid)">GitHub Privacy Statement</a></p>
+      </div>
+
+      <div>
+        <div style="font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--grey);margin-bottom:10px">Schriftarten</div>
+        <p style="margin:0">Diese Website verwendet ausschließlich lokal eingebundene Schriftarten. Es wird keine Verbindung zu externen Font-Servern hergestellt und dabei keine IP-Adresse an Dritte übertragen.</p>
+      </div>
+
+      <div>
+        <div style="font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--grey);margin-bottom:10px">Keine Cookies, kein Tracking</div>
+        <p style="margin:0">Diese Website setzt keine Tracking-Cookies und verwendet keine Analyse- oder Werbedienste. Es wird lediglich der lokale Browserspeicher (localStorage) genutzt, um Anzeigeeinstellungen zu speichern. Diese Daten verlassen das Gerät des Nutzers nicht.</p>
+      </div>
+
+      <div>
+        <div style="font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--grey);margin-bottom:10px">Kontaktaufnahme per Telefon / WhatsApp</div>
+        <p style="margin:0">Wenn du per Telefon oder WhatsApp Kontakt aufnimmst, werden die dabei übermittelten personenbezogenen Daten (z.&nbsp;B. Name, Telefonnummer, Nachrichteninhalt) ausschließlich zur Bearbeitung deiner Anfrage verwendet und nicht an Dritte weitergegeben. WhatsApp wird von Meta Platforms Ireland Ltd. betrieben; deren Datenschutzinformationen findest du unter <a href="https://www.whatsapp.com/legal/privacy-policy" target="_blank" style="color:var(--mid)">whatsapp.com/legal/privacy-policy</a>. Rechtsgrundlage der Verarbeitung ist Art. 6 Abs. 1 lit. b DSGVO (Vertragsanbahnung) bzw. lit. f DSGVO (berechtigtes Interesse an der Beantwortung von Anfragen).</p>
+      </div>
+
+      <div>
+        <div style="font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--grey);margin-bottom:10px">Deine Rechte</div>
+        <p style="margin:0">Du hast das Recht auf Auskunft, Berichtigung, Löschung und Einschränkung der Verarbeitung deiner personenbezogenen Daten sowie das Recht auf Datenübertragbarkeit. Anfragen richten bitte an: <a href="mailto:info@moritzrehbein.de" style="color:var(--mid)">info@moritzrehbein.de</a><br><br>
+        Außerdem hast du das Recht, dich bei einer Datenschutz-Aufsichtsbehörde zu beschweren, z.&nbsp;B. beim Hamburgischen Beauftragten für Datenschutz und Informationsfreiheit (HmbBfDI).</p>
+      </div>
+
+    </div>
+  </div>
+  <footer>
+    <div class="footer-copy">© <span class="fyear">2026</span> Moritz Rehbein</div>
+    <div class="footer-links">
+      <a href="https://instagram.com/moritzrehbein" target="_blank">Instagram</a>
+      <a onclick="navigate('impressum')" href="javascript:void(0)">Impressum</a>
+      <a onclick="navigate('home')" href="javascript:void(0)">← Zurück</a>
+    </div>
+  </footer>
+</div>
+
+<!-- ══════════════════════════════════════
+     PAGE: AGB
+══════════════════════════════════════ -->
+<div class="page" id="page-agb">
+  <div style="max-width:680px;margin:0 auto;padding:340px 48px 120px">
+    <h1 style="font-family:'Druk Wide Super','Impact','Arial Black',sans-serif;font-weight:900;font-size:clamp(28px,4vw,52px);letter-spacing:-.01em;color:var(--fg);margin:0 0 56px;text-transform:uppercase">AGB</h1>
+
+    <div style="font-family:'DM Sans',sans-serif;font-size:14px;line-height:1.8;color:var(--mid);display:flex;flex-direction:column;gap:36px">
+
+      <div>
+        <p style="margin:0">Diese Allgemeinen Geschäftsbedingungen (AGB) gelten für alle Verträge zwischen Moritz Rehbein, Professor-Brix-Weg 17, 22767 Hamburg (nachfolgend „Auftragnehmer") und dem Auftraggeber über fotografische Leistungen.<br><br>
+        <strong style="color:var(--fg)">Hinweis B2B/B2C:</strong> Diese AGB gelten vorrangig im geschäftlichen Verkehr (B2B). Für Verbraucher im Sinne des § 13 BGB (Privatpersonen, die nicht in Ausübung einer gewerblichen oder selbständigen beruflichen Tätigkeit handeln) gelten die gesetzlichen Vorschriften vorrangig, soweit einzelne Klauseln davon abweichen.</p>
+      </div>
+
+      <div>
+        <div style="font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--grey);margin-bottom:10px">§ 1 Geltungsbereich</div>
+        <p style="margin:0">Diese AGB gelten für alle gegenwärtigen und zukünftigen Verträge zwischen dem Auftragnehmer und dem Auftraggeber über fotografische Leistungen, sofern nicht ausdrücklich schriftlich etwas anderes vereinbart wurde. Abweichende Bedingungen des Auftraggebers werden nur anerkannt, wenn der Auftragnehmer diesen ausdrücklich schriftlich zugestimmt hat.</p>
+      </div>
+
+      <div>
+        <div style="font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--grey);margin-bottom:10px">§ 2 Angebote und Vertragsschluss</div>
+        <p style="margin:0">Angebote des Auftragnehmers sind freibleibend und unverbindlich. Ein Vertrag kommt durch schriftliche Auftragsbestätigung oder durch den Beginn der Leistungserbringung zustande. Der Auftraggeber trägt die Verantwortung für die Richtigkeit der von ihm übermittelten Auftragsdaten.</p>
+      </div>
+
+      <div>
+        <div style="font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--grey);margin-bottom:10px">§ 3 Leistungen</div>
+        <p style="margin:0">Der Auftragnehmer erbringt die im Angebot oder in der Auftragsbestätigung beschriebenen fotografischen Leistungen. Sofern nicht anders vereinbart, entscheidet der Auftragnehmer über künstlerisch-handwerkliche Mittel wie Bildausschnitt, Beleuchtung, Nachbearbeitung und Bildauswahl nach eigenem professionellem Ermessen. Ein Anspruch auf eine bestimmte Anzahl von Aufnahmen besteht nur, wenn dieser ausdrücklich schriftlich vereinbart wurde.</p>
+      </div>
+
+      <div>
+        <div style="font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--grey);margin-bottom:10px">§ 4 Mitwirkungspflichten des Auftraggebers</div>
+        <p style="margin:0">Der Auftraggeber stellt sicher, dass alle für die Durchführung des Auftrags notwendigen Genehmigungen vorliegen (z.&nbsp;B. Drehgenehmigungen, Hausrechte, Einwilligungen abgebildeter Personen gemäß § 22 KUG). Er unterstützt den Auftragnehmer bei der Auftragserfüllung und stellt rechtzeitig alle erforderlichen Informationen, Zugänge und Materialien zur Verfügung. Verzögerungen, die aus unzureichender Mitwirkung des Auftraggebers entstehen, gehen zu dessen Lasten.</p>
+      </div>
+
+      <div>
+        <div style="font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--grey);margin-bottom:10px">§ 5 Lieferung und Abnahme</div>
+        <p style="margin:0">Die Lieferung der Bilddateien erfolgt digital (z.&nbsp;B. per Download-Link), sofern nicht schriftlich anders vereinbart. Lieferfristen sind unverbindlich, soweit sie nicht ausdrücklich als verbindlich zugesichert wurden. Mängel sind unverzüglich, spätestens binnen 14 Tagen nach Lieferung schriftlich zu melden. Nach Ablauf dieser Frist gilt die Leistung als abgenommen.</p>
+      </div>
+
+      <div>
+        <div style="font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--grey);margin-bottom:10px">§ 6 Nutzungsrechte</div>
+        <p style="margin:0">Der Auftragnehmer räumt dem Auftraggeber nach vollständiger Bezahlung ein einfaches, zeitlich und räumlich unbeschränktes Nutzungsrecht an den gelieferten Bildwerken im vertraglich vereinbarten Umfang ein. Weitergehende Nutzungsrechte (z.&nbsp;B. exklusive Rechte, Übertragung an Dritte, kommerzielle Nutzung über den vereinbarten Rahmen hinaus) bedürfen einer gesonderten schriftlichen Vereinbarung und werden gesondert vergütet. Eine Abtretung von Nutzungsrechten an Dritte ist ohne ausdrückliche schriftliche Zustimmung des Auftragnehmers unzulässig.</p>
+      </div>
+
+      <div>
+        <div style="font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--grey);margin-bottom:10px">§ 7 Urheberrecht und Eigentümerschaft</div>
+        <p style="margin:0">Das Urheberrecht an den erstellten Aufnahmen verbleibt stets beim Auftragnehmer (§ 2 Abs. 1 Nr. 5 UrhG). Die Originaldateien (RAW-Dateien) bleiben Eigentum des Auftragnehmers. Der Auftraggeber erhält ausschließlich die vertraglich vereinbarten Nutzungsrechte an den gelieferten Dateien. Bildmanipulationen oder Bearbeitungen, die das Werk entstellen oder den künstlerischen Charakter wesentlich verändern, sind ohne schriftliche Zustimmung des Auftragnehmers unzulässig. Bei jeder Veröffentlichung ist der Auftragnehmer als Urheber zu nennen, sofern nichts anderes vereinbart wurde.</p>
+      </div>
+
+      <div>
+        <div style="font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--grey);margin-bottom:10px">§ 8 Veröffentlichung und Referenzrechte</div>
+        <p style="margin:0">Der Auftragnehmer ist berechtigt, Aufnahmen aus dem Auftrag in seinem Portfolio, auf seiner Website sowie in sozialen Medien als Referenz zu veröffentlichen, sofern keine schutzwürdigen Interessen des Auftraggebers entgegenstehen. Auf schriftlichen Wunsch des Auftraggebers kann auf eine Veröffentlichung verzichtet werden; dieser Wunsch ist vor Auftragserteilung mitzuteilen.</p>
+      </div>
+
+      <div>
+        <div style="font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--grey);margin-bottom:10px">§ 9 Vergütung und Zahlungsbedingungen</div>
+        <p style="margin:0">Die Vergütung richtet sich nach dem jeweils vereinbarten Angebot. Rechnungen sind innerhalb von 14 Tagen nach Rechnungsdatum ohne Abzug zu begleichen, sofern nichts anderes vereinbart wurde. Bei Zahlungsverzug sind Verzugszinsen in Höhe von 9 Prozentpunkten über dem Basiszinssatz (gegenüber Unternehmern) bzw. 5 Prozentpunkten über dem Basiszinssatz (gegenüber Verbrauchern) fällig. Reisekosten, Übernachtungen und sonstige Auslagen werden nach Aufwand berechnet, sofern nicht pauschal vereinbart. Alle Preise verstehen sich zzgl. der gesetzlichen Umsatzsteuer.</p>
+      </div>
+
+      <div>
+        <div style="font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--grey);margin-bottom:10px">§ 10 Stornierung und Absage</div>
+        <p style="margin:0">Bei Stornierung durch den Auftraggeber werden folgende Ausfallpauschalen fällig:<br>
+        – Stornierung bis 30 Tage vor dem vereinbarten Termin: 30 % der vereinbarten Vergütung<br>
+        – Stornierung 15–29 Tage vor dem Termin: 50 %<br>
+        – Stornierung 7–14 Tage vor dem Termin: 70 %<br>
+        – Stornierung weniger als 7 Tage vor dem Termin: 100 %<br><br>
+        Bereits entstandene Kosten (z.&nbsp;B. Reisekosten, Materialkosten) werden in jedem Fall erstattet. Dem Auftraggeber bleibt der Nachweis vorbehalten, dass kein oder ein geringerer Schaden entstanden ist. Bei Absage durch den Auftragnehmer aus Gründen, die nicht vom Auftraggeber zu vertreten sind, wird keine Vergütung berechnet.</p>
+      </div>
+
+      <div>
+        <div style="font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--grey);margin-bottom:10px">§ 11 Umsatzsteuer</div>
+        <p style="margin:0">Der Auftragnehmer ist umsatzsteuerpflichtig. Alle ausgewiesenen Preise verstehen sich als Nettopreise zuzüglich der jeweils gültigen gesetzlichen Umsatzsteuer. Die Umsatzsteuer wird auf der Rechnung gesondert ausgewiesen.</p>
+      </div>
+
+      <div>
+        <div style="font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--grey);margin-bottom:10px">§ 12 Haftung</div>
+        <p style="margin:0">Der Auftragnehmer haftet für Schäden nur bei Vorsatz und grober Fahrlässigkeit. Bei einfacher Fahrlässigkeit haftet der Auftragnehmer nur bei Verletzung wesentlicher Vertragspflichten (Kardinalpflichten), und auch dann nur in Höhe des typischen, vorhersehbaren Schadens. Eine Haftung für Datenverlust ist auf den typischen Wiederherstellungsaufwand beschränkt. Die Haftung für entgangenen Gewinn und mittelbare Schäden ist ausgeschlossen, soweit gesetzlich zulässig. Ansprüche nach dem Produkthaftungsgesetz sowie Ansprüche wegen Verletzung von Leben, Körper oder Gesundheit bleiben unberührt.</p>
+      </div>
+
+      <div>
+        <div style="font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--grey);margin-bottom:10px">§ 13 Streitbeilegung und anwendbares Recht</div>
+        <p style="margin:0">Es gilt das Recht der Bundesrepublik Deutschland unter Ausschluss des UN-Kaufrechts. Gerichtsstand für Kaufleute, juristische Personen des öffentlichen Rechts und öffentlich-rechtliche Sondervermögen ist Hamburg.<br><br>
+        Die EU-Kommission stellt eine Plattform zur Online-Streitbeilegung bereit: <a href="https://ec.europa.eu/consumers/odr" target="_blank" style="color:var(--mid)">ec.europa.eu/consumers/odr</a>. Der Auftragnehmer ist nicht verpflichtet und nicht bereit, an einem Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen (§ 36 VSBG).<br><br>
+        Stand: Mai 2026</p>
+      </div>
+
+    </div>
+  </div>
+  <footer>
+    <div class="footer-copy">© <span class="fyear">2026</span> Moritz Rehbein</div>
+    <div class="footer-links">
+      <a href="https://instagram.com/moritzrehbein" target="_blank">Instagram</a>
+      <a onclick="navigate('impressum')" href="javascript:void(0)">Impressum</a>
+      <a onclick="navigate('datenschutz')" href="javascript:void(0)">Datenschutz</a>
+      <a onclick="navigate('home')" href="javascript:void(0)">← Zurück</a>
+    </div>
+  </footer>
+</div>
+
+<!-- ══════════════════════════════════════
+     PAGE: PROJECT (single template,
+     reused for all projects)
+══════════════════════════════════════ -->
+<div class="page" id="page-project">
+
+  <!-- FREE LAYOUT CANVAS -->
+  <div id="proj-canvas"></div>
+
+  <!-- Canvas edit toolbar -->
+  <div id="edit-toolbar" style="display:none;"></div>
+
+  <!-- Text format toolbar -->
+  <div id="txt-fmt">
+    <button class="tf-fw" data-fw="300" onclick="applyTxtFw(300)" title="Light">Light</button>
+    <button class="tf-fw" data-fw="400" onclick="applyTxtFw(400)" title="Regular">Regular</button>
+    <button class="tf-fw" onclick="applyTxtFw('italic')" title="Kursiv" style="font-style:italic">Italic</button>
+    <button class="tf-fw" data-fw="700" onclick="applyTxtFw(700)" title="Bold">Bold</button>
+    <div class="tf-sep"></div>
+    <span class="tf-label">Gr</span>
+    <input type="range" class="tf-range" id="tf-fs" min="10" max="60" value="15" oninput="applyTxtFs(this.value)">
+    <span class="tf-val" id="tf-fs-val">15</span>
+    <div class="tf-sep"></div>
+    <span class="tf-label">ZA</span>
+    <input type="range" class="tf-range" id="tf-lh" min="10" max="30" value="15" oninput="applyTxtLh(this.value)">
+    <span class="tf-val" id="tf-lh-val">1.5</span>
+    <div class="tf-sep"></div>
+    <span class="tf-label">TA</span>
+    <input type="range" class="tf-range" id="tf-ls" min="-5" max="30" value="0" oninput="applyTxtLs(this.value)">
+    <span class="tf-val" id="tf-ls-val">0em</span>
+    <div class="tf-sep"></div>
+    <div class="tf-clr" style="background:#f0ede8;" onclick="applyTxtBlockColor('#f0ede8')" title="Creme"></div>
+    <div class="tf-clr" style="background:#888;" onclick="applyTxtBlockColor('#888')" title="Grau"></div>
+    <div class="tf-clr" style="background:var(--accent);" onclick="applyTxtBlockColor('var(--accent)')" title="Akzent"></div>
+    <div class="tf-clr" style="background:#0a0a0a;border-color:#555;" onclick="applyTxtBlockColor('#0a0a0a')" title="Schwarz"></div>
+    <div class="tf-clr" style="background:#fff;border-color:#555;" onclick="applyTxtBlockColor('#ffffff')" title="Weiß"></div>
+    <input type="color" id="tf-col-custom" value="#f0ede8" title="Eigene Farbe" style="width:20px;height:20px;border:1px solid #333;padding:0;cursor:pointer;border-radius:3px;margin:0 5px;flex-shrink:0">
+  </div>
+
+  <!-- Section layout picker -->
+  <div id="section-picker">
+    <div class="sp-head">
+      <div class="sp-title">Layout wählen</div>
+      <button class="sp-close" onclick="closeSectionPicker()">×</button>
+    </div>
+    <div class="sp-grid">
+      <div class="sp-item" onclick="selectLayout('s1')">
+        <div class="sp-thumb" style="justify-content:center">
+          <div style="width:46%;background:#3a3a3a;height:100%"></div>
+        </div>
+        <div class="sp-label">Einzeln<br>zentriert</div>
+      </div>
+      <div class="sp-item" onclick="selectLayout('s2')">
+        <div class="sp-thumb">
+          <div style="width:100%;background:#3a3a3a;height:100%"></div>
+        </div>
+        <div class="sp-label">Voll-<br>breite</div>
+      </div>
+      <div class="sp-item" onclick="selectLayout('d1')">
+        <div class="sp-thumb" style="gap:4px;align-items:flex-start">
+          <div style="width:34%;background:#3a3a3a;height:80%"></div>
+          <div style="width:56%;background:#3a3a3a;height:100%"></div>
+        </div>
+        <div class="sp-label">Klein links,<br>groß rechts</div>
+      </div>
+      <div class="sp-item" onclick="selectLayout('d2')">
+        <div class="sp-thumb" style="gap:4px;align-items:flex-end">
+          <div style="width:56%;background:#3a3a3a;height:100%"></div>
+          <div style="width:38%;background:#3a3a3a;height:70%"></div>
+        </div>
+        <div class="sp-label">Groß links,<br>klein rechts</div>
+      </div>
+      <div class="sp-item" onclick="selectLayout('d3')">
+        <div class="sp-thumb" style="gap:4px">
+          <div style="flex:1;background:#3a3a3a;height:100%"></div>
+          <div style="flex:1;background:#3a3a3a;height:100%"></div>
+        </div>
+        <div class="sp-label">Zwei<br>gleiche</div>
+      </div>
+      <div class="sp-item" onclick="selectLayout('t1')">
+        <div class="sp-thumb" style="gap:4px">
+          <div style="width:52%;background:#3a3a3a;height:100%"></div>
+          <div style="width:32%;display:flex;flex-direction:column;gap:3px">
+            <div style="flex:1;background:#3a3a3a"></div>
+            <div style="flex:1;background:#3a3a3a"></div>
+          </div>
+        </div>
+        <div class="sp-label">Groß links,<br>2× rechts</div>
+      </div>
+      <div class="sp-item" onclick="selectLayout('t2')">
+        <div class="sp-thumb" style="gap:3px">
+          <div style="flex:1;background:#3a3a3a;height:100%"></div>
+          <div style="flex:1;background:#3a3a3a;height:100%"></div>
+          <div style="flex:1;background:#3a3a3a;height:100%"></div>
+        </div>
+        <div class="sp-label">Drei<br>gleiche</div>
+      </div>
+      <div class="sp-item" onclick="selectLayout('t3')">
+        <div class="sp-thumb" style="gap:3px;align-items:center">
+          <div style="flex:2;background:#3a3a3a;height:100%"></div>
+          <div style="flex:1.3;background:#3a3a3a;height:70%"></div>
+          <div style="flex:2;background:#3a3a3a;height:100%"></div>
+        </div>
+        <div class="sp-label">Groß–Klein<br>–Groß</div>
+      </div>
+      <div class="sp-item" onclick="selectLayout('d4')">
+        <div class="sp-thumb" style="gap:5px;align-items:flex-start">
+          <div style="width:62%;background:#3a3a3a;height:100%"></div>
+          <div style="width:22%;background:#3a3a3a;height:52%;margin-top:34%"></div>
+        </div>
+        <div class="sp-label">Groß + winzig<br>freischwebend</div>
+      </div>
+      <div class="sp-item" onclick="selectLayout('t4')">
+        <div class="sp-thumb" style="gap:3px;align-items:flex-start">
+          <div style="width:21%;background:#3a3a3a;height:60%"></div>
+          <div style="width:21%;background:#3a3a3a;height:60%"></div>
+          <div style="flex:1;background:#3a3a3a;height:86%;margin-top:14%;margin-left:4px"></div>
+        </div>
+        <div class="sp-label">2 klein +<br>groß rechts</div>
+      </div>
+      <div class="sp-item" onclick="selectLayout('t5')">
+        <div class="sp-thumb" style="flex-direction:column;gap:4px;align-items:flex-start">
+          <div style="display:flex;gap:3px;width:100%;align-items:flex-start">
+            <div style="flex:1.6;background:#3a3a3a;height:28px"></div>
+            <div style="flex:1;background:#3a3a3a;height:28px;margin-top:5px"></div>
+          </div>
+          <div style="width:52%;background:#3a3a3a;height:20px;margin-left:22%"></div>
+        </div>
+        <div class="sp-label">Reihe +<br>frei unten</div>
+      </div>
+      <div class="sp-item" onclick="selectLayout('tx')">
+        <div class="sp-thumb" style="flex-direction:column;gap:5px;justify-content:center;align-items:flex-start">
+          <div style="width:85%;height:3px;background:#3a3a3a"></div>
+          <div style="width:70%;height:3px;background:#3a3a3a"></div>
+          <div style="width:80%;height:3px;background:#3a3a3a"></div>
+          <div style="width:60%;height:3px;background:#3a3a3a"></div>
+        </div>
+        <div class="sp-label">Text-<br>block</div>
+      </div>
+      <div class="sp-item" onclick="selectLayout('sv')">
+        <div class="sp-thumb" style="position:relative">
+          <div style="width:100%;background:#3a3a3a;height:100%;display:flex;align-items:center;justify-content:center">
+            <div style="width:0;height:0;border-style:solid;border-width:7px 0 7px 14px;border-color:transparent transparent transparent #666"></div>
+          </div>
+        </div>
+        <div class="sp-label">Video /<br>Embed</div>
+      </div>
+      <div class="sp-item" onclick="selectLayout('d5')">
+        <div class="sp-thumb" style="gap:3px;justify-content:center">
+          <div style="width:42%;background:#3a3a3a;height:100%"></div>
+          <div style="width:42%;background:#3a3a3a;height:100%"></div>
+        </div>
+        <div class="sp-label">Portrait-<br>Diptychon</div>
+      </div>
+      <div class="sp-item" onclick="selectLayout('d6')">
+        <div class="sp-thumb" style="gap:5px;align-items:flex-start">
+          <div style="width:20%;background:#3a3a3a;height:65%;margin-top:35%"></div>
+          <div style="width:60%;background:#3a3a3a;height:100%"></div>
+        </div>
+        <div class="sp-label">Schweres<br>Offset</div>
+      </div>
+      <div class="sp-item" onclick="selectLayout('t6')">
+        <div class="sp-thumb" style="flex-direction:column;gap:4px;align-items:center">
+          <div style="display:flex;gap:3px;width:100%;height:55%">
+            <div style="flex:1;background:#3a3a3a"></div>
+            <div style="flex:1;background:#3a3a3a"></div>
+          </div>
+          <div style="width:52%;background:#3a3a3a;height:38%"></div>
+        </div>
+        <div class="sp-label">Duo oben,<br>Solo unten</div>
+      </div>
+      <div class="sp-item" onclick="selectLayout('t7')">
+        <div class="sp-thumb" style="flex-direction:column;gap:4px;align-items:center;justify-content:space-around">
+          <div style="width:66%;background:#3a3a3a;height:28%"></div>
+          <div style="width:66%;background:#3a3a3a;height:28%"></div>
+          <div style="width:66%;background:#3a3a3a;height:28%"></div>
+        </div>
+        <div class="sp-label">Vertikale<br>Spalte</div>
+      </div>
+      <div class="sp-item" onclick="selectLayout('s3')">
+        <div class="sp-thumb" style="align-items:center">
+          <div style="width:100%;height:38%;background:#3a3a3a"></div>
+        </div>
+        <div class="sp-label">Kino-<br>matisch</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Item controls -->
+  <div id="item-ctrl">
+    <div class="ic-title">Element</div>
+    <div class="ic-group">
+      <label class="ic-label">Breite</label>
+      <div class="ic-row">
+        <input type="range" min="5" max="100" value="50" id="ic-w" oninput="resizeSel('w',this.value)">
+        <span class="ic-val" id="ic-w-val">50%</span>
+      </div>
+    </div>
+    <div class="ic-group">
+      <label class="ic-label">Höhe</label>
+      <div class="ic-row">
+        <input type="range" min="80" max="1200" value="400" id="ic-h" oninput="resizeSel('h',this.value)">
+        <span class="ic-val" id="ic-h-val">400px</span>
+      </div>
+    </div>
+    <div class="ic-group">
+      <label class="ic-label">Ebene (z-index)</label>
+      <div class="ic-row">
+        <input type="range" min="1" max="20" value="1" id="ic-z" oninput="resizeSel('z',this.value)">
+        <span class="ic-val" id="ic-z-val">1</span>
+      </div>
+    </div>
+    <div class="ic-group">
+      <label class="ic-label">Ausschnitt</label>
+      <select class="ic-sel" id="ic-fit" onchange="setFit(this.value)">
+        <option value="cover">Cover (füllt aus)</option>
+        <option value="contain">Contain (ganz sichtbar)</option>
+        <option value="fill">Strecken</option>
+      </select>
+    </div>
+    <button class="ic-btn" onclick="dupeSel()">Duplizieren</button>
+    <button class="ic-btn del" onclick="deleteSel()">Löschen</button>
+  </div>
+
+  <!-- Edit mode toggle for project page -->
+  <div id="edit-toggle" onclick="toggleEditMode()" style="display:none;" class="visible on"></div>
+
+  <div class="proj-header">
+    <div class="proj-series-label" id="proj-series" contenteditable="true" data-placeholder="SERIE">ZEITMAGAZIN</div>
+    <div class="proj-title-large" id="proj-title" contenteditable="true" data-placeholder="TITEL">WHAT WAS I LOOKING FOR?</div>
+    <div class="proj-desc-text" id="proj-desc" contenteditable="true" data-placeholder="Beschreibung…"></div>
+    <div class="proj-meta-text" id="proj-meta" contenteditable="true" data-placeholder="Jahr / Ort">ongoing</div>
+  </div>
+
+  <footer>
+    <div class="footer-copy">© <span class="fyear">2026</span> Moritz Rehbein</div>
+    <div class="footer-links">
+      <a href="https://instagram.com/moritzrehbein" target="_blank">Instagram</a>
+      <a onclick="navigate('impressum')" href="javascript:void(0)">Impressum</a>
+      <a onclick="navigate('datenschutz')" href="javascript:void(0)">Datenschutz</a>
+    </div>
+  </footer>
+</div>
+
+<!-- ══════════════════════════════════════
+     SETTINGS PANEL (home page only)
+══════════════════════════════════════ -->
+<div id="save-toast" class="">✓ Gespeichert</div>
+<div id="privacy-banner" class="hidden">
+  <span>Diese Website wird über GitHub Pages (GitHub Inc., USA) gehostet. Beim Aufruf werden Zugriffsdaten an GitHub übertragen. Keine Tracking-Cookies, kein externes Font-Laden.</span>
+  <button onclick="acceptPrivacy()">Verstanden</button>
+</div>
+
+<button id="settings-toggle" onclick="toggleSettings()" class="" style="display:block;"></button>
+<div id="editor-panel" class=""></div>
+
+<script>
+// Scroll-Wiederherstellung des Browsers deaktivieren
+if (history.scrollRestoration) history.scrollRestoration = 'manual';
+window.scrollTo(0, 0);
+
+// Name-Startposition: direkt nach dem Name-Bar HTML gesetzt (weiter oben im Body)
+
+
+// ══════════════════════════════════════════════════════════════
+// DATA
+// ══════════════════════════════════════════════════════════════
+const STORAGE_KEY = 'mr_v5';
+
+// ── RESPONSIVE IMAGES ─────────────────────────────────────────
+// Pixel dimensions of every original in bilder/. Drives srcset (which
+// variants exist in bilder-800/ and bilder-1400/) plus width/height so
+// slots reserve their space before the image lands (no layout shift).
+// Regenerate with scripts/gen_variants.py after adding images.
+const IMG_VARIANTS = [800, 1400];
+const IMG_META = {"bilder/hero/blitz.jpg":[2000,1333],"bilder/hero/kupfersee.jpg":[1920,1440],"bilder/hero/skulptur.jpg":[1920,1080],"bilder/hero/slide2.jpg":[1620,1080],"bilder/projekte/What-was-i-looking-for/What-was-i-looking-for-moritz-rehbein-01.jpg":[1500,1125],"bilder/projekte/What-was-i-looking-for/What-was-i-looking-for-moritz-rehbein-02.jpg":[1125,1500],"bilder/projekte/What-was-i-looking-for/What-was-i-looking-for-moritz-rehbein-03.jpg":[1125,1500],"bilder/projekte/What-was-i-looking-for/What-was-i-looking-for-moritz-rehbein-04.jpg":[1124,1500],"bilder/projekte/What-was-i-looking-for/What-was-i-looking-for-moritz-rehbein-05.jpg":[1439,1920],"bilder/projekte/What-was-i-looking-for/What-was-i-looking-for-moritz-rehbein-06.jpg":[1439,1920],"bilder/projekte/What-was-i-looking-for/What-was-i-looking-for-moritz-rehbein-07.jpg":[1439,1920],"bilder/projekte/What-was-i-looking-for/What-was-i-looking-for-moritz-rehbein-08.jpg":[1439,1920],"bilder/projekte/What-was-i-looking-for/What-was-i-looking-for-moritz-rehbein-09.jpg":[1124,1500],"bilder/projekte/What-was-i-looking-for/What-was-i-looking-for-moritz-rehbein-10.jpg":[1439,1920],"bilder/projekte/What-was-i-looking-for/What-was-i-looking-for-moritz-rehbein-11.jpg":[1439,1920],"bilder/projekte/What-was-i-looking-for/What-was-i-looking-for-moritz-rehbein-12.jpg":[1439,1920],"bilder/projekte/What-was-i-looking-for/What-was-i-looking-for-moritz-rehbein-13.jpg":[1125,1500],"bilder/projekte/What-was-i-looking-for/What-was-i-looking-for-moritz-rehbein-14.jpg":[1439,1920],"bilder/projekte/What-was-i-looking-for/What-was-i-looking-for-moritz-rehbein-15.jpg":[1500,1125],"bilder/projekte/What-was-i-looking-for/What-was-i-looking-for-moritz-rehbein-16.jpg":[1439,1920],"bilder/projekte/What-was-i-looking-for/What-was-i-looking-for-moritz-rehbein-17.jpg":[1439,1920],"bilder/projekte/felipe-hera/felipe-hera-moritz-rehbein-01.jpg":[1500,2000],"bilder/projekte/felipe-hera/felipe-hera-moritz-rehbein-02.jpg":[1500,1001],"bilder/projekte/felipe-hera/felipe-hera-moritz-rehbein-03.jpg":[1500,2000],"bilder/projekte/felipe-hera/felipe-hera-moritz-rehbein-04.jpg":[1440,1920],"bilder/projekte/felipe-hera/felipe-hera-moritz-rehbein-05.jpg":[1440,1920],"bilder/projekte/felipe-hera/felipe-hera-moritz-rehbein-06.jpg":[1500,1001],"bilder/projekte/felipe-hera/felipe-hera-moritz-rehbein-07.jpg":[1440,1920],"bilder/projekte/felipe-hera/felipe-hera-moritz-rehbein-08.jpg":[1440,1920],"bilder/projekte/felipe-hera/felipe-hera-moritz-rehbein-09.jpg":[1440,1920],"bilder/projekte/felipe-hera/felipe-hera-moritz-rehbein-10.jpg":[1440,1920],"bilder/projekte/felipe-hera/felipe-hera-moritz-rehbein-11.jpg":[1440,1920],"bilder/projekte/felipe-hera/felipe-hera-moritz-rehbein-12.jpg":[1440,1920],"bilder/projekte/felipe-hera/felipe-hera-moritz-rehbein-13.jpg":[1440,1920],"bilder/projekte/felipe-hera/felipe-hera-moritz-rehbein-14.jpg":[1440,1920],"bilder/projekte/gil-gelpi/gil-gelpi-moritz-rehbein-01.jpg":[1440,1920],"bilder/projekte/gil-gelpi/gil-gelpi-moritz-rehbein-02.jpg":[1500,2000],"bilder/projekte/gil-gelpi/gil-gelpi-moritz-rehbein-03.jpg":[1125,1500],"bilder/projekte/gil-gelpi/gil-gelpi-moritz-rehbein-04.jpg":[1536,1920],"bilder/projekte/gil-gelpi/gil-gelpi-moritz-rehbein-05.jpg":[1440,1920],"bilder/projekte/gil-gelpi/gil-gelpi-moritz-rehbein-06.jpg":[1920,1440],"bilder/projekte/gil-gelpi/gil-gelpi-moritz-rehbein-07.jpg":[1920,1440],"bilder/projekte/gil-gelpi/gil-gelpi-moritz-rehbein-08.jpg":[1440,1920],"bilder/projekte/gil-gelpi/gil-gelpi-moritz-rehbein-09.jpg":[1440,1920],"bilder/projekte/gil-gelpi/gil-gelpi-moritz-rehbein-10.jpg":[1536,1920],"bilder/projekte/gil-gelpi/gil-gelpi-moritz-rehbein-11.jpg":[1920,1440],"bilder/projekte/gil-gelpi/gil-gelpi-moritz-rehbein-12.jpg":[1371,1920],"bilder/projekte/gil-gelpi/gil-gelpi-moritz-rehbein-13.jpg":[1536,1920],"bilder/projekte/gil-gelpi/gil-gelpi-moritz-rehbein-14.jpg":[1920,1440],"bilder/projekte/gil-gelpi/gil-gelpi-moritz-rehbein-15.jpg":[1536,1920],"bilder/projekte/gil-gelpi/gil-gelpi-moritz-rehbein-16.jpg":[1536,1920],"bilder/projekte/gil-gelpi/gil-gelpi-moritz-rehbein-17.jpg":[1536,1920],"bilder/projekte/gil-gelpi/gil-gelpi-moritz-rehbein-18.jpg":[1920,1440],"bilder/projekte/gil-gelpi/gil-gelpi-moritz-rehbein-19.jpg":[1920,1440],"bilder/projekte/gil-gelpi/gil-gelpi-moritz-rehbein-20.jpg":[1920,1280],"bilder/projekte/gil-gelpi/gil-gelpi-moritz-rehbein-21.jpg":[1536,1920],"bilder/projekte/gil-gelpi/gil-gelpi-moritz-rehbein-22.jpg":[1920,1440],"bilder/projekte/gil-gelpi/gil-gelpi-moritz-rehbein-23.jpg":[1536,1920],"bilder/projekte/gil-gelpi/gil-gelpi-moritz-rehbein-24.jpg":[1536,1920],"bilder/projekte/gil-gelpi/gil-gelpi-moritz-rehbein-25.jpg":[1536,1920],"bilder/projekte/gil-gelpi/sec_00_00.jpg":[1920,1440],"bilder/projekte/gil-gelpi/sec_01_00.jpg":[1371,1920],"bilder/projekte/gil-gelpi/sec_01_01.jpg":[1440,1920],"bilder/projekte/gil-gelpi/sec_02_00.jpg":[1125,1500],"bilder/projekte/gil-gelpi/sec_02_01.jpg":[1440,1920],"bilder/projekte/gil-gelpi/sec_02_02.jpg":[1500,2000],"bilder/projekte/gil-gelpi/sec_03_00.jpg":[1536,1920],"bilder/projekte/gil-gelpi/sec_03_01.jpg":[1536,1920],"bilder/projekte/gil-gelpi/sec_04_00.jpg":[1536,1920],"bilder/projekte/gil-gelpi/sec_04_01.jpg":[1536,1920],"bilder/projekte/gil-gelpi/sec_04_02.jpg":[1536,1920],"bilder/projekte/gil-gelpi/sec_05_00.jpg":[1920,1440],"bilder/projekte/gil-gelpi/sec_05_01.jpg":[1536,1920],"bilder/projekte/i-dont-care/i-dont-care-moritz-rehbein-04.jpg":[2400,1600],"bilder/projekte/i-dont-care/i-dont-care-moritz-rehbein-05.jpg":[1920,2400],"bilder/projekte/i-dont-care/i-dont-care-moritz-rehbein-06.jpg":[1800,2400],"bilder/projekte/i-dont-care/i-dont-care-moritz-rehbein-07.jpg":[1800,2400],"bilder/projekte/i-dont-care/i-dont-care-moritz-rehbein-08.jpg":[2400,1714],"bilder/projekte/i-dont-care/i-dont-care-moritz-rehbein-09.jpg":[1800,2400],"bilder/projekte/i-dont-care/i-dont-care-moritz-rehbein-10.jpg":[728,2400],"bilder/projekte/i-dont-care/i-dont-care-moritz-rehbein-11.jpg":[2400,1600],"bilder/projekte/i-dont-care/i-dont-care-moritz-rehbein-12.jpg":[1200,1600],"bilder/projekte/i-dont-care/i-dont-care-moritz-rehbein-13.jpg":[2400,1600],"bilder/projekte/i-dont-care/i-dont-care-moritz-rehbein-14.jpg":[2400,1800],"bilder/projekte/i-dont-care/i-dont-care-moritz-rehbein-15.jpg":[2400,1419],"bilder/projekte/i-dont-care/i-dont-care-moritz-rehbein-16.jpg":[2400,1800],"bilder/projekte/i-dont-care/i-dont-care-moritz-rehbein-17.jpg":[2400,1600],"bilder/projekte/i-dont-care/i-dont-care-moritz-rehbein-18.jpg":[2400,1419],"bilder/projekte/i-dont-care/i-dont-care-moritz-rehbein-19.jpg":[1600,1067],"bilder/projekte/i-dont-care/i-dont-care-moritz-rehbein-20.jpg":[1800,2400],"bilder/projekte/i-dont-care/i-dont-care-moritz-rehbein-21.jpg":[2400,1600],"bilder/projekte/i-dont-care/i-dont-care-moritz-rehbein-22.jpg":[1600,1200],"bilder/projekte/i-dont-care/i-dont-care-moritz-rehbein-23.jpg":[2400,1600],"bilder/projekte/i-dont-care/i-dont-care-moritz-rehbein-24.jpg":[1799,2400],"bilder/projekte/i-dont-care/i-dont-care-moritz-rehbein-25.jpg":[1800,2400],"bilder/projekte/i-dont-care/i-dont-care-moritz-rehbein-26.jpg":[1799,2400],"bilder/projekte/i-dont-care/i-dont-care-moritz-rehbein-27.jpg":[2400,1600],"bilder/projekte/i-dont-care/i-dont-care-moritz-rehbein-28.jpg":[1714,2400],"bilder/projekte/i-dont-care/i-dont-care-moritz-rehbein-29.jpg":[2400,1600],"bilder/projekte/i-dont-care/i-dont-care-moritz-rehbein-30.jpg":[2400,1600],"bilder/projekte/i-dont-care/i-dont-care-moritz-rehbein-31.jpg":[2400,1800],"bilder/projekte/i-dont-care/i-dont-care-moritz-rehbein-32.jpg":[2400,1714],"bilder/projekte/i-dont-care/i-dont-care-moritz-rehbein-33.jpg":[2400,1714],"bilder/projekte/i-dont-care/i-dont-care-moritz-rehbein-34.jpg":[2400,1920],"bilder/projekte/i-dont-care/i-dont-care_01.jpg":[1125,1500],"bilder/projekte/i-dont-care/i-dont-care_02.jpg":[1125,1500],"bilder/projekte/i-dont-care/i-dont-care_03.jpg":[1500,1000],"bilder/projekte/ismet-dogan/ismet-dogan-moritz-rehbein-01.jpg":[1440,1920],"bilder/projekte/ismet-dogan/ismet-dogan-moritz-rehbein-02.jpg":[1440,1920],"bilder/projekte/ismet-dogan/ismet-dogan-moritz-rehbein-03.jpg":[1440,1920],"bilder/projekte/ismet-dogan/ismet-dogan-moritz-rehbein-04.jpg":[1440,1920],"bilder/projekte/ismet-dogan/ismet-dogan-moritz-rehbein-05.jpg":[1440,1920],"bilder/projekte/ismet-dogan/ismet-dogan-moritz-rehbein-06.jpg":[1440,1920],"bilder/projekte/ismet-dogan/ismet-dogan-moritz-rehbein-07.jpg":[1440,1920],"bilder/projekte/ismet-dogan/ismet-dogan-moritz-rehbein-08.jpg":[1920,1281],"bilder/projekte/ismet-dogan/ismet-dogan-moritz-rehbein-09.jpg":[1440,1920],"bilder/projekte/ismet-dogan/ismet-dogan-moritz-rehbein-10.jpg":[1920,1440],"bilder/projekte/ismet-dogan/ismet-dogan-moritz-rehbein-11.jpg":[1440,1920],"bilder/projekte/ismet-dogan/ismet-dogan-moritz-rehbein-12.jpg":[1440,1920],"bilder/projekte/ismet-dogan/ismet-dogan-moritz-rehbein-13.jpg":[1440,1920],"bilder/projekte/ismet-dogan/ismet-dogan-moritz-rehbein-14.jpg":[1920,1281],"bilder/projekte/ismet-dogan/ismet-dogan-moritz-rehbein-15.jpg":[1536,1920],"bilder/projekte/ismet-dogan/ismet-dogan-moritz-rehbein-16.jpg":[1440,1920],"bilder/projekte/ismet-dogan/ismet-dogan-moritz-rehbein-17.jpg":[1440,1920],"bilder/projekte/ismet-dogan/ismet-dogan-moritz-rehbein-18.jpg":[1371,1920],"bilder/projekte/ismet-dogan/ismet-dogan-moritz-rehbein-19.jpg":[1440,1920],"bilder/projekte/ismet-dogan/ismet-dogan-moritz-rehbein-20.jpg":[1920,1440],"bilder/projekte/ismet-dogan/ismet-dogan-moritz-rehbein-21.jpg":[1440,1920],"bilder/projekte/ismet-dogan/ismet-dogan_01.jpg":[1125,1500],"bilder/projekte/ismet-dogan/ismet-dogan_02.jpg":[1500,1001],"bilder/projekte/ismet-dogan/ismet-dogan_03.jpg":[1125,1500],"bilder/projekte/jordi-diez-fernandez/jordi-diez-fernandez-moritz-rehbein-01.jpg":[1500,844],"bilder/projekte/jordi-diez-fernandez/jordi-diez-fernandez-moritz-rehbein-02.jpg":[1125,1500],"bilder/projekte/jordi-diez-fernandez/jordi-diez-fernandez-moritz-rehbein-03.jpg":[1500,844],"bilder/projekte/jordi-diez-fernandez/jordi-diez-fernandez-moritz-rehbein-04.jpg":[1920,1440],"bilder/projekte/jordi-diez-fernandez/jordi-diez-fernandez-moritz-rehbein-05.jpg":[1440,1920],"bilder/projekte/jordi-diez-fernandez/jordi-diez-fernandez-moritz-rehbein-06.jpg":[1440,1920],"bilder/projekte/jordi-diez-fernandez/jordi-diez-fernandez-moritz-rehbein-07.jpg":[1440,1920],"bilder/projekte/jordi-diez-fernandez/jordi-diez-fernandez-moritz-rehbein-08.jpg":[1125,1500],"bilder/projekte/jordi-diez-fernandez/jordi-diez-fernandez-moritz-rehbein-09.jpg":[1440,1920],"bilder/projekte/jordi-diez-fernandez/jordi-diez-fernandez-moritz-rehbein-10.jpg":[1440,1920],"bilder/projekte/jordi-diez-fernandez/jordi-diez-fernandez-moritz-rehbein-11.jpg":[1440,1920],"bilder/projekte/jordi-diez-fernandez/jordi-diez-fernandez-moritz-rehbein-12.jpg":[1920,1080],"bilder/projekte/jordi-diez-fernandez/jordi-diez-fernandez-moritz-rehbein-13.jpg":[1920,1281],"bilder/projekte/jordi-diez-fernandez/jordi-diez-fernandez-moritz-rehbein-14.jpg":[1440,1920],"bilder/projekte/jordi-diez-fernandez/jordi-diez-fernandez-moritz-rehbein-15.jpg":[1440,1920],"bilder/projekte/jordi-diez-fernandez/jordi-diez-fernandez-moritz-rehbein-16.jpg":[1440,1920],"bilder/projekte/jordi-diez-fernandez/jordi-diez-fernandez-moritz-rehbein-17.jpg":[1440,1920],"bilder/projekte/samuel-salcedo/samuel-salcedo-moritz-rehbein-01.jpg":[1125,1500],"bilder/projekte/samuel-salcedo/samuel-salcedo-moritz-rehbein-02.jpg":[1125,1500],"bilder/projekte/samuel-salcedo/samuel-salcedo-moritz-rehbein-03.jpg":[1125,1500],"bilder/projekte/samuel-salcedo/samuel-salcedo-moritz-rehbein-04.jpg":[1440,1920],"bilder/projekte/samuel-salcedo/samuel-salcedo-moritz-rehbein-05.jpg":[1920,1281],"bilder/projekte/samuel-salcedo/samuel-salcedo-moritz-rehbein-06.jpg":[1920,1440],"bilder/projekte/samuel-salcedo/samuel-salcedo-moritz-rehbein-07.jpg":[1440,1920],"bilder/projekte/samuel-salcedo/samuel-salcedo-moritz-rehbein-08.jpg":[1440,1920],"bilder/projekte/samuel-salcedo/samuel-salcedo-moritz-rehbein-09.jpg":[1920,1920],"bilder/projekte/samuel-salcedo/samuel-salcedo-moritz-rehbein-10.jpg":[1440,1920],"bilder/projekte/samuel-salcedo/samuel-salcedo-moritz-rehbein-11.jpg":[1920,1440],"bilder/projekte/samuel-salcedo/samuel-salcedo-moritz-rehbein-12.jpg":[1440,1920],"bilder/projekte/samuel-salcedo/samuel-salcedo-moritz-rehbein-13.jpg":[1440,1920],"bilder/projekte/walden7/walden7_01.jpg":[1125,1500],"bilder/projekte/walden7/walden7_02.jpg":[1125,1500]};
+
+function imgRel(url) { return url.replace(/^bilder\//, ''); }
+
+// srcset listing each variant narrower than the original, then the original
+function imgSrcset(url) {
+  const m = IMG_META[url];
+  if (!m) return '';
+  const parts = IMG_VARIANTS.filter(v => v < m[0])
+    .map(v => `bilder-${v}/${imgRel(url)} ${v}w`);
+  parts.push(`${url} ${m[0]}w`);
+  return parts.length > 1 ? parts.join(', ') : '';
+}
+
+// Apply srcset/sizes/width/height to an <img> that already has its src
+function applyImgMeta(img, url, sizes) {
+  const m = IMG_META[url];
+  if (!m) return img;
+  const ss = imgSrcset(url);
+  if (ss) { img.srcset = ss; if (sizes) img.sizes = sizes; }
+  img.width = m[0]; img.height = m[1];
+  return img;
+}
+
+// Same, as attribute string for innerHTML-built markup. With deferred=true the
+// src/srcset are written as data-* so nothing is fetched until
+// promoteGridImages() releases them.
+function imgMetaAttrs(url, sizes, deferred) {
+  const m = IMG_META[url];
+  const p = deferred ? 'data-' : '';
+  const parts = [];
+  const ss = m ? imgSrcset(url) : '';
+  if (ss) { parts.push(`${p}srcset="${ss}"`); if (sizes) parts.push(`sizes="${sizes}"`); }
+  parts.push(`${p}src="${url}"`);
+  if (m) parts.push(`width="${m[0]}"`, `height="${m[1]}"`);
+  return ' ' + parts.join(' ');
+}
+
+// Release the parked grid images (see renderProjects)
+function promoteGridImages() {
+  document.querySelectorAll('#projectsGrid img[data-src]').forEach(img => {
+    // srcset before src, or the browser starts fetching the original first
+    if (img.dataset.srcset) { img.srcset = img.dataset.srcset; delete img.dataset.srcset; }
+    img.src = img.dataset.src;
+    delete img.dataset.src;
+  });
+}
+
+// NOTE: the hero slides deliberately use no variants — see the comment on the
+// hero <link rel=preload> in <head>. background-size:cover on a tall phone has
+// to span the viewport height, which needs far more pixels than the width
+// suggests, so anything downscaled looked soft.
+
+let state = {
+  "site": {
+    "name": "MORITZ REHBEIN",
+    "bio": "Dokumentarischer und künstlerischer Fotograf aus Hamburg.",
+    "email": "info@moritzrehbein.de",
+    "instagram": "@moritzrehbein",
+    "nameSize": "100",
+    "nameLs": "0.03em",
+    "nameLh": "1.0",
+    "blend": "screen",
+    "slideSpeed": "6",
+    "navSize": "10",
+    "navLs": "26",
+    "ptSize": "46",
+    "ptLs": "6",
+    "slSize": "9",
+    "slLs": "28",
+    "yrSize": "9",
+    "heroImages": [
+      "",
+      "",
+      ""
+    ],
+    "nav-size": "14",
+    "nav-ls": "26",
+    "pt-size": "46",
+    "pt-ls": "6",
+    "sl-size": "9",
+    "sl-ls": "28",
+    "yr-size": "9",
+    "blendOpacity": 1,
+    "footerColor": "var(--mid)"
+  },
+  "projects": [
+    {
+      "id": "p1",
+      "title": "GIL GELPI",
+      "series": "ARTTYCO | STUDIO VISIT",
+      "year": "2024",
+      "desc": "",
+      "meta": "2024 — Barcelona",
+      "layout": "lg",
+      "cover": "bilder/projekte/gil-gelpi/gil-gelpi-moritz-rehbein-01.jpg",
+      "secondary": "bilder/projekte/gil-gelpi/gil-gelpi-moritz-rehbein-02.jpg",
+      "tertiary": "bilder/projekte/gil-gelpi/gil-gelpi-moritz-rehbein-03.jpg",
+      "canvas": [],
+      "sections": [
+        {
+          "type": "s2",
+          "imgs": [
+            "bilder/projekte/gil-gelpi/sec_00_00.jpg"
+          ],
+          "caption": "",
+          "spacing": 150,
+          "captionStyle": ""
+        },
+        {
+          "type": "d1",
+          "imgs": [
+            "bilder/projekte/gil-gelpi/sec_01_00.jpg",
+            "bilder/projekte/gil-gelpi/sec_01_01.jpg"
+          ],
+          "caption": "",
+          "spacing": 150,
+          "captionStyle": ""
+        },
+        {
+          "type": "t2",
+          "imgs": [
+            "bilder/projekte/gil-gelpi/sec_02_00.jpg",
+            "bilder/projekte/gil-gelpi/sec_02_01.jpg",
+            "bilder/projekte/gil-gelpi/sec_02_02.jpg"
+          ],
+          "caption": "",
+          "spacing": 150,
+          "captionStyle": ""
+        },
+        {
+          "type": "d2",
+          "imgs": [
+            "bilder/projekte/gil-gelpi/sec_03_00.jpg",
+            "bilder/projekte/gil-gelpi/sec_03_01.jpg"
+          ],
+          "caption": "",
+          "spacing": 148,
+          "captionStyle": ""
+        },
+        {
+          "type": "t4",
+          "imgs": [
+            "bilder/projekte/gil-gelpi/sec_04_00.jpg",
+            "bilder/projekte/gil-gelpi/sec_04_01.jpg",
+            "bilder/projekte/gil-gelpi/sec_04_02.jpg"
+          ],
+          "caption": "",
+          "captionStyle": "",
+          "spacing": 45
+        },
+        {
+          "type": "d2",
+          "imgs": [
+            "bilder/projekte/gil-gelpi/sec_05_00.jpg",
+            "bilder/projekte/gil-gelpi/sec_05_01.jpg"
+          ],
+          "caption": "",
+          "captionStyle": "",
+          "spacing": 45
+        }
+      ]
+    },
+    {
+      "id": "p2",
+      "title": "WHAT WAS I LOOKING FOR?",
+      "series": "ZEITMAGAZIN",
+      "year": "ongoing",
+      "desc": "",
+      "meta": "ongoing",
+      "layout": "lh",
+      "cover": "bilder/projekte/What-was-i-looking-for/What-was-i-looking-for-moritz-rehbein-01.jpg",
+      "secondary": "bilder/projekte/What-was-i-looking-for/What-was-i-looking-for-moritz-rehbein-02.jpg",
+      "tertiary": "bilder/projekte/What-was-i-looking-for/What-was-i-looking-for-moritz-rehbein-03.jpg",
+      "canvas": [],
+      "sections": [
+        {
+          "type": "s2",
+          "imgs": [
+            "bilder/projekte/What-was-i-looking-for/What-was-i-looking-for-moritz-rehbein-05.jpg"
+          ],
+          "caption": "",
+          "spacing": 150,
+          "captionStyle": ""
+        },
+        {
+          "type": "d1",
+          "imgs": [
+            "",
+            {
+              "_t": true,
+              "html": "<p>Rohstoffgewinnung formt Landschaften. Sie gräbt sich in die Erde, verschiebt Schichten, hinterlässt Narben und erschafft zugleich neue, surreale Welten.</p><p>„What Was I Looking For?“ bewegt sich in diesem Spannungsfeld zwischen industrieller Nutzung und visueller Anziehungskraft, zwischen Fortschritt und unwiderruflicher Veränderung.</p><p>Die Fotografien zeigen Orte des extraktiven Wandels in Europa. Hier werden Rohstoffe wie Bauxit, Kupfer und Braunkohle gewonnen, verarbeitet und gelagert. Materialien, die unseren Alltag ermöglichen und zugleich tief in natürliche Systeme eingreifen. Sie stehen für Mobilität, Komfort und Wachstum, aber auch für Verlust, Risiko und Abhängigkeit.</p><p>Aus der Vogelperspektive lösen sich diese Landschaften von ihrer gewohnten Lesbarkeit. Maßstäbe verschwimmen, Orte werden zu Flächen, Eingriffe zu Mustern. Was sichtbar wird, sind abstrakte Kompositionen aus Farbe, Struktur und Fragment. Böden färben sich in leuchtendem Blau, Wasser schimmert in toxischem Rot, künstliche Seen glänzen in unnatürlichen Tönen. Was zunächst wie abstrakte Malerei erscheint, sind reale Hinterlassenschaften industrieller Prozesse. Relikte eines Systems, das Natur in Ressource verwandelt.</p><p>Zwischen Faszination und Irritation entsteht ein Spannungsfeld. Die Bilder ziehen an und stoßen zugleich ab. Sie verweisen auf Prozesse, von denen wir profitieren und an denen wir beteiligt sind. In dieser Ambivalenz liegt der Ausgangspunkt des Projekts: im gleichzeitigen Staunen und Zweifeln, im Gefühl von Anziehung und Mitverantwortung, von Beobachtung und Verstrickung.</p><p>„What Was I Looking For?“ versteht sich als Einladung zur Reflexion über unseren Blick, unsere Erwartungen und unsere Rolle innerhalb dieser Landschaften.</p>",
+              "style": "",
+              "_prev": ""
+            }
+          ],
+          "caption": "",
+          "captionStyle": "",
+          "spacing": 150
+        },
+        {
+          "type": "d1",
+          "imgs": [
+            "bilder/projekte/What-was-i-looking-for/What-was-i-looking-for-moritz-rehbein-06.jpg",
+            "bilder/projekte/What-was-i-looking-for/What-was-i-looking-for-moritz-rehbein-07.jpg"
+          ],
+          "caption": "",
+          "spacing": 150,
+          "captionStyle": ""
+        },
+        {
+          "type": "s1",
+          "imgs": [
+            "bilder/projekte/What-was-i-looking-for/What-was-i-looking-for-moritz-rehbein-10.jpg"
+          ],
+          "caption": "",
+          "captionStyle": "",
+          "spacing": 45
+        },
+        {
+          "type": "s1",
+          "imgs": [
+            "bilder/projekte/What-was-i-looking-for/What-was-i-looking-for-moritz-rehbein-03.jpg"
+          ],
+          "caption": "",
+          "spacing": 150,
+          "captionStyle": ""
+        },
+        {
+          "type": "d2",
+          "imgs": [
+            "bilder/projekte/What-was-i-looking-for/What-was-i-looking-for-moritz-rehbein-09.jpg",
+            "bilder/projekte/What-was-i-looking-for/What-was-i-looking-for-moritz-rehbein-14.jpg"
+          ],
+          "caption": "",
+          "spacing": 300,
+          "captionStyle": ""
+        },
+        {
+          "type": "s2",
+          "imgs": [
+            "bilder/projekte/What-was-i-looking-for/What-was-i-looking-for-moritz-rehbein-01.jpg"
+          ],
+          "caption": "",
+          "spacing": 300,
+          "captionStyle": ""
+        },
+        {
+          "type": "d3",
+          "imgs": [
+            "bilder/projekte/What-was-i-looking-for/What-was-i-looking-for-moritz-rehbein-12.jpg",
+            "bilder/projekte/What-was-i-looking-for/What-was-i-looking-for-moritz-rehbein-17.jpg"
+          ],
+          "caption": "",
+          "captionStyle": "",
+          "spacing": 45
+        }
+      ]
+    },
+    {
+      "id": "p3",
+      "title": "FELIPE HERA",
+      "series": "LAMP DESIGNER",
+      "year": "2023",
+      "desc": "",
+      "meta": "2023",
+      "layout": "li",
+      "cover": "bilder/projekte/felipe-hera/felipe-hera-moritz-rehbein-01.jpg",
+      "secondary": "bilder/projekte/felipe-hera/felipe-hera-moritz-rehbein-02.jpg",
+      "tertiary": "",
+      "canvas": [],
+      "sections": [
+        {
+          "type": "t3",
+          "imgs": [
+            "bilder/projekte/felipe-hera/felipe-hera-moritz-rehbein-03.jpg",
+            "bilder/projekte/felipe-hera/felipe-hera-moritz-rehbein-04.jpg",
+            "bilder/projekte/felipe-hera/felipe-hera-moritz-rehbein-05.jpg"
+          ],
+          "caption": "",
+          "spacing": 190,
+          "captionStyle": ""
+        },
+        {
+          "type": "s2",
+          "imgs": [
+            "bilder/projekte/felipe-hera/felipe-hera-moritz-rehbein-06.jpg"
+          ],
+          "caption": "",
+          "spacing": 190,
+          "captionStyle": ""
+        },
+        {
+          "type": "t2",
+          "imgs": [
+            "bilder/projekte/felipe-hera/felipe-hera-moritz-rehbein-07.jpg",
+            "bilder/projekte/felipe-hera/felipe-hera-moritz-rehbein-08.jpg",
+            "bilder/projekte/felipe-hera/felipe-hera-moritz-rehbein-09.jpg"
+          ],
+          "caption": "",
+          "spacing": 150,
+          "captionStyle": ""
+        },
+        {
+          "type": "d2",
+          "imgs": [
+            "bilder/projekte/felipe-hera/felipe-hera-moritz-rehbein-10.jpg",
+            "bilder/projekte/felipe-hera/felipe-hera-moritz-rehbein-11.jpg"
+          ],
+          "caption": "",
+          "spacing": 150,
+          "captionStyle": ""
+        },
+        {
+          "type": "t3",
+          "imgs": [
+            "bilder/projekte/felipe-hera/felipe-hera-moritz-rehbein-12.jpg",
+            "bilder/projekte/felipe-hera/felipe-hera-moritz-rehbein-13.jpg",
+            "bilder/projekte/felipe-hera/felipe-hera-moritz-rehbein-14.jpg"
+          ],
+          "caption": "",
+          "captionStyle": "",
+          "spacing": 45
+        }
+      ]
+    },
+    {
+      "id": "p4",
+      "title": "JORDI DIEZ FERNANDEZ",
+      "series": "STUDIO VISIT",
+      "year": "2023",
+      "desc": "",
+      "meta": "2023 — Barcelona",
+      "layout": "lg",
+      "cover": "bilder/projekte/jordi-diez-fernandez/jordi-diez-fernandez-moritz-rehbein-03.jpg",
+      "secondary": "bilder/projekte/jordi-diez-fernandez/jordi-diez-fernandez-moritz-rehbein-02.jpg",
+      "tertiary": "bilder/projekte/jordi-diez-fernandez/jordi-diez-fernandez-moritz-rehbein-03.jpg",
+      "canvas": [],
+      "sections": [
+        {
+          "type": "s2",
+          "imgs": [
+            "bilder/projekte/jordi-diez-fernandez/jordi-diez-fernandez-moritz-rehbein-04.jpg"
+          ],
+          "caption": "",
+          "spacing": 150,
+          "captionStyle": ""
+        },
+        {
+          "type": "d2",
+          "imgs": [
+            "bilder/projekte/jordi-diez-fernandez/jordi-diez-fernandez-moritz-rehbein-05.jpg",
+            "bilder/projekte/jordi-diez-fernandez/jordi-diez-fernandez-moritz-rehbein-06.jpg"
+          ],
+          "caption": "",
+          "spacing": 200,
+          "captionStyle": ""
+        },
+        {
+          "type": "d1",
+          "imgs": [
+            "bilder/projekte/jordi-diez-fernandez/jordi-diez-fernandez-moritz-rehbein-07.jpg",
+            "bilder/projekte/jordi-diez-fernandez/jordi-diez-fernandez-moritz-rehbein-08.jpg"
+          ],
+          "caption": "",
+          "spacing": 150,
+          "captionStyle": ""
+        },
+        {
+          "type": "d3",
+          "imgs": [
+            "bilder/projekte/jordi-diez-fernandez/jordi-diez-fernandez-moritz-rehbein-09.jpg",
+            "bilder/projekte/jordi-diez-fernandez/jordi-diez-fernandez-moritz-rehbein-10.jpg"
+          ],
+          "caption": "",
+          "spacing": 200,
+          "captionStyle": ""
+        },
+        {
+          "type": "d1",
+          "imgs": [
+            "bilder/projekte/jordi-diez-fernandez/jordi-diez-fernandez-moritz-rehbein-11.jpg",
+            "bilder/projekte/jordi-diez-fernandez/jordi-diez-fernandez-moritz-rehbein-12.jpg"
+          ],
+          "caption": "",
+          "spacing": 100,
+          "captionStyle": ""
+        },
+        {
+          "type": "d1",
+          "imgs": [
+            "bilder/projekte/jordi-diez-fernandez/jordi-diez-fernandez-moritz-rehbein-13.jpg",
+            "bilder/projekte/jordi-diez-fernandez/jordi-diez-fernandez-moritz-rehbein-14.jpg"
+          ],
+          "caption": "",
+          "spacing": 201,
+          "captionStyle": ""
+        },
+        {
+          "type": "d3",
+          "imgs": [
+            "bilder/projekte/jordi-diez-fernandez/jordi-diez-fernandez-moritz-rehbein-15.jpg",
+            "bilder/projekte/jordi-diez-fernandez/jordi-diez-fernandez-moritz-rehbein-16.jpg"
+          ],
+          "caption": "",
+          "spacing": 150,
+          "captionStyle": ""
+        },
+        {
+          "type": "s1",
+          "imgs": [
+            "bilder/projekte/jordi-diez-fernandez/jordi-diez-fernandez-moritz-rehbein-17.jpg"
+          ],
+          "caption": "",
+          "captionStyle": "",
+          "spacing": 45
+        }
+      ]
+    },
+    {
+      "id": "p5",
+      "title": "I DON'T CARE",
+      "series": "PERSONAL PROJECT",
+      "year": "ongoing",
+      "desc": "",
+      "meta": "ongoing",
+      "layout": "lk",
+      "cover": "bilder/projekte/i-dont-care/i-dont-care_03.jpg",
+      "secondary": "bilder/projekte/i-dont-care/i-dont-care_02.jpg",
+      "tertiary": "bilder/projekte/i-dont-care/i-dont-care_01.jpg",
+      "canvas": [],
+      "sections": [
+        {
+          "type": "s2",
+          "imgs": [
+            "bilder/projekte/i-dont-care/i-dont-care-moritz-rehbein-04.jpg"
+          ],
+          "caption": "",
+          "spacing": 100,
+          "captionStyle": ""
+        },
+        {
+          "type": "s1",
+          "imgs": [
+            "bilder/projekte/i-dont-care/i-dont-care-moritz-rehbein-05.jpg"
+          ],
+          "caption": "",
+          "spacing": 100,
+          "captionStyle": ""
+        },
+        {
+          "type": "d3",
+          "imgs": [
+            "bilder/projekte/i-dont-care/i-dont-care-moritz-rehbein-06.jpg",
+            "bilder/projekte/i-dont-care/i-dont-care-moritz-rehbein-07.jpg"
+          ],
+          "caption": "",
+          "spacing": 150,
+          "captionStyle": ""
+        },
+        {
+          "type": "d1",
+          "imgs": [
+            "bilder/projekte/i-dont-care/i-dont-care-moritz-rehbein-08.jpg",
+            "bilder/projekte/i-dont-care/i-dont-care-moritz-rehbein-09.jpg"
+          ],
+          "caption": "",
+          "spacing": 300,
+          "captionStyle": ""
+        },
+        {
+          "type": "s1",
+          "imgs": [
+            "bilder/projekte/i-dont-care/i-dont-care-moritz-rehbein-10.jpg"
+          ],
+          "caption": "",
+          "spacing": 300,
+          "captionStyle": ""
+        },
+        {
+          "type": "d2",
+          "imgs": [
+            "bilder/projekte/i-dont-care/i-dont-care-moritz-rehbein-11.jpg",
+            "bilder/projekte/i-dont-care/i-dont-care-moritz-rehbein-12.jpg"
+          ],
+          "caption": "",
+          "spacing": 100,
+          "captionStyle": ""
+        },
+        {
+          "type": "s1",
+          "imgs": [
+            "bilder/projekte/i-dont-care/i-dont-care-moritz-rehbein-13.jpg"
+          ],
+          "caption": "",
+          "spacing": 200,
+          "captionStyle": ""
+        },
+        {
+          "type": "s2",
+          "imgs": [
+            "bilder/projekte/i-dont-care/i-dont-care-moritz-rehbein-14.jpg"
+          ],
+          "caption": "",
+          "spacing": 300,
+          "captionStyle": ""
+        },
+        {
+          "type": "s2",
+          "imgs": [
+            "bilder/projekte/i-dont-care/i-dont-care-moritz-rehbein-15.jpg"
+          ],
+          "caption": "",
+          "spacing": 150,
+          "captionStyle": ""
+        },
+        {
+          "type": "d3",
+          "imgs": [
+            "bilder/projekte/i-dont-care/i-dont-care-moritz-rehbein-16.jpg",
+            "bilder/projekte/i-dont-care/i-dont-care-moritz-rehbein-17.jpg"
+          ],
+          "caption": "",
+          "spacing": 85,
+          "captionStyle": ""
+        },
+        {
+          "type": "s1",
+          "imgs": [
+            "bilder/projekte/i-dont-care/i-dont-care-moritz-rehbein-18.jpg"
+          ],
+          "caption": "",
+          "spacing": 100,
+          "captionStyle": ""
+        },
+        {
+          "type": "d2",
+          "imgs": [
+            "bilder/projekte/i-dont-care/i-dont-care-moritz-rehbein-19.jpg",
+            "bilder/projekte/i-dont-care/i-dont-care-moritz-rehbein-20.jpg"
+          ],
+          "caption": "",
+          "spacing": 100,
+          "captionStyle": ""
+        },
+        {
+          "type": "d1",
+          "imgs": [
+            "bilder/projekte/i-dont-care/i-dont-care-moritz-rehbein-21.jpg",
+            "bilder/projekte/i-dont-care/i-dont-care-moritz-rehbein-22.jpg"
+          ],
+          "caption": "",
+          "spacing": 100,
+          "captionStyle": ""
+        },
+        {
+          "type": "d2",
+          "imgs": [
+            "bilder/projekte/i-dont-care/i-dont-care-moritz-rehbein-23.jpg",
+            "bilder/projekte/i-dont-care/i-dont-care-moritz-rehbein-24.jpg"
+          ],
+          "caption": "",
+          "spacing": 100,
+          "captionStyle": ""
+        },
+        {
+          "type": "d3",
+          "imgs": [
+            "bilder/projekte/i-dont-care/i-dont-care-moritz-rehbein-25.jpg",
+            "bilder/projekte/i-dont-care/i-dont-care-moritz-rehbein-26.jpg"
+          ],
+          "caption": "",
+          "spacing": 100,
+          "captionStyle": ""
+        },
+        {
+          "type": "d1",
+          "imgs": [
+            "bilder/projekte/i-dont-care/i-dont-care-moritz-rehbein-28.jpg",
+            "bilder/projekte/i-dont-care/i-dont-care-moritz-rehbein-27.jpg"
+          ],
+          "caption": "",
+          "spacing": 100,
+          "captionStyle": ""
+        },
+        {
+          "type": "s1",
+          "imgs": [
+            "bilder/projekte/i-dont-care/i-dont-care-moritz-rehbein-29.jpg"
+          ],
+          "caption": "",
+          "captionStyle": "",
+          "spacing": 45
+        },
+        {
+          "type": "d2",
+          "imgs": [
+            "bilder/projekte/i-dont-care/i-dont-care-moritz-rehbein-30.jpg",
+            "bilder/projekte/i-dont-care/i-dont-care-moritz-rehbein-31.jpg"
+          ],
+          "caption": "",
+          "spacing": 75,
+          "captionStyle": ""
+        },
+        {
+          "type": "d1",
+          "imgs": [
+            "bilder/projekte/i-dont-care/i-dont-care-moritz-rehbein-32.jpg",
+            "bilder/projekte/i-dont-care/i-dont-care-moritz-rehbein-33.jpg"
+          ],
+          "caption": "",
+          "spacing": 150,
+          "captionStyle": ""
+        },
+        {
+          "type": "s1",
+          "imgs": [
+            "bilder/projekte/i-dont-care/i-dont-care-moritz-rehbein-34.jpg"
+          ],
+          "caption": "",
+          "spacing": 0,
+          "captionStyle": ""
+        }
+      ]
+    },
+    {
+      "id": "p6",
+      "title": "ISMET DOGAN",
+      "series": "STUDIO VISIT",
+      "year": "2022",
+      "desc": "",
+      "meta": "2022",
+      "layout": "lh",
+      "cover": "bilder/projekte/ismet-dogan/ismet-dogan_02.jpg",
+      "secondary": "bilder/projekte/ismet-dogan/ismet-dogan_03.jpg",
+      "tertiary": "bilder/projekte/ismet-dogan/ismet-dogan_03.jpg",
+      "canvas": [],
+      "sections": [
+        {
+          "type": "d2",
+          "imgs": [
+            "bilder/projekte/ismet-dogan/ismet-dogan-moritz-rehbein-04.jpg",
+            "bilder/projekte/ismet-dogan/ismet-dogan-moritz-rehbein-15.jpg"
+          ],
+          "caption": "",
+          "spacing": 150,
+          "captionStyle": ""
+        },
+        {
+          "type": "sv",
+          "imgs": [
+            "bilder/projekte/ismet-dogan/ismet-dogan-moritz-rehbein-22.mp4"
+          ],
+          "caption": "",
+          "spacing": 300
+        },
+        {
+          "type": "s2",
+          "imgs": [
+            "bilder/projekte/ismet-dogan/ismet-dogan-moritz-rehbein-14.jpg"
+          ],
+          "caption": "",
+          "spacing": 151,
+          "captionStyle": ""
+        },
+        {
+          "type": "d3",
+          "imgs": [
+            "bilder/projekte/ismet-dogan/ismet-dogan-moritz-rehbein-05.jpg",
+            "bilder/projekte/ismet-dogan/ismet-dogan-moritz-rehbein-13.jpg"
+          ],
+          "caption": "",
+          "spacing": 100,
+          "captionStyle": ""
+        },
+        {
+          "type": "s1",
+          "imgs": [
+            "bilder/projekte/ismet-dogan/ismet-dogan-moritz-rehbein-10.jpg"
+          ],
+          "caption": "",
+          "spacing": 100,
+          "captionStyle": ""
+        },
+        {
+          "type": "t1",
+          "imgs": [
+            "bilder/projekte/ismet-dogan/ismet-dogan-moritz-rehbein-16.jpg",
+            "bilder/projekte/ismet-dogan/ismet-dogan-moritz-rehbein-12.jpg",
+            "bilder/projekte/ismet-dogan/ismet-dogan-moritz-rehbein-19.jpg"
+          ],
+          "caption": "",
+          "spacing": 100,
+          "captionStyle": ""
+        },
+        {
+          "type": "t5",
+          "imgs": [
+            "bilder/projekte/ismet-dogan/ismet-dogan-moritz-rehbein-08.jpg",
+            "bilder/projekte/ismet-dogan/ismet-dogan-moritz-rehbein-21.jpg",
+            "bilder/projekte/ismet-dogan/ismet-dogan-moritz-rehbein-03.jpg"
+          ],
+          "caption": "",
+          "spacing": 100,
+          "captionStyle": ""
+        },
+        {
+          "type": "s1",
+          "imgs": [
+            "bilder/projekte/ismet-dogan/ismet-dogan-moritz-rehbein-01.jpg"
+          ],
+          "caption": "",
+          "captionStyle": "",
+          "spacing": 45
+        }
+      ]
+    },
+    {
+      "id": "p7",
+      "title": "SAMUEL SALCEDO",
+      "series": "STUDIO VISIT",
+      "year": "2022",
+      "desc": "",
+      "meta": "2022 — Barcelona",
+      "layout": "lg",
+      "cover": "bilder/projekte/samuel-salcedo/samuel-salcedo-moritz-rehbein-03.jpg",
+      "secondary": "bilder/projekte/samuel-salcedo/samuel-salcedo-moritz-rehbein-01.jpg",
+      "tertiary": "bilder/projekte/samuel-salcedo/samuel-salcedo-moritz-rehbein-03.jpg",
+      "canvas": [],
+      "sections": [
+        {
+          "type": "s2",
+          "imgs": [
+            "bilder/projekte/samuel-salcedo/samuel-salcedo-moritz-rehbein-05.jpg"
+          ],
+          "caption": "",
+          "spacing": 150,
+          "captionStyle": ""
+        },
+        {
+          "type": "d1",
+          "imgs": [
+            "bilder/projekte/samuel-salcedo/samuel-salcedo-moritz-rehbein-09.jpg",
+            "bilder/projekte/samuel-salcedo/samuel-salcedo-moritz-rehbein-01.jpg"
+          ],
+          "caption": "",
+          "spacing": 100,
+          "captionStyle": ""
+        },
+        {
+          "type": "d3",
+          "imgs": [
+            "bilder/projekte/samuel-salcedo/samuel-salcedo-moritz-rehbein-12.jpg",
+            "bilder/projekte/samuel-salcedo/samuel-salcedo-moritz-rehbein-04.jpg"
+          ],
+          "caption": "",
+          "spacing": 200,
+          "captionStyle": ""
+        },
+        {
+          "type": "s2",
+          "imgs": [
+            "bilder/projekte/samuel-salcedo/samuel-salcedo-moritz-rehbein-06.jpg"
+          ],
+          "caption": "",
+          "spacing": 151,
+          "captionStyle": ""
+        },
+        {
+          "type": "t3",
+          "imgs": [
+            "bilder/projekte/samuel-salcedo/samuel-salcedo-moritz-rehbein-03.jpg",
+            "bilder/projekte/samuel-salcedo/samuel-salcedo-moritz-rehbein-02.jpg",
+            "bilder/projekte/samuel-salcedo/samuel-salcedo-moritz-rehbein-10.jpg"
+          ],
+          "caption": "",
+          "spacing": 100,
+          "captionStyle": ""
+        },
+        {
+          "type": "d3",
+          "imgs": [
+            "bilder/projekte/samuel-salcedo/samuel-salcedo-moritz-rehbein-13.jpg",
+            "bilder/projekte/samuel-salcedo/samuel-salcedo-moritz-rehbein-08.jpg"
+          ],
+          "caption": "",
+          "spacing": 149,
+          "captionStyle": ""
+        },
+        {
+          "type": "s2",
+          "imgs": [
+            "bilder/projekte/samuel-salcedo/samuel-salcedo-moritz-rehbein-11.jpg"
+          ],
+          "caption": "",
+          "captionStyle": "",
+          "spacing": 45
+        }
+      ]
+    },
+    {
+      "id": "p8",
+      "hidden": true,
+      "title": "WALDEN7",
+      "series": "RICARDO BOFILL",
+      "year": "2021",
+      "desc": "",
+      "meta": "2021 — Barcelona",
+      "layout": "lg",
+      "cover": "bilder/projekte/walden7/walden7_01.jpg",
+      "secondary": "bilder/projekte/walden7/walden7_02.jpg",
+      "tertiary": "",
+      "canvas": []
+    }
+  ]
+};
+
+let currentProjectId = null;
+let activeProjId = null;
+let editMode = false;
+let selItem = null;
+let dragSt = null, resizeSt = null;
+let canvasNextId = 1;
+
+// ══════════════════════════════════════════════════════════════
+// NAVIGATION
+// ══════════════════════════════════════════════════════════════
+// ── ROUTING ───────────────────────────────────────────────────
+// Online every view has a real URL (/projekte/i-dont-care/) so it can be
+// indexed and shared with its own preview. Opened straight from Finder the
+// page runs on file://, where pushState to another path throws a SecurityError
+// — there we keep the old #hash routes so local editing still works.
+const USE_PATHS = location.protocol === 'http:' || location.protocol === 'https:';
+const OVERLAY_PAGES = ['info','impressum','datenschutz','agb'];
+
+// Keep in sync with slugify() in scripts/publish.py — if the two disagree, the
+// app won't recognise the URL its own static entry page was published at.
+function slugify(s) {
+  return (s || '').toLowerCase()
+    .replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss')
+    .replace(/['’]/g,'')            // DON'T -> dont, not don-t
+    .replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
+}
+function projectSlug(p) { return p.slug || slugify(p.title) || p.id; }
+
+function routeUrl(target, projectId) {
+  if (USE_PATHS) {
+    if (target === 'home') return '/';
+    if (target !== 'project') return `/${target}/`;
+    const p = state.projects.find(x => x.id === projectId);
+    return p ? `/projekte/${projectSlug(p)}/` : '/';
+  }
+  // file:// fallback — keep the current file, vary only the hash
+  const h = target === 'home' ? '' : target === 'project' ? 'project/' + (projectId||'') : target;
+  return location.pathname + (h ? '#' + h : '');
+}
+
+// Open whatever view the current URL asks for. Returns false if the URL points
+// at the home page (or at nothing we recognise), so callers can decide what to
+// do with that. Static entry pages generated by scripts/publish.py declare
+// their view up front via window.__route.
+function routeFromUrl() {
+  const go = (t, id) => { navigate(t, id, true); return true; };
+  const r = window.__route;
+  if (r && r.page === 'project') return go('project', r.id);
+  if (r && r.page) return go(r.page);
+
+  if (USE_PATHS) {
+    const seg = location.pathname.replace(/^\/+|\/+$/g, '').split('/');
+    if (seg[0] === 'projekte' && seg[1]) {
+      const p = state.projects.find(x => projectSlug(x) === seg[1]);
+      if (p) return go('project', p.id);
+    } else if (OVERLAY_PAGES.includes(seg[0])) {
+      return go(seg[0]);
+    }
+  }
+  // #hash routes: the file:// path, and anything still linking the old scheme
+  const h = location.hash.slice(1);
+  if (h.startsWith('project/')) return go('project', h.split('/')[1]);
+  if (OVERLAY_PAGES.includes(h)) return go(h);
+  return false;
+}
+
+function navigate(target, projectId, _noHistory) {
+  // Hide overlay pages (home stays in flow always)
+  ['page-info','page-impressum','page-datenschutz','page-agb','page-project'].forEach(id => {
+    document.getElementById(id).classList.remove('active');
+  });
+  document.body.style.overflow = '';
+  // Stop edit mode if leaving project page
+  if (editMode && target !== 'project') { editMode=false; applyEditMode(); }
+  // Update URL: pushState so browser back-button works within the site
+  if (!_noHistory) {
+    const url = routeUrl(target, projectId);
+    const current = location.pathname + location.hash;
+    if (current !== url) history.pushState(null, '', url);
+    else history.replaceState(null, '', url);
+    // window.__route only describes the page we were served; once the visitor
+    // navigates on, it must stop overriding the URL
+    window.__route = null;
+  }
+
+  if (target === 'home') {
+    document.getElementById('settings-toggle').style.display = 'block';
+    document.getElementById('edit-toggle').style.display = 'none';
+    releaseHomeMedia();   // no-op unless we arrived on a project/info entry page
+    updateNameScroll();
+  } else if (target === 'info') {
+    document.getElementById('page-info').classList.add('active');
+    document.getElementById('settings-toggle').style.display = 'block';
+    document.getElementById('edit-toggle').style.display = 'none';
+    document.getElementById('page-info').scrollTop = 0;
+    document.body.style.overflow = 'hidden';
+    barName.style.transform = 'translateY(0)';
+    barNav.classList.add('visible');
+    nameBar.style.mixBlendMode = (state.site.blend && state.site.blend !== 'none') ? state.site.blend : 'normal';
+    nameBar.style.opacity = '1';
+    nameBar.style.pointerEvents = 'all';
+  } else if (target === 'impressum') {
+    document.getElementById('page-impressum').classList.add('active');
+    document.getElementById('settings-toggle').style.display = 'none';
+    document.getElementById('edit-toggle').style.display = 'none';
+    document.getElementById('page-impressum').scrollTop = 0;
+    document.body.style.overflow = 'hidden';
+    barName.style.transform = 'translateY(0)';
+    barNav.classList.add('visible');
+    nameBar.style.mixBlendMode = (state.site.blend && state.site.blend !== 'none') ? state.site.blend : 'normal';
+    nameBar.style.opacity = '1';
+    nameBar.style.pointerEvents = 'all';
+  } else if (target === 'datenschutz') {
+    document.getElementById('page-datenschutz').classList.add('active');
+    document.getElementById('settings-toggle').style.display = 'none';
+    document.getElementById('edit-toggle').style.display = 'none';
+    document.getElementById('page-datenschutz').scrollTop = 0;
+    document.body.style.overflow = 'hidden';
+    barName.style.transform = 'translateY(0)';
+    barNav.classList.add('visible');
+    nameBar.style.mixBlendMode = (state.site.blend && state.site.blend !== 'none') ? state.site.blend : 'normal';
+    nameBar.style.opacity = '1';
+    nameBar.style.pointerEvents = 'all';
+  } else if (target === 'agb') {
+    document.getElementById('page-agb').classList.add('active');
+    document.getElementById('settings-toggle').style.display = 'none';
+    document.getElementById('edit-toggle').style.display = 'none';
+    document.getElementById('page-agb').scrollTop = 0;
+    document.body.style.overflow = 'hidden';
+    barName.style.transform = 'translateY(0)';
+    barNav.classList.add('visible');
+    nameBar.style.mixBlendMode = (state.site.blend && state.site.blend !== 'none') ? state.site.blend : 'normal';
+    nameBar.style.opacity = '1';
+    nameBar.style.pointerEvents = 'all';
+  } else if (target === 'project') {
+    currentProjectId = projectId;
+    document.getElementById('page-project').classList.add('active');
+    document.body.style.overflow = 'hidden';
+    document.getElementById('page-project').scrollTop = 0;
+    document.getElementById('settings-toggle').style.display = 'none';
+    document.getElementById('edit-toggle').style.display = 'block';
+    loadProjectPage(projectId);
+    // Keep name bar visible but don't animate for project pages
+    document.getElementById('bar-bg').classList.add('visible');
+    document.getElementById('bar-nav').classList.add('visible');
+    barName.style.transform = 'translateY(0)';
+    nameBar.style.mixBlendMode = (state.site.blend && state.site.blend !== 'none') ? state.site.blend : 'normal';
+    fitName();
+    // Show back button, hide Work (redundant with back), keep Info
+    document.getElementById('bar-back').style.display = 'inline-block';
+    document.querySelectorAll('.home-nav').forEach(el => el.style.display = 'none');
+    document.getElementById('bar-nav-info').style.display = '';
+    // Name/Logo als Home-Link auf Projektseiten
+    barName.style.cursor = 'pointer';
+    barName.onclick = () => navigate('home');
+  }
+  // Restore all nav links when leaving project page
+  if (target !== 'project') {
+    document.getElementById('bar-back').style.display = 'none';
+    document.querySelectorAll('.home-nav').forEach(el => el.style.display = '');
+    barName.style.cursor = '';
+    barName.onclick = null;
+  }
+  return false; // prevent href="javascript:void(0)" default so it doesn't trigger popstate
+}
+
+// ══════════════════════════════════════════════════════════════
+// HOME — RENDER PROJECTS
+// ══════════════════════════════════════════════════════════════
+const SHADES = ['#141414','#111','#161616','#131313','#0f0f0f'];
+// Measured widest rendered width of the grid slots: covers reach ~65vw on
+// desktop, the side thumbs only ~22vw; mobile stacks both to full width.
+const GRID_SIZES_COVER = '(max-width: 768px) 94vw, 66vw';
+const GRID_SIZES_SIDE  = '(max-width: 768px) 94vw, 25vw';
+
+function renderProjects() {
+  const grid = document.getElementById('projectsGrid');
+  grid.innerHTML = '';
+  state.projects.filter(p => !p.hidden).forEach((p, i) => {
+    const div = document.createElement('div');
+    div.className = `project-entry ${p.layout} reveal`;
+    div.style.transitionDelay = `${i * 0.06}s`;
+    const c = SHADES[i % SHADES.length];
+    const mh = p.layout==='lc' ? '72vh' : p.layout==='la' ? '520px' : p.layout==='ld' ? '600px' : p.layout==='lf' ? '65vh' : '420px';
+    // The grid sits entirely below the 100vh hero, so it waits for the hero
+    // rather than competing with it: src/srcset are parked in data-* and
+    // promoted by promoteGridImages() once the hero is in. fetchpriority=low
+    // alone wasn't enough — bandwidth is shared regardless of queue order, and
+    // on a 3x-density phone the grid is several MB. No loading=lazy: that made
+    // images arrive out of order. width/height still reserve the space, so
+    // nothing shifts while they're pending.
+    const coverEl = p.cover ? `<img alt="${p.title}" fetchpriority="low" decoding="async"${imgMetaAttrs(p.cover, GRID_SIZES_COVER, true)}>` : `<div class="img-ph" style="background:${c};min-height:${mh}"></div>`;
+    const secEl   = p.secondary ? `<img alt="" fetchpriority="low" decoding="async"${imgMetaAttrs(p.secondary, GRID_SIZES_SIDE, true)}>` : `<div class="img-ph" style="background:${c==='#141414'?'#111':'#141414'};min-height:280px"></div>`;
+    const tertEl  = p.tertiary ? `<img alt="" fetchpriority="low" decoding="async"${imgMetaAttrs(p.tertiary, GRID_SIZES_SIDE, true)}>` : `<div class="img-ph" style="background:#111;min-height:280px"></div>`;
+    const metaLabel = p.year === 'ongoing' ? `ONGOING | ${p.series}` : p.series;
+    const piHTML = `<div class="pi">
+          <div class="p-series">${metaLabel}</div>
+          <a class="p-title" data-pid="${p.id}">${p.title}</a>
+        </div>`;
+
+    if (p.layout === 'lc' || p.layout === 'li') {
+      div.innerHTML = `<div class="pm">${coverEl}</div>${piHTML}`;
+    } else if (p.layout === 'le' || p.layout === 'lj' || p.layout === 'lk') {
+      div.innerHTML = `<div class="pm">${coverEl}</div><div class="ps">${secEl}</div><div class="pt">${tertEl}</div>${piHTML}`;
+    } else {
+      div.innerHTML = `<div class="pm">${coverEl}</div><div class="ps">${secEl}</div>${piHTML}`;
+    }
+    div.addEventListener('click', e => {
+      const t = e.target;
+      if (t.closest('.pm') || t.closest('.ps') || t.closest('.pt') || t.closest('.p-title')) {
+        e.preventDefault();
+        navigate('project', p.id);
+      }
+    });
+    grid.appendChild(div);
+  });
+  setupReveal();
+  renderProjList();
+}
+
+// ══════════════════════════════════════════════════════════════
+// PROJECT PAGE
+// ══════════════════════════════════════════════════════════════
+function loadProjectPage(pid) {
+  const p = state.projects.find(x => x.id === pid);
+  if (!p) return;
+
+  document.getElementById('proj-series').textContent = p.series;
+  document.getElementById('proj-title').textContent  = p.title;
+  document.getElementById('proj-desc').textContent   = p.desc || '';
+  document.getElementById('proj-meta').textContent   = p.meta || '';
+
+  const canvas = document.getElementById('proj-canvas');
+  canvas.innerHTML = '';
+
+  if (p.sections && p.sections.length > 0) {
+    renderProjectSections(p);
+  } else if (p.canvas && p.canvas.length) {
+    // Legacy absolute canvas
+    canvasNextId = 1;
+    canvas.style.minHeight = '100vh';
+    p.canvas.forEach(d => renderCanvasItem(d));
+    expandCanvas();
+    canvasNextId = Math.max(...p.canvas.map(d => parseInt(d.id.replace('ci-',''))||0)) + 1;
+  }
+}
+
+function saveCurrentProject() {
+  if (!currentProjectId) return;
+  const p = state.projects.find(x => x.id === currentProjectId);
+  if (!p) return;
+  p.series = document.getElementById('proj-series').textContent;
+  p.title  = document.getElementById('proj-title').textContent;
+  p.desc   = document.getElementById('proj-desc').textContent;
+  p.meta   = document.getElementById('proj-meta').textContent;
+  if (p.sections) {
+    // Save editable text/caption content from DOM
+    document.querySelectorAll('#proj-canvas .proj-section').forEach((el, idx) => {
+      if (!p.sections[idx]) return;
+      const txt = el.querySelector('.sec-text');
+      if (txt) { p.sections[idx].text = txt.innerHTML; p.sections[idx].textStyle = txt.getAttribute('style') || ''; }
+      const cap = el.querySelector('.sec-caption');
+      if (cap) { p.sections[idx].caption = cap.innerHTML; p.sections[idx].captionStyle = cap.getAttribute('style') || ''; }
+      const pb = parseInt(el.style.paddingBottom);
+      if (!isNaN(pb)) p.sections[idx].spacing = pb;
+      el.querySelectorAll('.sec-txtcard').forEach(cardEl => {
+        const sl = parseInt(cardEl.dataset.slot);
+        if (!isNaN(sl) && p.sections[idx].imgs && typeof p.sections[idx].imgs[sl] === 'object' && p.sections[idx].imgs[sl]._t) {
+          p.sections[idx].imgs[sl].html = cardEl.innerHTML;
+          p.sections[idx].imgs[sl].style = cardEl.getAttribute('style') || '';
+        }
+      });
+    });
+  } else {
+    p.canvas = canvasItems.map(d => ({...d}));
+  }
+  saveAll();
+  notify('Projekt gespeichert ✓');
+}
+
+// ══════════════════════════════════════════════════════════════
+// FREE CANVAS
+// ══════════════════════════════════════════════════════════════
+let canvasItems = [];
+
+function defaultPos() {
+  const cw = document.getElementById('proj-canvas').offsetWidth;
+  return {
+    left: Math.floor(cw * 0.05 + Math.random() * cw * 0.2),
+    top:  Math.floor(60 + canvasItems.length * 36),
+    width: Math.floor(cw * 0.55),
+    height: 500, z: canvasItems.length + 1
+  };
+}
+
+function renderCanvasItem(d) {
+  const existing = document.getElementById(d.id);
+  if (existing) existing.remove();
+
+  const div = document.createElement('div');
+  div.className = 'media-item'; div.id = d.id;
+  div.style.cssText = `left:${d.left}px;top:${d.top}px;width:${d.width}px;height:${d.height}px;z-index:${d.z||1}`;
+
+  if (d.type === 'video') {
+    const v = document.createElement('video');
+    v.src=d.src; v.autoplay=true; v.loop=true; v.muted=true; v.playsInline=true;
+    v.style.objectFit=d.fit||'cover';
+    div.appendChild(v);
+    div.addEventListener('mouseenter', () => { if (!editMode) v.controls=true; });
+    div.addEventListener('mouseleave', () => { v.controls=false; });
+  } else if (d.type === 'image' || d.type === 'gif') {
+    const img = document.createElement('img');
+    img.src=d.src; img.style.objectFit=d.fit||'cover';
+    div.appendChild(img);
+  }
+
+  const rh = document.createElement('div');
+  rh.className='resize-handle';
+  rh.addEventListener('mousedown', onResizeMD);
+  div.appendChild(rh);
+  div.addEventListener('mousedown', onItemMD);
+  document.getElementById('proj-canvas').appendChild(div);
+}
+
+function onItemMD(e) {
+  if (!editMode || e.target.classList.contains('resize-handle')) return;
+  e.preventDefault(); e.stopPropagation();
+  selectItem(e.currentTarget);
+  dragSt = { el:e.currentTarget, sx:e.clientX, sy:e.clientY,
+    ol:parseInt(e.currentTarget.style.left)||0, ot:parseInt(e.currentTarget.style.top)||0 };
+}
+function onResizeMD(e) {
+  e.preventDefault(); e.stopPropagation();
+  const el = e.currentTarget.parentElement;
+  resizeSt = { el, sx:e.clientX, sy:e.clientY,
+    ow:parseInt(el.style.width)||400, oh:parseInt(el.style.height)||400 };
+}
+document.addEventListener('mousemove', e => {
+  if (dragSt) {
+    const el=dragSt.el;
+    el.style.left = Math.max(0, dragSt.ol + e.clientX - dragSt.sx) + 'px';
+    el.style.top  = Math.max(0, dragSt.ot + e.clientY - dragSt.sy) + 'px';
+  }
+  if (resizeSt) {
+    const el=resizeSt.el;
+    el.style.width  = Math.max(80, resizeSt.ow + e.clientX - resizeSt.sx) + 'px';
+    el.style.height = Math.max(60, resizeSt.oh + e.clientY - resizeSt.sy) + 'px';
+    syncItemCtrl(el);
+  }
+});
+document.addEventListener('mouseup', e => {
+  if (dragSt) {
+    const d = canvasItems.find(x=>x.id===dragSt.el.id);
+    if(d){ d.left=parseInt(dragSt.el.style.left); d.top=parseInt(dragSt.el.style.top); }
+    dragSt=null; expandCanvas();
+  }
+  if (resizeSt) {
+    const d = canvasItems.find(x=>x.id===resizeSt.el.id);
+    if(d){ d.width=parseInt(resizeSt.el.style.width); d.height=parseInt(resizeSt.el.style.height); }
+    resizeSt=null;
+  }
+});
+
+function selectItem(el) {
+  document.querySelectorAll('.media-item.selected').forEach(x=>x.classList.remove('selected'));
+  el.classList.add('selected'); selItem=el;
+  document.getElementById('item-ctrl').classList.add('vis');
+  syncItemCtrl(el);
+}
+function syncItemCtrl(el) {
+  const cw = document.getElementById('proj-canvas').offsetWidth;
+  const wp = Math.round(parseInt(el.style.width)/cw*100);
+  document.getElementById('ic-w').value=wp; document.getElementById('ic-w-val').textContent=wp+'%';
+  const h=parseInt(el.style.height);
+  document.getElementById('ic-h').value=h; document.getElementById('ic-h-val').textContent=h+'px';
+  const z=parseInt(el.style.zIndex)||1;
+  document.getElementById('ic-z').value=z; document.getElementById('ic-z-val').textContent=z;
+}
+document.getElementById('proj-canvas').addEventListener('mousedown', e=>{
+  if(e.target===document.getElementById('proj-canvas')){
+    document.querySelectorAll('.media-item.selected').forEach(x=>x.classList.remove('selected'));
+    selItem=null; document.getElementById('item-ctrl').classList.remove('vis');
+  }
+});
+
+function resizeSel(prop,val) {
+  if(!selItem) return;
+  const cw=document.getElementById('proj-canvas').offsetWidth;
+  const d=canvasItems.find(x=>x.id===selItem.id);
+  if(prop==='w'){ const px=Math.floor(cw*val/100); selItem.style.width=px+'px'; document.getElementById('ic-w-val').textContent=val+'%'; if(d) d.width=px; }
+  else if(prop==='h'){ selItem.style.height=val+'px'; document.getElementById('ic-h-val').textContent=val+'px'; if(d) d.height=parseInt(val); }
+  else if(prop==='z'){ selItem.style.zIndex=val; document.getElementById('ic-z-val').textContent=val; if(d) d.z=parseInt(val); }
+  expandCanvas();
+}
+function setFit(val) {
+  if(!selItem) return;
+  const m=selItem.querySelector('img,video'); if(m) m.style.objectFit=val;
+  const d=canvasItems.find(x=>x.id===selItem.id); if(d) d.fit=val;
+}
+function deleteSel() {
+  if(!selItem) return;
+  canvasItems=canvasItems.filter(x=>x.id!==selItem.id);
+  selItem.remove(); selItem=null;
+  document.getElementById('item-ctrl').classList.remove('vis');
+}
+function dupeSel() {
+  if(!selItem) return;
+  const d=canvasItems.find(x=>x.id===selItem.id); if(!d) return;
+  const copy={...d,id:'ci-'+(canvasNextId++),left:d.left+30,top:d.top+30};
+  canvasItems.push(copy); renderCanvasItem(copy);
+}
+function expandCanvas() {
+  let max=0;
+  canvasItems.forEach(d=>{ const b=d.top+d.height; if(b>max) max=b; });
+  document.getElementById('proj-canvas').style.minHeight=(max+200)+'px';
+}
+
+// ══════════════════════════════════════════════════════════════
+// PROJECT SECTIONS
+// ══════════════════════════════════════════════════════════════
+const SEC_SLOTS = { s1:1, s2:1, s3:1, sv:1, tx:0, d1:2, d2:2, d3:2, d4:2, d5:2, d6:2, t1:3, t2:3, t3:3, t4:3, t5:3, t6:3, t7:3 };
+let _pickerSecIdx = null;
+
+function setSecSpacing(idx, val, el) {
+  const p = state.projects.find(x => x.id === currentProjectId);
+  if(!p || !p.sections[idx]) return;
+  p.sections[idx].spacing = parseInt(val);
+  const secs = document.querySelectorAll('#proj-canvas .proj-section');
+  if(secs[idx]) {
+    secs[idx].style.paddingBottom = val + 'px';
+    const band = secs[idx].querySelector('.sec-spacing-band');
+    if(band) { band.style.height = val + 'px'; band.textContent = val + 'px'; }
+  }
+  if(el) {
+    el.title = 'Abstand (' + val + 'px)';
+    const valSpan = el.parentElement && el.parentElement.querySelector('.sec-spacing-val');
+    if(valSpan) valSpan.textContent = val + 'px';
+  }
+}
+
+function renderProjectSections(p) {
+  const canvas = document.getElementById('proj-canvas');
+  canvas.innerHTML = '';
+  canvas.style.minHeight = '';
+  (p.sections || []).forEach((s, idx) => canvas.appendChild(buildSectionEl(s, idx)));
+}
+
+function buildSectionEl(s, idx) {
+  const wrap = document.createElement('div');
+  wrap.className = `proj-section sec-${s.type}`;
+  wrap.dataset.idx = idx;
+  wrap.style.paddingBottom = (s.spacing ?? 45) + 'px';
+
+  // Controls
+  const ctrl = document.createElement('div');
+  ctrl.className = 'sec-ctrl';
+  ctrl.innerHTML = `
+    <button class="sec-ctrl-btn" onclick="moveSec(${idx},-1)" title="Nach oben">↑</button>
+    <button class="sec-ctrl-btn" onclick="moveSec(${idx},1)" title="Nach unten">↓</button>
+    <button class="sec-ctrl-btn" onclick="openSectionPicker(${idx})" title="Layout ändern">⊞</button>
+    <button class="sec-ctrl-btn del" onclick="removeSec(${idx})" title="Löschen">✕</button>
+    <input type="range" class="sec-spacing-slider" min="0" max="300" value="${s.spacing??45}" oninput="setSecSpacing(${idx},this.value,this)" onchange="setSecSpacing(${idx},this.value,this)" style="width:68px;accent-color:var(--accent);cursor:ew-resize;vertical-align:middle">
+    <span class="sec-spacing-val" style="font-size:9px;color:var(--accent);min-width:30px;text-align:right">${s.spacing??45}px</span>`;
+  wrap.appendChild(ctrl);
+
+  // Spacing band — shows the gap area visually in edit mode
+  const band = document.createElement('div');
+  band.className = 'sec-spacing-band';
+  band.style.height = (s.spacing ?? 45) + 'px';
+  band.textContent = (s.spacing ?? 45) + 'px';
+  wrap.appendChild(band);
+
+  const inner = document.createElement('div');
+  inner.className = 'sec-inner';
+
+  if (s.type === 'tx') {
+    const txt = document.createElement('div');
+    txt.className = 'sec-text';
+    txt.contentEditable = editMode ? 'true' : 'false';
+    txt.innerHTML = s.text || '<p>Textblock – im Bearbeitungsmodus klicken zum Bearbeiten.</p>';
+    if (s.textStyle) txt.style.cssText = s.textStyle;
+    inner.appendChild(txt);
+    wrap.appendChild(inner);
+    return wrap;
+  }
+
+  if (s.type === 'sv') {
+    const slot = document.createElement('div');
+    slot.className = 'sec-slot';
+    const url = s.imgs && s.imgs[0];
+    if (url) {
+      if (url.includes('youtube.com') || url.includes('youtu.be') || url.includes('vimeo.com')) {
+        slot.innerHTML = `<iframe src="${url}" allowfullscreen allow="autoplay; fullscreen"></iframe>`;
+      } else {
+        slot.innerHTML = `<video src="${url}" autoplay loop muted playsinline></video>`;
+      }
+    } else {
+      const ph = document.createElement('div'); ph.className='sec-empty'; slot.appendChild(ph);
+      slot.addEventListener('click', () => { if(editMode) uploadSecImg(idx, 0); });
+    }
+    if (url && editMode) slot.addEventListener('click', () => promptVideoEmbed(idx));
+    inner.appendChild(slot);
+    wrap.appendChild(inner);
+    return wrap;
+  }
+
+  const nSlots = SEC_SLOTS[s.type] || 1;
+
+  if (s.type === 't1') {
+    inner.appendChild(buildSlot(s, idx, 0));
+    const stack = document.createElement('div');
+    stack.className = 'sec-stack';
+    stack.appendChild(buildSlot(s, idx, 1));
+    stack.appendChild(buildSlot(s, idx, 2));
+    inner.appendChild(stack);
+  } else {
+    for (let i = 0; i < nSlots; i++) inner.appendChild(buildSlot(s, idx, i));
+  }
+  wrap.appendChild(inner);
+
+  if (s.caption !== undefined) {
+    const cap = document.createElement('div');
+    cap.className = 'sec-caption';
+    cap.contentEditable = editMode ? 'true' : 'false';
+    cap.innerHTML = s.caption || '';
+    if (s.captionStyle) cap.style.cssText = s.captionStyle;
+    if (!s.caption && editMode) cap.setAttribute('data-placeholder','Caption (optional)…');
+    wrap.appendChild(cap);
+  }
+  return wrap;
+}
+
+// Widest slot per section layout as a share of the viewport (derived from the
+// grid/max-width rules in the .sec-* CSS). Feeds `sizes` so the browser can
+// pick the smallest variant that still covers the slot. Mobile stacks almost
+// everything to full width.
+const SEC_SLOT_VW = {
+  s1:46, s2:95, sv:95, s3:95,
+  d1:55, d2:49, d3:43, d4:60, d5:28, d6:59,
+  t1:52, t2:30, t3:29, t4:43, t5:53, t6:43, t7:42
+};
+function secSizes(type) {
+  return `(max-width: 768px) 94vw, ${SEC_SLOT_VW[type] || 60}vw`;
+}
+
+function buildSlot(s, idx, slotIdx) {
+  const slot = document.createElement('div');
+  slot.className = 'sec-slot';
+  const url = s.imgs && s.imgs[slotIdx];
+  if (url && typeof url === 'object' && url._t) {
+    const card = document.createElement('div');
+    card.className = 'sec-txtcard';
+    card.contentEditable = editMode ? 'true' : 'false';
+    card.innerHTML = url.html || '<p>Text…</p>';
+    card.dataset.sidx = idx; card.dataset.slot = slotIdx;
+    if (url.style) {
+      card.style.cssText = url.style;
+    } else if (url.col || url.fs || url.lh) {
+      card.style.cssText = 'color:'+(url.col||'#f0ede8')+';font-size:'+(url.fs||15)+'px;line-height:'+(url.lh||1.8)+';';
+    }
+    slot.appendChild(card);
+    slot.style.cursor = editMode ? 'text' : 'default';
+  } else if (url) {
+    // srcset/sizes before src — assigning src first kicks off a fetch of the
+    // full-size original before the candidate list is known
+    const img = document.createElement('img'); img.alt = '';
+    applyImgMeta(img, url, secSizes(s.type));
+    img.src = url;
+    slot.appendChild(img);
+  } else {
+    const ph = document.createElement('div'); ph.className = 'sec-empty'; slot.appendChild(ph);
+  }
+  const tog = document.createElement('button');
+  tog.className = 'slot-toggle';
+  tog.textContent = (url && typeof url === 'object' && url._t) ? 'Bild' : 'Text';
+  tog.title = (url && typeof url === 'object' && url._t) ? 'Zu Bild wechseln' : 'Zu Textblock wechseln';
+  tog.addEventListener('click', e => { e.stopPropagation(); if(editMode) toggleSlotType(idx, slotIdx); });
+  slot.appendChild(tog);
+  slot.addEventListener('click', () => {
+    if(!editMode) return;
+    if (url && typeof url === 'object' && url._t) return;
+    uploadSecImg(idx, slotIdx);
+  });
+  return slot;
+}
+
+function uploadSecImg(sectionIdx, slotIdx) {
+  const p = state.projects.find(x => x.id === currentProjectId);
+  if(!p || !p.sections[sectionIdx]) return;
+  if(!p.sections[sectionIdx].imgs) p.sections[sectionIdx].imgs = [];
+  const current = (p.sections[sectionIdx].imgs[slotIdx]||'').startsWith('data:') ? '' : (p.sections[sectionIdx].imgs[slotIdx]||'');
+  askImagePath(current, path => {
+    p.sections[sectionIdx].imgs[slotIdx] = path;
+    saveAll(); renderProjectSections(p);
+  });
+}
+
+function promptVideoEmbed(sectionIdx) {
+  const url = prompt('YouTube oder Vimeo URL einfügen:');
+  if(!url) return;
+  let src = url;
+  // Convert YouTube watch URL to embed
+  // Parse and convert URLs properly
+  const ytMatch = src.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([a-zA-Z0-9_-]+)/);
+  const vmMatch = src.match(/vimeo\.com\/(\d+)/);
+  if (ytMatch) src = `https://www.youtube.com/embed/${ytMatch[1]}?autoplay=1&mute=1&loop=1&playlist=${ytMatch[1]}&rel=0`;
+  else if (vmMatch) src = `https://player.vimeo.com/video/${vmMatch[1]}?autoplay=1&muted=1&loop=1&background=1&color=c8b89a`;
+  const p = state.projects.find(x => x.id === currentProjectId);
+  if(!p || !p.sections[sectionIdx]) return;
+  if(!p.sections[sectionIdx].imgs) p.sections[sectionIdx].imgs = [];
+  p.sections[sectionIdx].imgs[0] = src;
+  saveAll(); renderProjectSections(p);
+}
+
+function openSectionPicker(idx = null) {
+  _pickerSecIdx = (idx !== null && idx !== undefined) ? idx : null;
+  document.getElementById('section-picker').classList.add('open');
+}
+function closeSectionPicker() {
+  document.getElementById('section-picker').classList.remove('open');
+  _pickerSecIdx = null;
+}
+function selectLayout(type) {
+  const p = state.projects.find(x => x.id === currentProjectId);
+  if(!p) return;
+  if(!p.sections) p.sections = [];
+  const nSlots = SEC_SLOTS[type] || 0;
+  if(_pickerSecIdx === null) {
+    p.sections.push({ type, imgs: new Array(nSlots).fill(''), caption: type !== 'tx' ? '' : undefined });
+  } else {
+    const old = p.sections[_pickerSecIdx];
+    const newImgs = new Array(nSlots).fill('');
+    if(old.imgs) old.imgs.forEach((v,i) => { if(i < nSlots) newImgs[i] = v; });
+    p.sections[_pickerSecIdx] = { ...old, type, imgs: newImgs };
+  }
+  saveAll(); renderProjectSections(p); closeSectionPicker();
+}
+function removeSec(idx) {
+  const p = state.projects.find(x => x.id === currentProjectId);
+  if(!p || !p.sections) return;
+  if(!confirm('Sektion löschen?')) return;
+  p.sections.splice(idx, 1);
+  saveAll(); renderProjectSections(p);
+}
+function moveSec(idx, dir) {
+  const p = state.projects.find(x => x.id === currentProjectId);
+  if(!p || !p.sections) return;
+  const n = idx + dir;
+  if(n < 0 || n >= p.sections.length) return;
+  [p.sections[idx], p.sections[n]] = [p.sections[n], p.sections[idx]];
+  saveAll(); renderProjectSections(p);
+}
+
+// ══════════════════════════════════════════════════════════════
+// EDIT MODE (project page)
+// ══════════════════════════════════════════════════════════════
+function toggleEditMode() {
+  editMode=!editMode;
+  applyEditMode();
+}
+function applyEditMode() {
+  document.body.classList.toggle('editing', editMode);
+  document.getElementById('edit-toggle').classList.toggle('on', editMode);
+  document.getElementById('edit-toolbar').style.display = editMode ? 'flex' : 'none';
+  ['proj-series','proj-title','proj-desc','proj-meta'].forEach(id => {
+    document.getElementById(id).contentEditable = editMode ? 'true' : 'false';
+  });
+  // Toggle contenteditable on section text/captions
+  document.querySelectorAll('.sec-text,.sec-caption,.sec-txtcard').forEach(el => {
+    el.contentEditable = editMode ? 'true' : 'false';
+  });
+  if(!editMode) {
+    document.querySelectorAll('.media-item.selected').forEach(x=>x.classList.remove('selected'));
+    selItem=null;
+    const ic = document.getElementById('item-ctrl'); if(ic) ic.classList.remove('vis');
+    closeSectionPicker();
+    hideTxtFmt();
+    saveCurrentProject();
+  }
+}
+
+// ── UNIFIED TEXT FORMAT TOOLBAR ─────────────────────────────────────────
+let _activeTxtEl = null;
+
+function showTxtFmt(el) {
+  _activeTxtEl = el;
+  const bar = document.getElementById('txt-fmt');
+  if (bar) bar.style.display = 'flex';
+  _updateTxtFmtUI(el);
+}
+function hideTxtFmt() {
+  const bar = document.getElementById('txt-fmt');
+  if (bar) bar.style.display = 'none';
+  _activeTxtEl = null;
+}
+function _updateTxtFmtUI(el) {
+  if (!el) return;
+  const cs = window.getComputedStyle(el);
+  const fsVal = parseFloat(cs.fontSize) || 15;
+  const lhRaw = cs.lineHeight;
+  const lhNum = lhRaw === 'normal' ? 1.5 : parseFloat(lhRaw) / fsVal;
+  const lsRaw = cs.letterSpacing;
+  const lsEm = (lsRaw === 'normal' || !lsRaw) ? 0 : parseFloat(lsRaw) / fsVal;
+  const fwVal = parseInt(cs.fontWeight) || 400;
+  const isItalic = cs.fontStyle === 'italic';
+
+  const fsEl = document.getElementById('tf-fs');
+  const lhEl = document.getElementById('tf-lh');
+  const lsEl = document.getElementById('tf-ls');
+  if (fsEl) { fsEl.value = Math.round(fsVal); document.getElementById('tf-fs-val').textContent = Math.round(fsVal); }
+  if (lhEl) { lhEl.value = Math.round(lhNum * 10); document.getElementById('tf-lh-val').textContent = lhNum.toFixed(1); }
+  if (lsEl) { lsEl.value = Math.round(lsEm * 100); document.getElementById('tf-ls-val').textContent = lsEm.toFixed(2) + 'em'; }
+
+  document.querySelectorAll('#txt-fmt .tf-fw').forEach(btn => {
+    if (btn.dataset.fw) btn.classList.toggle('active', !isItalic && parseInt(btn.dataset.fw) === fwVal);
+    else btn.classList.toggle('active', isItalic);
+  });
+
+  const colPicker = document.getElementById('tf-col-custom');
+  if (colPicker) {
+    const m = cs.color.match(/rgb\((\d+),\s*(\d+),\s*(\d+)\)/);
+    if (m) colPicker.value = '#' + [1,2,3].map(i => parseInt(m[i]).toString(16).padStart(2,'0')).join('');
+  }
+}
+function applyTxtFs(val) {
+  if (!_activeTxtEl) return;
+  _activeTxtEl.style.fontSize = val + 'px';
+  document.getElementById('tf-fs-val').textContent = val;
+  saveCurrentProject();
+}
+function applyTxtLh(val) {
+  if (!_activeTxtEl) return;
+  const lh = (val / 10).toFixed(1);
+  _activeTxtEl.style.lineHeight = lh;
+  document.getElementById('tf-lh-val').textContent = lh;
+  saveCurrentProject();
+}
+function applyTxtLs(val) {
+  if (!_activeTxtEl) return;
+  const ls = (val / 100).toFixed(3);
+  _activeTxtEl.style.letterSpacing = ls + 'em';
+  document.getElementById('tf-ls-val').textContent = parseFloat(ls).toFixed(2) + 'em';
+  saveCurrentProject();
+}
+function applyTxtFw(fw) {
+  if (!_activeTxtEl) return;
+  if (fw === 'italic') {
+    _activeTxtEl.style.fontStyle = _activeTxtEl.style.fontStyle === 'italic' ? '' : 'italic';
+    _activeTxtEl.style.fontWeight = '';
+  } else {
+    _activeTxtEl.style.fontWeight = fw;
+    _activeTxtEl.style.fontStyle = '';
+  }
+  _updateTxtFmtUI(_activeTxtEl);
+  saveCurrentProject();
+}
+function applyTxtBlockColor(color) {
+  if (!_activeTxtEl) return;
+  const actual = color === 'var(--accent)' ?
+    getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() : color;
+  _activeTxtEl.style.color = actual;
+  saveCurrentProject();
+}
+
+document.addEventListener('focusin', e => {
+  if (!editMode) return;
+  const el = e.target.closest('.sec-text,.sec-caption,.sec-txtcard,#proj-desc,#proj-title,#proj-series,#proj-meta');
+  if (el) showTxtFmt(el);
+});
+document.addEventListener('paste', e => {
+  if (!editMode) return;
+  const el = e.target.closest('.sec-text,.sec-caption,.sec-txtcard,#proj-desc,#proj-title,#proj-series,#proj-meta');
+  if (!el) return;
+  e.preventDefault();
+  const text = (e.clipboardData || window.clipboardData).getData('text/plain');
+  document.execCommand('insertText', false, text);
+});
+document.addEventListener('mousedown', e => {
+  if (!editMode) return;
+  if (e.target.closest('#txt-fmt')) return;
+  const el = e.target.closest('.sec-text,.sec-caption,.sec-txtcard,#proj-desc,#proj-title,#proj-series,#proj-meta');
+  if (!el) hideTxtFmt();
+});
+document.addEventListener('DOMContentLoaded', () => {
+  const colPicker = document.getElementById('tf-col-custom');
+  if (colPicker) colPicker.addEventListener('input', e => applyTxtBlockColor(e.target.value));
+});
+
+// NOTE: routeFromUrl() lives up with the other routing helpers. It must be
+// called at the END of init(): init() resets every .page to show home, so
+// routing any earlier (it used to sit in its own DOMContentLoaded listener)
+// got silently undone and every shared link landed on the home page.
+
+// Browser back/forward: restore correct view without pushing a new history entry
+window.addEventListener('popstate', () => {
+  window.__route = null;        // the URL is authoritative now, not the served page
+  if (!routeFromUrl()) navigate('home', null, true);
+});
+
+// Prevent href="javascript:void(0)" from firing a hash-navigation (and spurious popstate) after onclick
+document.addEventListener('click', e => {
+  const a = e.target.closest('a');
+  if (a && /\bnavigate\(/.test(a.getAttribute('onclick') || '')) e.preventDefault();
+}, true);
+
+
+// ── TEXT CARD FUNCTIONS ─────────────────────────────────────
+function hexToRgba(hex, op) {
+  const h = hex.replace('#','');
+  return 'rgba('+parseInt(h.slice(0,2),16)+','+parseInt(h.slice(2,4),16)+','+parseInt(h.slice(4,6),16)+','+op+')';
+}
+function toggleSlotType(sectionIdx, slotIdx) {
+  const p = state.projects.find(x => x.id === currentProjectId);
+  if(!p || !p.sections[sectionIdx]) return;
+  if(!p.sections[sectionIdx].imgs) p.sections[sectionIdx].imgs = [];
+  const cur = p.sections[sectionIdx].imgs[slotIdx];
+  if(cur && typeof cur === 'object' && cur._t) {
+    p.sections[sectionIdx].imgs[slotIdx] = cur._prev || '';
+  } else {
+    p.sections[sectionIdx].imgs[slotIdx] = {_t:true, html:'<p>Text…</p>', style:'', _prev: typeof cur==='string'?cur:''};
+  }
+  saveAll(); renderProjectSections(p);
+}
+
+// Keyboard shortcuts on project page
+document.addEventListener('keydown', e=>{
+  if(!editMode||!selItem) return;
+  if((e.key==='Delete'||e.key==='Backspace')&&e.target===document.body) { deleteSel(); return; }
+  if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key)) {
+    e.preventDefault();
+    const step=e.shiftKey?20:4;
+    const d=canvasItems.find(x=>x.id===selItem.id); if(!d) return;
+    if(e.key==='ArrowLeft') { d.left-=step; selItem.style.left=d.left+'px'; }
+    if(e.key==='ArrowRight'){ d.left+=step; selItem.style.left=d.left+'px'; }
+    if(e.key==='ArrowUp')   { d.top-=step;  selItem.style.top=d.top+'px'; }
+    if(e.key==='ArrowDown') { d.top+=step;  selItem.style.top=d.top+'px'; }
+  }
+});
+
+// ══════════════════════════════════════════════════════════════
+// NAME BAR + SCROLL (home page)
+// ══════════════════════════════════════════════════════════════
+const barName = document.getElementById('bar-name');
+const barNav  = document.getElementById('bar-nav');
+const barBg   = document.getElementById('bar-bg');
+const nameBar = document.getElementById('name-bar');
+let currentBlend = (state.site && state.site.blend) ? state.site.blend : 'difference';
+let currentBlendOpacity = 1;
+let nameIsSticky = false;
+let heroH = 0;
+
+function getHeroH() { heroH = document.getElementById('hero').offsetHeight || window.innerHeight; }
+getHeroH();
+window.addEventListener('resize', ()=>{ getHeroH(); fitName(); });
+
+function updateNameScroll() {
+  // Don't animate when an overlay page is open
+  if (['page-info','page-impressum','page-datenschutz','page-agb','page-project'].some(
+    id => document.getElementById(id).classList.contains('active')
+  )) return;
+  if (heroH === 0) { getHeroH(); }
+  if (heroH === 0) return;
+  const s = window.scrollY;
+  const threshold = heroH * 0.80;   // längere Scroll-Strecke → sanftere Animation
+  if (s < threshold) {
+    const progress = s / threshold;
+    const startY = heroH * (window.innerWidth < 768 ? 0.60 : 0.70);
+    const ty = startY * (1 - progress);
+    barName.style.transform = `translateY(${ty}px)`;
+    nameBar.style.mixBlendMode = 'normal';
+    nameBar.style.opacity = '1';
+    barNav.classList.remove('visible');
+    nameBar.style.pointerEvents = 'none';
+    nameBar.classList.remove('sticky');
+    nameIsSticky = false;
+  } else {
+    barName.style.transform = 'translateY(0)';
+    if (currentBlend !== 'none') {
+      nameBar.style.mixBlendMode = currentBlend;
+      nameBar.style.opacity = currentBlendOpacity;
+    } else {
+      nameBar.style.mixBlendMode = 'normal';
+      nameBar.style.opacity = '1';
+    }
+    barNav.classList.add('visible');
+    nameBar.style.pointerEvents = 'all';
+    nameBar.classList.add('sticky');
+    nameIsSticky = true;
+  }
+}
+
+let _rafId = null;
+window.addEventListener('scroll', () => {
+  if (_rafId) return;
+  _rafId = requestAnimationFrame(() => {
+    updateNameScroll();
+    _rafId = null;
+  });
+}, {passive:true});
+
+// ══════════════════════════════════════════════════════════════
+// FIT NAME FULL WIDTH
+// ══════════════════════════════════════════════════════════════
+let nameSizeScale = 1.0;
+const _msr = document.createElement('span');
+_msr.style.cssText = 'position:absolute;top:-9999px;left:-9999px;visibility:hidden;white-space:nowrap;font-family:"Druk Wide Super","Impact","Arial Black",sans-serif;font-weight:900;text-transform:uppercase;line-height:1';
+_msr.textContent = barName.textContent;
+document.body.appendChild(_msr);
+
+function fitName() {
+  const targetW = window.innerWidth * nameSizeScale;
+  const ls = barName.style.letterSpacing || '0.18em';
+  let lo=8,hi=800,fs=100;
+  for(let i=0;i<26;i++) {
+    fs=(lo+hi)/2; _msr.style.fontSize=fs+'px'; _msr.style.letterSpacing=ls;
+    (_msr.getBoundingClientRect().width < targetW) ? lo=fs : hi=fs;
+  }
+  barName.style.fontSize=Math.floor(lo)+'px';
+  document.documentElement.style.setProperty('--name-bar-h', nameBar.getBoundingClientRect().height + 'px');
+}
+
+// ══════════════════════════════════════════════════════════════
+// HERO SLIDESHOW
+// ══════════════════════════════════════════════════════════════
+let curSlide=0, slideTimer, slideSpeed=6000;
+function startSlideshow() {
+  clearInterval(slideTimer);
+  slideTimer = setInterval(()=>{
+    const slides=document.querySelectorAll('.hero-slide');
+    const dots=document.querySelectorAll('.slide-dot');
+    slides[curSlide].classList.remove('active'); dots[curSlide].classList.remove('active');
+    curSlide=(curSlide+1)%slides.length;
+    slides[curSlide].classList.add('active'); dots[curSlide].classList.add('active');
+  }, slideSpeed);
+}
+startSlideshow();
+
+// ══════════════════════════════════════════════════════════════
+// REVEAL ON SCROLL
+// ══════════════════════════════════════════════════════════════
+function setupReveal() {
+  const obs = new IntersectionObserver(
+    entries => entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('in'); }),
+    {threshold:.07}
+  );
+  document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+}
+
+// ══════════════════════════════════════════════════════════════
+// SETTINGS PANEL
+// ══════════════════════════════════════════════════════════════
+let settingsOpen=false;
+let _autoSaveInterval=null;
+function showSaveToast() {
+  let t = document.getElementById('save-toast');
+  if(!t) return;
+  t.classList.add('visible');
+  setTimeout(()=>t.classList.remove('visible'), 2000);
+}
+function toggleSettings() {
+  settingsOpen=!settingsOpen;
+  document.getElementById('editor-panel').classList.toggle('open',settingsOpen);
+  const btn = document.getElementById('settings-toggle');
+  btn.classList.toggle('visible', settingsOpen);
+  if(settingsOpen) {
+    _autoSaveInterval = setInterval(()=>{ saveAll(); showSaveToast(); }, 2*60*1000);
+  } else {
+    clearInterval(_autoSaveInterval);
+    _autoSaveInterval = null;
+  }
+}
+function acceptPrivacy() {
+  localStorage.setItem('privacyAccepted','1');
+  document.getElementById('privacy-banner').classList.add('hidden');
+}
+function initPrivacyBanner() {
+  if (localStorage.getItem('privacyAccepted') !== '1') {
+    document.getElementById('privacy-banner').classList.remove('hidden');
+  }
+}
+
+function switchTab(el,paneId) {
+  document.querySelectorAll('.ep-tab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.ep-pane').forEach(p=>p.classList.remove('active'));
+  el.classList.add('active'); document.getElementById(paneId).classList.add('active');
+  if(paneId==='pane-projekte') renderProjList();
+}
+
+function liveNameUpdate() {
+  const v=document.getElementById('ep-name').value;
+  barName.textContent=v; _msr.textContent=v; fitName();
+}
+function updateNameSize(val) {
+  nameSizeScale=val/100; document.getElementById('size-display').textContent=val+'%'; fitName();
+}
+function updateLS(val) {
+  const em=(val/100).toFixed(2)+'em';
+  barName.style.letterSpacing=em; _msr.style.letterSpacing=em;
+  document.getElementById('ls-display').textContent=em; fitName();
+}
+function updateLH(val) {
+  const lh=(val/100).toFixed(1);
+  barName.style.lineHeight=lh; document.getElementById('lh-display').textContent=lh;
+}
+function setBlend(el,mode) {
+  document.querySelectorAll('.blend-opt').forEach(x=>x.classList.remove('active'));
+  el.classList.add('active'); currentBlend=mode;
+  if (nameIsSticky) {
+    nameBar.style.mixBlendMode = mode==='none' ? 'normal' : mode;
+    nameBar.style.opacity = mode==='none' ? '1' : currentBlendOpacity;
+  }
+}
+let currentFooterColor = 'var(--mid)';
+function setFooterColor(el, color) {
+  document.querySelectorAll('.footer-opt').forEach(x => x.classList.remove('active'));
+  el.classList.add('active');
+  currentFooterColor = color;
+  document.documentElement.style.setProperty('--footer-color', color === 'var(--grey)' ? '#444' : color === 'var(--mid)' ? '#888' : '#f0ede8');
+}
+function setBlendOpacity(val) {
+  currentBlendOpacity = val/100;
+  document.getElementById('blend-opacity-display').textContent = val + '%';
+  if (nameIsSticky && currentBlend !== 'none') nameBar.style.opacity = currentBlendOpacity;
+}
+function updateSpeed(val) {
+  slideSpeed=val*1000; document.getElementById('speed-display').textContent=val+'s'; startSlideshow();
+}
+function updateTextStyle(id,val) {
+  const num=parseInt(val);
+  const rules={
+    'nav-size':{sel:'.nav-link',prop:'fontSize',fmt:v=>v+'px',prev:['prev-nav-work','prev-nav-info'],pp:'fontSize'},
+    'nav-ls':{sel:'.nav-link',prop:'letterSpacing',fmt:v=>(v/100).toFixed(2)+'em',prev:['prev-nav-work','prev-nav-info'],pp:'letterSpacing'},
+    'pt-size':{sel:'.p-title',prop:'fontSize',fmt:v=>v+'px',prev:['prev-pt'],pp:'fontSize'},
+    'pt-ls':{sel:'.p-title',prop:'letterSpacing',fmt:v=>(v/100).toFixed(2)+'em',prev:['prev-pt'],pp:'letterSpacing'},
+    'sl-size':{sel:'.p-series',prop:'fontSize',fmt:v=>v+'px',prev:['prev-sl'],pp:'fontSize'},
+    'sl-ls':{sel:'.p-series',prop:'letterSpacing',fmt:v=>(v/100).toFixed(2)+'em',prev:['prev-sl'],pp:'letterSpacing'},
+    'yr-size':{sel:'.p-year',prop:'fontSize',fmt:v=>v+'px',prev:['prev-yr'],pp:'fontSize'},
+  };
+  const r=rules[id]; if(!r) return;
+  const fmt=r.fmt(num);
+  document.querySelectorAll(r.sel).forEach(el=>el.style[r.prop]=fmt);
+  r.prev.forEach(pid=>{ const el=document.getElementById(pid); if(el) el.style[r.pp]=fmt; });
+  const dEl=document.getElementById(id+'-val'); if(dEl) dEl.textContent=fmt;
+}
+
+// ══════════════════════════════════════════════════════════════
+// PROJECT LIST IN SETTINGS
+// ══════════════════════════════════════════════════════════════
+function renderProjList() {
+  const list = document.getElementById('proj-list');
+  if (!list) return; // editor-panel stripped from published index.html
+
+  if (!activeProjId || !state.projects.find(x=>x.id===activeProjId))
+    activeProjId = state.projects.length > 0 ? state.projects[0].id : null;
+
+  list.innerHTML = '';
+  if (!state.projects.length) return;
+
+  // ── Schnell-Navigation: Projekt-Buttons ──
+  const nav = document.createElement('div');
+  nav.style.cssText = 'display:flex;flex-wrap:wrap;gap:4px;margin-bottom:16px;padding-bottom:14px;border-bottom:1px solid #1e1e1e';
+  state.projects.forEach(p => {
+    const btn = document.createElement('button');
+    const on = p.id === activeProjId;
+    btn.textContent = p.title || '—';
+    btn.style.cssText = `padding:5px 11px;background:${on?'var(--accent)':'none'};border:1px solid ${on?'var(--accent)':'#333'};color:${on?'#0a0a0a':'var(--mid)'};font-family:'DM Sans',sans-serif;font-size:9px;cursor:pointer;transition:all .2s;max-width:170px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap`;
+    btn.onclick = () => { activeProjId = p.id; renderProjList(); };
+    nav.appendChild(btn);
+  });
+  list.appendChild(nav);
+
+  // ── Detail: nur das aktive Projekt ──
+  const p = state.projects.find(x => x.id === activeProjId);
+  const i = state.projects.findIndex(x => x.id === activeProjId);
+  if (!p) return;
+
+  const block = document.createElement('div');
+  block.style.cssText = 'background:#161616;border:1px solid #222;overflow:hidden';
+
+  // Header
+  const header = document.createElement('div');
+  header.style.cssText = 'display:grid;grid-template-columns:auto 1fr auto auto;gap:8px;align-items:center;padding:10px 14px;border-bottom:1px solid #1e1e1e';
+  header.innerHTML = `
+    <div style="display:flex;gap:4px">
+      <button onclick="moveProject('${p.id}',-1)" ${i===0?'disabled':''} title="Nach oben" style="background:none;border:1px solid ${i===0?'#1e1e1e':'#333'};color:${i===0?'#333':'var(--mid)'};padding:3px 8px;cursor:${i===0?'default':'pointer'}">◀</button>
+      <button onclick="moveProject('${p.id}',1)" ${i===state.projects.length-1?'disabled':''} title="Nach unten" style="background:none;border:1px solid ${i===state.projects.length-1?'#1e1e1e':'#333'};color:${i===state.projects.length-1?'#333':'var(--mid)'};padding:3px 8px;cursor:${i===state.projects.length-1?'default':'pointer'}">▶</button>
+    </div>
+    <input value="${p.title}" oninput="state.projects[${i}].title=this.value;renderProjects();renderProjList()"
+      style="background:none;border:none;color:var(--fg);font-family:'DM Sans',sans-serif;font-size:13px;outline:none;width:100%">
+    <button onclick="navigate('project','${p.id}');toggleSettings()" style="background:none;border:1px solid #333;color:var(--mid);font-family:'DM Sans',sans-serif;font-size:9px;letter-spacing:.1em;padding:5px 10px;cursor:pointer;white-space:nowrap">Öffnen →</button>
+    <button onclick="removeProject('${p.id}')" style="background:none;border:none;color:#844;font-size:16px;padding:2px 8px;cursor:pointer">✕</button>`;
+
+  // Image slots
+  const imgs = document.createElement('div');
+  imgs.style.cssText = 'display:grid;grid-template-columns:1fr 1fr;gap:1px';
+
+  function makeSlot(field, label, bg, fullWidth) {
+    const slot = document.createElement('div');
+    slot.style.cssText = `position:relative;aspect-ratio:${fullWidth?'5/1':'3/2'};background:${bg};display:flex;align-items:center;justify-content:center;cursor:pointer;overflow:hidden;${fullWidth?'grid-column:1/3':''}`;
+    if (p[field]) {
+      slot.innerHTML = `<img src="${p[field]}" style="width:100%;height:100%;object-fit:cover;display:block">
+        <div style="position:absolute;inset:0;background:rgba(0,0,0,.65);display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .2s">
+          <span style="font-family:'DM Sans',sans-serif;font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--fg)">Ändern</span>
+        </div>`;
+      const ov = slot.querySelector('div');
+      slot.addEventListener('mouseenter', () => ov.style.opacity = '1');
+      slot.addEventListener('mouseleave', () => ov.style.opacity = '0');
+    } else {
+      slot.innerHTML = `<div style="text-align:center;pointer-events:none">
+        <div style="font-size:18px;color:#333">+</div>
+        <div style="font-family:'DM Sans',sans-serif;font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:#555;margin-top:3px">${label}</div>
+      </div>`;
+    }
+    slot.addEventListener('click', () => uploadProjImage(p.id, field));
+    return slot;
+  }
+
+  imgs.appendChild(makeSlot('cover', 'Titelbild', '#111', false));
+  imgs.appendChild(makeSlot('secondary', '2. Bild', '#0f0f0f', false));
+  imgs.appendChild(makeSlot('tertiary', '3. Bild  (nur für Layout "3 Bilder")', '#0d0d0d', true));
+
+  // Layout selector
+  const layoutRow = document.createElement('div');
+  layoutRow.style.cssText = 'padding:10px 14px;display:flex;gap:6px;align-items:center;flex-wrap:wrap;border-top:1px solid #1e1e1e';
+  layoutRow.innerHTML = `<span style="font-family:'DM Sans',sans-serif;font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--grey);margin-right:4px">Layout</span>
+    ${['lg','lh','li','lj','lk','la','lb','ld','le','lf'].map(l=>`
+      <button onclick="setProjLayout('${p.id}','${l}')"
+        style="padding:4px 10px;background:${p.layout===l?'var(--accent)':'none'};border:1px solid ${p.layout===l?'var(--accent)':'#333'};
+        color:${p.layout===l?'#0a0a0a':'var(--mid)'};font-family:'DM Sans',sans-serif;font-size:9px;cursor:pointer;transition:all .2s">
+        ${ l==='lg'?'Edit. Links':l==='lh'?'Edit. Rechts':l==='li'?'Edit. Solo':l==='lj'?'Edit. Trio L':l==='lk'?'Edit. Trio R':l==='la'?'Links groß':l==='lb'?'Rechts groß':l==='ld'?'Portrait':l==='le'?'3 Bilder':'2 gleich'}</button>`).join('')}`;
+
+  block.appendChild(header);
+  block.appendChild(imgs);
+  block.appendChild(layoutRow);
+  list.appendChild(block);
+}
+
+function uploadProjImage(pid, field) {
+  const p = state.projects.find(x=>x.id===pid);
+  if (!p) return;
+  const current = (p[field]||'').startsWith('data:') ? '' : (p[field]||'');
+  askImagePath(current, path => {
+    p[field] = path;
+    saveAll();
+    renderProjects();
+    renderProjList();
+  });
+}
+
+function setProjLayout(pid, layout) {
+  const p=state.projects.find(x=>x.id===pid);
+  if(!p) return;
+  p.layout=layout;
+  saveAll();
+  renderProjects();
+  renderProjList();
+}
+function addProject() {
+  const id='p'+(Date.now());
+  state.projects.push({id,title:'NEUES PROJEKT',series:'SERIE',year:new Date().getFullYear().toString(),desc:'',meta:'',layout:'la',cover:'',secondary:'',tertiary:'',canvas:[]});
+  activeProjId = id;
+  saveAll(); renderProjects(); renderProjList();
+  navigate('project',id);
+  toggleSettings();
+}
+function removeProject(id) {
+  if(!confirm('Projekt löschen?')) return;
+  const idx = state.projects.findIndex(p=>p.id===id);
+  state.projects=state.projects.filter(x=>x.id!==id);
+  activeProjId = state.projects[Math.max(0,idx-1)]?.id || null;
+  saveAll(); renderProjects(); renderProjList();
+}
+function moveProject(id, dir) {
+  const idx = state.projects.findIndex(p=>p.id===id);
+  if (idx<0) return;
+  const ni = idx+dir;
+  if (ni<0||ni>=state.projects.length) return;
+  [state.projects[idx],state.projects[ni]]=[state.projects[ni],state.projects[idx]];
+  activeProjId = id;
+  saveAll(); renderProjects(); renderProjList();
+}
+
+// ══════════════════════════════════════════════════════════════
+// PFAD-EINGABE DIALOG (für Hero + Projektbilder)
+// ══════════════════════════════════════════════════════════════
+function askImagePath(currentPath, callback) {
+  const ov = document.createElement('div');
+  ov.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:9999;display:flex;align-items:center;justify-content:center';
+  ov.innerHTML = `<div style="background:#141414;border:1px solid #2a2a2a;padding:28px 32px;width:460px;max-width:92vw">
+    <div style="font-family:'DM Sans',sans-serif;font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);margin-bottom:14px">Bildpfad</div>
+    <input id="_pi" value="${currentPath}" placeholder="bilder/projekte/projektname/cover.jpg"
+      style="width:100%;background:rgba(255,255,255,.05);border:1px solid #333;color:var(--fg);font-family:'DM Sans',sans-serif;font-size:13px;padding:10px 12px;outline:none;box-sizing:border-box">
+    <div style="font-family:'DM Sans',sans-serif;font-size:9px;color:#444;margin-top:8px;line-height:1.6">
+      Pfad relativ zu index.html — z.B. <span style="color:#666">bilder/projekte/gil-gelpi/cover.jpg</span>
+    </div>
+    <div style="display:flex;gap:8px;margin-top:18px">
+      <button id="_pi-ok" style="background:var(--accent);color:#0a0a0a;border:none;padding:8px 22px;font-family:'DM Sans',sans-serif;font-size:9px;letter-spacing:.14em;text-transform:uppercase;cursor:pointer">Speichern</button>
+      <button id="_pi-cl" style="background:none;border:1px solid #333;color:var(--mid);padding:8px 18px;font-family:'DM Sans',sans-serif;font-size:9px;letter-spacing:.14em;text-transform:uppercase;cursor:pointer">Abbrechen</button>
+      ${currentPath ? `<button id="_pi-rm" style="background:none;border:none;color:#844;font-family:'DM Sans',sans-serif;font-size:9px;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;margin-left:auto">Entfernen</button>` : ''}
+    </div>
+  </div>`;
+  document.body.appendChild(ov);
+  const inp = ov.querySelector('#_pi');
+  inp.focus(); inp.select();
+  const close = () => document.body.removeChild(ov);
+  const save = () => { const v=inp.value.trim(); close(); if(v) callback(v); };
+  ov.querySelector('#_pi-ok').onclick = save;
+  ov.querySelector('#_pi-cl').onclick = close;
+  const rmBtn = ov.querySelector('#_pi-rm');
+  if (rmBtn) rmBtn.onclick = () => { close(); callback(''); };
+  inp.onkeydown = e => { if(e.key==='Enter') save(); if(e.key==='Escape') close(); };
+  ov.onclick = e => { if(e.target===ov) close(); };
+}
+
+// ══════════════════════════════════════════════════════════════
+// HERO IMAGE UPLOAD
+// ══════════════════════════════════════════════════════════════
+function uploadSlide(idx) {
+  const current = (state.site.heroImages[idx]||'').startsWith('data:') ? '' : (state.site.heroImages[idx]||'');
+  askImagePath(current, path => {
+    state.site.heroImages[idx] = path;
+    const slide = document.getElementById('slide-'+idx);
+    if (slide) slide.style.backgroundImage = path ? `url(${path})` : '';
+    const slot = document.getElementById('hs'+idx);
+    if (slot) slot.innerHTML = path ? `<img src="${path}" alt="">` : '<span>+</span>';
+    saveAll();
+  });
+}
+
+// ══════════════════════════════════════════════════════════════
+// SAVE / LOAD
+// ══════════════════════════════════════════════════════════════
+function saveAll() {
+  // Collect current site settings from inputs
+  state.site.name      = document.getElementById('ep-name').value;
+  state.site.bio       = document.getElementById('ep-bio').value;
+  state.site.email     = document.getElementById('ep-email').value;
+  state.site.nameSize  = document.getElementById('ep-size').value;
+  state.site.nameLs    = barName.style.letterSpacing || '0.18em';
+  state.site.blend        = currentBlend;
+  state.site.blendOpacity = currentBlendOpacity;
+  state.site.footerColor  = currentFooterColor;
+  state.site.slideSpeed= document.getElementById('ep-speed').value;
+  ['nav-size','nav-ls','pt-size','pt-ls','sl-size','sl-ls','yr-size'].forEach(id=>{
+    const el=document.getElementById(id); if(el) state.site[id]=el.value;
+  });
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  } catch(e) {
+    notify('Hinweis: Bilder sind zu groß zum Speichern im Browser. Bitte komprimieren.');
+  }
+}
+
+function loadAll() {
+  let saved;
+  try { saved=JSON.parse(localStorage.getItem(STORAGE_KEY)); } catch(e) {}
+  if(!saved) return;
+
+  if(saved.site) {
+    Object.assign(state.site, saved.site);
+    const s=state.site;
+    document.getElementById('ep-name').value=s.name;
+    document.getElementById('ep-bio').value=s.bio||'';
+    if(s.email) document.getElementById('ep-email').value=s.email;
+    barName.textContent=s.name; _msr.textContent=s.name;
+    if(s.nameLs) { barName.style.letterSpacing=s.nameLs; _msr.style.letterSpacing=s.nameLs; document.getElementById('ep-ls').value=Math.round(parseFloat(s.nameLs)*100); document.getElementById('ls-display').textContent=s.nameLs; }
+    if(s.nameSize) { document.getElementById('ep-size').value=s.nameSize; nameSizeScale=s.nameSize/100; }
+    if(s.blend) {
+      currentBlend = s.blend;
+      document.querySelectorAll('.blend-opt').forEach(x => {
+        x.classList.toggle('active', x.getAttribute('onclick').includes("'"+s.blend+"'"));
+      });
+    }
+    if(s.blendOpacity != null) {
+      currentBlendOpacity = s.blendOpacity;
+      const pct = Math.round(s.blendOpacity * 100);
+      document.getElementById('blend-opacity').value = pct;
+      document.getElementById('blend-opacity-display').textContent = pct + '%';
+    }
+    if(s.footerColor) {
+      currentFooterColor = s.footerColor;
+      const resolved = s.footerColor === 'var(--grey)' ? '#444' : s.footerColor === 'var(--mid)' ? '#888' : '#f0ede8';
+      document.documentElement.style.setProperty('--footer-color', resolved);
+      document.querySelectorAll('.footer-opt').forEach(x => {
+        x.classList.toggle('active', x.getAttribute('onclick').includes(s.footerColor));
+      });
+    }
+    if(s.slideSpeed) { document.getElementById('ep-speed').value=s.slideSpeed; slideSpeed=s.slideSpeed*1000; startSlideshow(); }
+    ['nav-size','nav-ls','pt-size','pt-ls','sl-size','sl-ls','yr-size'].forEach(id=>{
+      if(s[id]) { const el=document.getElementById(id); if(el) { el.value=s[id]; updateTextStyle(id,s[id]); } }
+    });
+    s.heroImages.forEach((url,idx)=>{
+      if(url && !url.startsWith('data:')) {
+        state.site.heroImages[idx] = url;
+        document.getElementById('slide-'+idx).style.backgroundImage=`url(${url})`;
+        const slot=document.getElementById('hs'+idx);
+        slot.innerHTML=`<img src="${url}" alt="">`;
+      }
+    });
+  }
+  if(saved.projects) {
+    saved.projects.forEach(sp => {
+      const hp = state.projects.find(p => p.id === sp.id);
+      if(hp) {
+        const validPath = v => v && typeof v === 'string' && v.startsWith('bilder/');
+        if(validPath(sp.cover))     hp.cover     = sp.cover;
+        if(validPath(sp.secondary)) hp.secondary = sp.secondary;
+        if(validPath(sp.tertiary))  hp.tertiary  = sp.tertiary;
+        if(sp.layout)  hp.layout  = sp.layout;
+        if(sp.canvas)  hp.canvas  = sp.canvas;
+      }
+    });
+  }
+}
+
+// Auto-save on any settings input change
+document.getElementById('editor-panel').addEventListener('input', saveAll);
+
+// ══════════════════════════════════════════════════════════════
+// CURSOR
+// ══════════════════════════════════════════════════════════════
+
+// ══════════════════════════════════════════════════════════════
+// NOTIFY
+// ══════════════════════════════════════════════════════════════
+function notify(msg) {
+  const n=document.createElement('div');
+  n.style.cssText="position:fixed;bottom:80px;right:28px;background:var(--accent);color:#0a0a0a;padding:10px 18px;font-family:'DM Sans',sans-serif;font-size:10px;letter-spacing:.14em;z-index:9999;opacity:0;transition:opacity .3s;pointer-events:none";
+  n.textContent=msg; document.body.appendChild(n);
+  requestAnimationFrame(()=>{ n.style.opacity='1'; setTimeout(()=>{n.style.opacity='0';setTimeout(()=>n.remove(),300);},2500); });
+}
+
+// ══════════════════════════════════════════════════════════════
+// INIT
+// ══════════════════════════════════════════════════════════════
+document.querySelectorAll('.fyear').forEach(el=>el.textContent=new Date().getFullYear());
+document.getElementById('edit-toggle').style.display='none';
+
+function applyHeroImages() {
+  document.querySelectorAll('.hero-slide').forEach((slide, idx) => {
+    // The CMS writes to state; data-bg is the baked fallback for a fresh visitor
+    const url = (state.site.heroImages && state.site.heroImages[idx]) || slide.dataset.bg || '';
+    if (!url) return;
+    // Slide 0 is the first impression — it's already painted by the inline
+    // bootstrap above. The others aren't visible for 6s+, so park their URL and
+    // fetch them only once slide 0 is in; loading them up front stole its
+    // bandwidth and pushed the hero back by seconds.
+    // data-bg is never removed — it's the source of truth that survives a
+    // publish, and the inline background-image is stripped on save so the
+    // deferral resets cleanly on the next load.
+    slide.dataset.bg = url;
+    // Same rule as the inline bootstrap: on a project/info entry page the hero
+    // is hidden behind the overlay, so releaseHomeMedia() paints it later
+    const entryIsOverlay = window.__route && window.__route.page;
+    if (idx === 0 && !slide.style.backgroundImage && !entryIsOverlay) {
+      slide.style.backgroundImage = `url(${url})`;
+    }
+  });
+}
+
+function loadDeferredHeroSlides() {
+  // Everything past slide 0 that hasn't been given its background yet
+  const pending = [...document.querySelectorAll('.hero-slide[data-bg]')]
+    .filter(s => s.id !== 'slide-0' && !s.style.backgroundImage);
+  if (!pending.length) return;
+  let left = pending.length;
+  pending.forEach(s => {
+    const url = s.dataset.bg;
+    s.style.backgroundImage = `url(${url})`;
+    // Restart the slideshow clock once these are actually decoded, so the first
+    // transition never fades to a slide whose image hasn't arrived yet
+    const probe = new Image();
+    probe.onload = probe.onerror = () => { if (--left === 0) startSlideshow(); };
+    probe.src = url;
+  });
+}
+
+// Trigger the deferred slides as soon as slide 0 has arrived (same cache entry,
+// so this fires without a second request), with a timeout as a safety net so
+// they're always in place before the slideshow advances at 6s.
+// Everything the home view needs beyond the first hero frame — the remaining
+// slideshow slides and the whole project grid. Runs once, either after slide 0
+// has arrived (normal home visit) or when a visitor who landed on a project
+// entry page opens the home view.
+let _homeMediaReleased = false;
+function releaseHomeMedia() {
+  if (_homeMediaReleased) return;
+  _homeMediaReleased = true;
+  const s0 = document.getElementById('slide-0');
+  if (s0 && !s0.style.backgroundImage && s0.dataset.bg) {
+    s0.style.backgroundImage = `url(${s0.dataset.bg})`;
+  }
+  loadDeferredHeroSlides();
+  promoteGridImages();
+}
+
+function scheduleDeferredHeroSlides() {
+  // Probe whatever slide 0 actually resolved to (same URL, so this is a cache
+  // hit rather than a second request)
+  const bg = (document.getElementById('slide-0') || {}).style;
+  const first = bg && (bg.backgroundImage || '').match(/url\(["']?([^"')]+)/);
+  if (first) {
+    const probe = new Image();
+    probe.onload = probe.onerror = releaseHomeMedia;
+    probe.src = first[1];
+    if (probe.complete) releaseHomeMedia();
+  }
+  setTimeout(releaseHomeMedia, 4000);
+}
+
+function init() {
+  // Reset any frozen UI state from outerHTML snapshot
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-home').classList.add('active');
+  document.getElementById('editor-panel').classList.remove('open');
+  settingsOpen = false;
+  document.body.style.overflow = '';
+  document.body.classList.remove('editing');
+  editMode = false;
+  document.getElementById('settings-toggle').style.display = 'block';
+  document.getElementById('settings-toggle').style.opacity = '';
+  document.getElementById('settings-toggle').style.pointerEvents = '';
+  document.getElementById('settings-toggle').classList.remove('visible');
+  document.getElementById('edit-toggle').style.display = 'none';
+  document.getElementById('edit-toggle').style.opacity = '';
+  document.getElementById('edit-toggle').style.pointerEvents = '';
+  document.getElementById('edit-toggle').classList.remove('visible');
+  document.getElementById('edit-toolbar').style.display = 'none';
+  document.getElementById('bar-back').style.display = 'none';
+  document.querySelectorAll('.home-nav').forEach(el => el.style.display = '');
+  nameBar.style.mixBlendMode = 'normal';
+  // Save baked (published) blend before loadAll — stale localStorage must not override it
+  const _bakedBlend = (state.site && state.site.blend) || null;
+  const _bakedBlendOp = (state.site && state.site.blendOpacity != null) ? state.site.blendOpacity : null;
+
+  loadAll();
+
+  // Restore baked blend as authoritative after loadAll may have overwritten from localStorage
+  if (_bakedBlend) { currentBlend = _bakedBlend; state.site.blend = _bakedBlend; }
+  if (_bakedBlendOp != null) { currentBlendOpacity = _bakedBlendOp; state.site.blendOpacity = _bakedBlendOp; }
+  applyHeroImages();
+  // Reset to slide 0 without transition (avoids flash if baked state has wrong active slide)
+  document.querySelectorAll('.hero-slide').forEach(s => s.style.transition = 'none');
+  document.querySelectorAll('.hero-slide').forEach((s,i) => s.classList.toggle('active', i===0));
+  document.querySelectorAll('.slide-dot').forEach((d,i) => d.classList.toggle('active', i===0));
+  curSlide = 0;
+  // Re-enable transition after layout paint
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    document.querySelectorAll('.hero-slide').forEach(s => s.style.transition = '');
+    startSlideshow();
+  }));
+  getHeroH();
+  fitName();
+  barName.style.visibility = '';
+  renderProjects();
+  // After renderProjects: with a warm cache the trigger fires synchronously,
+  // and it has to find the grid images it is meant to release. Entry pages for
+  // a project/info view arm nothing — navigate('home') releases it instead.
+  if (!(window.__route && window.__route.page)) scheduleDeferredHeroSlides();
+  updateNameScroll();
+  setTimeout(()=>{ document.getElementById('name-bar').classList.add('loaded'); }, 200);
+  initPrivacyBanner();
+  routeFromUrl();
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', init);
+} else {
+  init();
+}
+if (document.fonts && document.fonts.ready) {
+  document.fonts.ready.then(() => fitName && fitName());
+}
+
+// ══════════════════════════════════════════════════════════════
+// VERÖFFENTLICHEN
+// ══════════════════════════════════════════════════════════════
+let _fileHandle = null;
+let _fileHandlePublished = null;
+
+function getCleanState() {
+  saveAll();
+  const clean = JSON.parse(JSON.stringify(state));
+  clean.site.heroImages = clean.site.heroImages.map(u => (!u || u.startsWith('data:')) ? '' : u);
+  clean.projects.forEach(p => {
+    if(p.cover     && p.cover.startsWith('data:'))     p.cover = '';
+    if(p.secondary && p.secondary.startsWith('data:')) p.secondary = '';
+    if(p.tertiary  && p.tertiary.startsWith('data:'))  p.tertiary = '';
+  });
+  return 'let state = ' + JSON.stringify(clean, null, 2) + ';';
+}
+
+function stripTransientClasses(html) {
+  // Remove runtime-only classes that cause flash on next load
+  html = html.replace(/(<nav id="bar-nav"[^>]+class=")[^"]*"/, '$1"');
+  // Only strip js-ready from class attributes, not from CSS rules
+  html = html.replace(/(class="[^"]*)\bjs-ready\b\s*/g, '$1');
+  // Strip active from overlay pages so they don't show on reload
+  // Use lookahead so it works whether class= comes before or after id=
+  ['page-info','page-impressum','page-datenschutz','page-agb','page-project'].forEach(id => {
+    html = html.replace(
+      new RegExp(`(<div\\b(?=[^>]*\\bid="${id}"\\b)[^>]*class=")([^"]*)\\bactive\\b\\s*`, 'g'),
+      '$1$2'
+    );
+  });
+  // Strip loaded/sticky from name-bar class — re-added by init after fitName
+  html = html.replace(/(<div id="name-bar"[^>]*class=")[^"]*"/, '$1"');
+  // Strip baked font-size from bar-name — CSS opacity:0 keeps it hidden until loaded is added
+  html = html.replace(/(<div id="bar-name"[^>]*style="[^"]*?)font-size:[^;";]*;?\s*/g, '$1');
+  // Strip overflow:hidden from body (set when on project/overlay pages)
+  html = html.replace(/(<body\b[^>]*style="[^"]*?)overflow:\s*hidden;?\s*/g, '$1');
+  // Strip editing class from body
+  html = html.replace(/(<body\b[^>]*class="[^"]*)\bediting\b\s*/g, '$1');
+  // Reset navigation UI to home-page defaults
+  html = html.replace(/(<button id="bar-back"[^>]*style=")[^"]*"/, '$1display:none;"');
+  html = html.replace(/(<div id="edit-toolbar"[^>]*style=")[^"]*"/, '$1display:none;"');
+  html = html.replace(/(<[^>]*id="edit-toggle"[^>]*style=")[^"]*"/, '$1display:none;"');
+  html = html.replace(/(<[^>]*id="settings-toggle"[^>]*style=")[^"]*"/, '$1display:block;"');
+  // Strip display:none from home-nav links
+  html = html.replace(/(<a[^>]*\bhome-nav\b[^>]*style="[^"]*?)display:\s*none;?\s*/g, '$1');
+  // Strip runtime font-measurement spans baked by fitName
+  html = html.replace(/<span style="position: absolute; top: -9999px[^>]+>[^<]*<\/span>/g, '');
+  // Strip the inline background-image from every hero slide (set at runtime by
+  // the bootstrap script / CMS preview) so the deferral resets on the next
+  // load. data-bg, which carries the URL, is deliberately kept.
+  html = html.replace(/(<div class="hero-slide(?: active)?" id="slide-\d+"[^>]*?)\s*style="[^"]*"/g, '$1');
+  // Reset hero slideshow to slide 0: remove active from all slides/dots, then add to index 0
+  html = html.replace(/(<div class="hero-slide)(?: active)?(" id="slide-)/g, '$1$2');
+  html = html.replace(/(<div class="hero-slide)(" id="slide-0")/, '$1 active$2');
+  html = html.replace(/(<div class="slide-dot)(?: active)?(" id="dot-)/g, '$1$2');
+  html = html.replace(/(<div class="slide-dot)(" id="dot-0")/, '$1 active$2');
+  return html;
+}
+
+// Strips the CMS/editor UI out of a baked editor.html so it can be published
+// as a clean index.html (no editor markup, JS or password in the public source).
+// Editor-only elements are kept as empty shells (not removed) so getElementById()
+// calls in init()/navigate() never hit null.
+function getPublishedHTML(html) {
+  html = html.replace(/<!-- EDITOR:TOOLBAR:START -->[\s\S]*?<!-- EDITOR:TOOLBAR:END -->/,
+    '<div id="edit-toolbar" style="display:none;"></div>');
+  html = html.replace(/<!-- EDITOR:TOGGLE:START -->[\s\S]*?<!-- EDITOR:TOGGLE:END -->/,
+    '<div id="edit-toggle" onclick="toggleEditMode()" style="display:none;" class="visible on"></div>');
+  html = html.replace(/<!-- EDITOR:PANEL:START -->[\s\S]*?<!-- EDITOR:PANEL:END -->/,
+    '<button id="settings-toggle" onclick="toggleSettings()" class="" style="display:block;"></button>\n<div id="editor-panel" class=""></div>');
+  // Remove section-edit controls baked into the project canvas
+  // (anchored on data-idx="N"> so this can't accidentally match its own
+  // pattern text further down in this very script)
+  html = html.replace(/(data-idx="\d+">)<div class="sec-ctrl">[\s\S]*?<\/div>/g, '$1');
+  // Remove the password-gated edit-mode trigger entirely
+  html = html.replace(/\/\/ EDITOR:AUTH:START[\s\S]*?\/\/ EDITOR:AUTH:END\n/, '');
+  // Empty the project canvas — otherwise whichever project was last open in
+  // the editor gets baked into the home page and its images preload on every visit
+  html = html.replace(/<div id="proj-canvas">[\s\S]*<\/div><\/div>\n\n  <!-- Canvas edit toolbar -->/, '<div id="proj-canvas"></div>\n\n  <!-- Canvas edit toolbar -->');
+  // Empty the home grid too. renderProjects() rebuilds it on every load with
+  // srcset; leaving the baked copy in means the preload scanner fetches every
+  // full-size original before the JS swaps in the right variant (double load).
+  // Matches the markup occurrence, not this pattern further down the script,
+  // because replace() without /g only touches the first hit.
+  html = html.replace(/<div id="projectsGrid">[\s\S]*?<\/div>\s*<\/section>/, '<div id="projectsGrid"></div>\n  </section>');
+  return html;
+}
+
+async function publishState() {
+  const code = getCleanState();
+  if (window.showOpenFilePicker) {
+    try {
+      if (!_fileHandle) {
+        notify('Bitte editor.html auswählen…');
+        const [fh] = await window.showOpenFilePicker({
+          types: [{ description: 'HTML', accept: {'text/html': ['.html']} }],
+          excludeAcceptAllOption: false
+        });
+        _fileHandle = fh;
+      }
+      const file = await _fileHandle.getFile();
+      const content = await file.text();
+      const newContent = stripTransientClasses(content.replace(/let state = \{[\s\S]*?\n\};/, code));
+      if (newContent === content) { notify('⚠ State-Block nicht gefunden — bitte manuell speichern.'); _fileHandle = null; return; }
+      const writable = await _fileHandle.createWritable();
+      await writable.write(newContent);
+      await writable.close();
+
+      // Also write the clean, public index.html (CMS UI stripped out)
+      if (!_fileHandlePublished) {
+        notify('Bitte index.html auswählen…');
+        const [fh2] = await window.showOpenFilePicker({
+          types: [{ description: 'HTML', accept: {'text/html': ['.html']} }],
+          excludeAcceptAllOption: false
+        });
+        _fileHandlePublished = fh2;
+      }
+      const published = getPublishedHTML(newContent);
+      const writable2 = await _fileHandlePublished.createWritable();
+      await writable2.write(published);
+      await writable2.close();
+
+      notify('✓ editor.html + index.html gespeichert!');
+    } catch(e) {
+      if (e.name === 'AbortError') return;
+      if (e.name === 'NotAllowedError') { _fileHandle = null; _fileHandlePublished = null; notify('Zugriff verweigert — bitte nochmal versuchen.'); return; }
+      notify('Fehler: ' + e.message);
+    }
+  } else {
+    // Fallback: editor.html + index.html als Downloads
+    const html = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+    const updated = stripTransientClasses(html.replace(/let state = \{[\s\S]*?\n\};/, code));
+    const blobEditor = new Blob([updated], {type:'text/html'});
+    const aEditor = document.createElement('a');
+    aEditor.href = URL.createObjectURL(blobEditor);
+    aEditor.download = 'editor.html';
+    aEditor.click();
+
+    const published = getPublishedHTML(updated);
+    const blobIndex = new Blob([published], {type:'text/html'});
+    const aIndex = document.createElement('a');
+    aIndex.href = URL.createObjectURL(blobIndex);
+    aIndex.download = 'index.html';
+    aIndex.click();
+
+    notify('✓ editor.html + index.html heruntergeladen — alte Dateien ersetzen.');
+  }
+}
+</script>
+
+<div style="position: fixed; bottom: 80px; right: 28px; background: var(--accent); color: rgb(10, 10, 10); padding: 10px 18px; font-family: &quot;DM Sans&quot;, sans-serif; font-size: 10px; letter-spacing: 0.14em; z-index: 9999; opacity: 0; transition: opacity 0.3s; pointer-events: none;">Projekt gespeichert ✓</div></body></html>
