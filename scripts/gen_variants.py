@@ -25,7 +25,7 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = "bilder"
 WIDTHS = [800, 1400]
-QUALITY = "80"
+QUALITY = "88"  # photography portfolio — quality over bytes
 EXTS = (".jpg", ".jpeg", ".png")
 
 os.chdir(ROOT)

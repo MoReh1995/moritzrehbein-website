@@ -18,11 +18,12 @@
 <meta name="twitter:image" content="https://moritzrehbein.de/bilder/hero/skulptur.jpg">
 <link rel="icon" type="image/svg+xml" href="fonts/favicon.svg">
 <link rel="preload" href="fonts/type/Druk Wide-Super-Web.woff2" as="font" type="font/woff2" crossorigin>
-<!-- Hero preload (hrefs kept in sync with slide-0's data-bg at publish time).
-     One per viewport bucket so the variant matches what heroVariant() picks. -->
-<link rel="preload" href="bilder-800/hero/skulptur.jpg" as="image" fetchpriority="high" media="(max-width: 768px)">
-<link rel="preload" href="bilder-1400/hero/skulptur.jpg" as="image" fetchpriority="high" media="(min-width: 769px) and (max-width: 1600px)">
-<link rel="preload" href="bilder/hero/skulptur.jpg" as="image" fetchpriority="high" media="(min-width: 1601px)">
+<!-- Hero preload (href kept in sync with slide-0's data-bg at publish time).
+     Always the full-size original: the hero is background-size:cover across the
+     whole viewport, so on a tall phone it has to cover the screen *height* —
+     a 16:9 source would need >4000px of width for that. Downscaled variants
+     were visibly soft there, so the hero is the one place we don't shrink. -->
+<link rel="preload" href="bilder/hero/skulptur.jpg" as="image" fetchpriority="high">
 <style>
 @font-face {
   font-family: 'DM Sans';
@@ -827,13 +828,11 @@ footer { padding:52px 48px; display:flex; justify-content:space-between; align-i
     <div class="hero-slide" id="slide-1" data-bg="bilder/hero/kupfersee.jpg"></div>
     <div class="hero-slide" id="slide-2" data-bg="bilder/hero/slide2.jpg"></div>
     <script>
-    // Paint slide 0 as early as possible (the matching <link rel=preload> has
-    // already started the fetch). Variant buckets must match heroVariant().
+    // Paint slide 0 as early as possible — the <link rel=preload> above has
+    // already started this exact fetch, so this is a cache hit.
     (function(){
       var s = document.getElementById('slide-0'), u = s && s.dataset.bg;
-      if (!u) return;
-      var w = window.innerWidth, p = w <= 768 ? 'bilder-800/' : w <= 1600 ? 'bilder-1400/' : '';
-      s.style.backgroundImage = 'url(' + (p ? p + u.replace(/^bilder\//, '') : u) + ')';
+      if (u) s.style.backgroundImage = 'url(' + u + ')';
     })();
     </script>
     <div id="hero-name-wrap">
@@ -1462,27 +1461,34 @@ function applyImgMeta(img, url, sizes) {
   return img;
 }
 
-// Same, as attribute string for innerHTML-built markup
-function imgMetaAttrs(url, sizes) {
+// Same, as attribute string for innerHTML-built markup. With deferred=true the
+// src/srcset are written as data-* so nothing is fetched until
+// promoteGridImages() releases them.
+function imgMetaAttrs(url, sizes, deferred) {
   const m = IMG_META[url];
-  if (!m) return '';
-  const ss = imgSrcset(url);
+  const p = deferred ? 'data-' : '';
   const parts = [];
-  if (ss) { parts.push(`srcset="${ss}"`); if (sizes) parts.push(`sizes="${sizes}"`); }
-  parts.push(`width="${m[0]}"`, `height="${m[1]}"`);
+  const ss = m ? imgSrcset(url) : '';
+  if (ss) { parts.push(`${p}srcset="${ss}"`); if (sizes) parts.push(`sizes="${sizes}"`); }
+  parts.push(`${p}src="${url}"`);
+  if (m) parts.push(`width="${m[0]}"`, `height="${m[1]}"`);
   return ' ' + parts.join(' ');
 }
 
-// Hero slides are CSS backgrounds, so pick a variant by CSS width only —
-// deliberately ignoring devicePixelRatio so this matches the media queries
-// on the <link rel=preload> tags and never causes a second fetch.
-function heroVariant(url) {
-  const m = IMG_META[url];
-  if (!m) return url;
-  const w = window.innerWidth;
-  const pick = w <= 768 ? 800 : w <= 1600 ? 1400 : null;
-  return (pick && pick < m[0]) ? `bilder-${pick}/${imgRel(url)}` : url;
+// Release the parked grid images (see renderProjects)
+function promoteGridImages() {
+  document.querySelectorAll('#projectsGrid img[data-src]').forEach(img => {
+    // srcset before src, or the browser starts fetching the original first
+    if (img.dataset.srcset) { img.srcset = img.dataset.srcset; delete img.dataset.srcset; }
+    img.src = img.dataset.src;
+    delete img.dataset.src;
+  });
 }
+
+// NOTE: the hero slides deliberately use no variants — see the comment on the
+// hero <link rel=preload> in <head>. background-size:cover on a tall phone has
+// to span the viewport height, which needs far more pixels than the width
+// suggests, so anything downscaled looked soft.
 
 let state = {
   "site": {
@@ -2372,12 +2378,16 @@ function renderProjects() {
     div.style.transitionDelay = `${i * 0.06}s`;
     const c = SHADES[i % SHADES.length];
     const mh = p.layout==='lc' ? '72vh' : p.layout==='la' ? '520px' : p.layout==='ld' ? '600px' : p.layout==='lf' ? '65vh' : '420px';
-    // fetchpriority=low: the whole grid sits below the 100vh hero, so it must
-    // not outrank the hero image in the request queue (no lazy loading though —
-    // that made images arrive out of order)
-    const coverEl = p.cover ? `<img src="${p.cover}" alt="${p.title}" fetchpriority="low" decoding="async"${imgMetaAttrs(p.cover, GRID_SIZES_COVER)}>` : `<div class="img-ph" style="background:${c};min-height:${mh}"></div>`;
-    const secEl   = p.secondary ? `<img src="${p.secondary}" alt="" fetchpriority="low" decoding="async"${imgMetaAttrs(p.secondary, GRID_SIZES_SIDE)}>` : `<div class="img-ph" style="background:${c==='#141414'?'#111':'#141414'};min-height:280px"></div>`;
-    const tertEl  = p.tertiary ? `<img src="${p.tertiary}" alt="" fetchpriority="low" decoding="async"${imgMetaAttrs(p.tertiary, GRID_SIZES_SIDE)}>` : `<div class="img-ph" style="background:#111;min-height:280px"></div>`;
+    // The grid sits entirely below the 100vh hero, so it waits for the hero
+    // rather than competing with it: src/srcset are parked in data-* and
+    // promoted by promoteGridImages() once the hero is in. fetchpriority=low
+    // alone wasn't enough — bandwidth is shared regardless of queue order, and
+    // on a 3x-density phone the grid is several MB. No loading=lazy: that made
+    // images arrive out of order. width/height still reserve the space, so
+    // nothing shifts while they're pending.
+    const coverEl = p.cover ? `<img alt="${p.title}" fetchpriority="low" decoding="async"${imgMetaAttrs(p.cover, GRID_SIZES_COVER, true)}>` : `<div class="img-ph" style="background:${c};min-height:${mh}"></div>`;
+    const secEl   = p.secondary ? `<img alt="" fetchpriority="low" decoding="async"${imgMetaAttrs(p.secondary, GRID_SIZES_SIDE, true)}>` : `<div class="img-ph" style="background:${c==='#141414'?'#111':'#141414'};min-height:280px"></div>`;
+    const tertEl  = p.tertiary ? `<img alt="" fetchpriority="low" decoding="async"${imgMetaAttrs(p.tertiary, GRID_SIZES_SIDE, true)}>` : `<div class="img-ph" style="background:#111;min-height:280px"></div>`;
     const metaLabel = p.year === 'ongoing' ? `ONGOING | ${p.series}` : p.series;
     const piHTML = `<div class="pi">
           <div class="p-series">${metaLabel}</div>
@@ -3543,7 +3553,7 @@ function applyHeroImages() {
     // deferral resets cleanly on the next load.
     slide.dataset.bg = url;
     if (idx === 0 && !slide.style.backgroundImage) {
-      slide.style.backgroundImage = `url(${heroVariant(url)})`;
+      slide.style.backgroundImage = `url(${url})`;
     }
   });
 }
@@ -3555,22 +3565,29 @@ function loadDeferredHeroSlides() {
   if (!pending.length) return;
   let left = pending.length;
   pending.forEach(s => {
-    const variant = heroVariant(s.dataset.bg);
-    s.style.backgroundImage = `url(${variant})`;
+    const url = s.dataset.bg;
+    s.style.backgroundImage = `url(${url})`;
     // Restart the slideshow clock once these are actually decoded, so the first
     // transition never fades to a slide whose image hasn't arrived yet
     const probe = new Image();
     probe.onload = probe.onerror = () => { if (--left === 0) startSlideshow(); };
-    probe.src = variant;
+    probe.src = url;
   });
 }
 
 // Trigger the deferred slides as soon as slide 0 has arrived (same cache entry,
 // so this fires without a second request), with a timeout as a safety net so
 // they're always in place before the slideshow advances at 6s.
+// Everything that waits for the hero — the other slideshow slides and the whole
+// project grid — is released together once slide 0 has arrived.
 function scheduleDeferredHeroSlides() {
   let done = false;
-  const run = () => { if (!done) { done = true; loadDeferredHeroSlides(); } };
+  const run = () => {
+    if (done) return;
+    done = true;
+    loadDeferredHeroSlides();
+    promoteGridImages();
+  };
   // Probe whatever slide 0 actually resolved to (same URL, so this is a cache
   // hit rather than a second request)
   const bg = (document.getElementById('slide-0') || {}).style;
@@ -3615,7 +3632,6 @@ function init() {
   if (_bakedBlend) { currentBlend = _bakedBlend; state.site.blend = _bakedBlend; }
   if (_bakedBlendOp != null) { currentBlendOpacity = _bakedBlendOp; state.site.blendOpacity = _bakedBlendOp; }
   applyHeroImages();
-  scheduleDeferredHeroSlides();
   // Reset to slide 0 without transition (avoids flash if baked state has wrong active slide)
   document.querySelectorAll('.hero-slide').forEach(s => s.style.transition = 'none');
   document.querySelectorAll('.hero-slide').forEach((s,i) => s.classList.toggle('active', i===0));
@@ -3630,6 +3646,9 @@ function init() {
   fitName();
   barName.style.visibility = '';
   renderProjects();
+  // After renderProjects: with a warm cache the trigger fires synchronously,
+  // and it has to find the grid images it is meant to release
+  scheduleDeferredHeroSlides();
   updateNameScroll();
   setTimeout(()=>{ document.getElementById('name-bar').classList.add('loaded'); }, 200);
   initPrivacyBanner();

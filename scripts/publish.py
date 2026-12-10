@@ -12,23 +12,16 @@ with open('editor.html', 'r', encoding='utf-8') as f:
 # Hero slides must carry no inline background-image, so the deferral resets
 html = re.sub(r'(<div class="hero-slide(?: active)?" id="slide-\d+"[^>]*?)\s*style="[^"]*"', r'\1', html)
 
-# --- keep the hero <link rel=preload> hrefs in sync with slide-0's data-bg ---
+# --- keep the hero <link rel=preload> href in sync with slide-0's data-bg ---
 m = re.search(r'<div class="hero-slide active" id="slide-0" data-bg="([^"]+)"', html)
 if not m:
     sys.exit('! slide-0 data-bg nicht gefunden — Preload kann nicht synchronisiert werden')
 hero = m.group(1)
-rel = re.sub(r'^bilder/', '', hero)
-for bucket, href in (
-    ('(max-width: 768px)', f'bilder-800/{rel}'),
-    ('(min-width: 769px) and (max-width: 1600px)', f'bilder-1400/{rel}'),
-    ('(min-width: 1601px)', hero),
-):
-    html, n = re.subn(
-        r'(<link rel="preload" href=")[^"]*(" as="image" fetchpriority="high" media="'
-        + re.escape(bucket) + r'">)',
-        lambda mm: mm.group(1) + href + mm.group(2), html, count=1)
-    if n != 1:
-        sys.exit(f'! Preload-Tag für {bucket} nicht gefunden')
+html, n = re.subn(
+    r'(<link rel="preload" href=")[^"]*(" as="image" fetchpriority="high">)',
+    lambda mm: mm.group(1) + hero + mm.group(2), html, count=1)
+if n != 1:
+    sys.exit('! Hero-Preload-Tag nicht gefunden')
 
 # --- mirrors getPublishedHTML() (count=1 where the JS uses .replace() without /g) ---
 html = re.sub(r'<!-- EDITOR:TOOLBAR:START -->[\s\S]*?<!-- EDITOR:TOOLBAR:END -->',
@@ -47,4 +40,4 @@ html = re.sub(r'<div id="projectsGrid">[\s\S]*?</div>\s*</section>',
 with open('index.html', 'w', encoding='utf-8') as f:
     f.write(html)
 
-print(f'published (hero preload -> {rel})')
+print(f"published (hero preload -> {hero})")
